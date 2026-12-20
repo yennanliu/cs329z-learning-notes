@@ -3,3 +3,5 @@
 ## 20261220
 
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/02-llms-for-builders/#%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B%E9%81%B8%E6%93%87%E6%A8%A1%E5%9E%8B%E7%9C%8B%E5%88%B0%E4%BB%80%E9%BA%BC
+
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/02-llms-for-builders/
