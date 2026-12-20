@@ -72,8 +72,11 @@ copyright: Unofficial community notes, independent of Stanford. Content CC BY 4.
 
 plugins:
   - search:
-      # jieba (site/requirements.txt) splits Chinese text into words for search.
+      # jieba (site/requirements.txt) splits Chinese text into words for
+      # search, joined by zero-width spaces (\u200b), so the separator must
+      # split on them too.
       lang: [en, zh]
+      separator: '[\s\u200b\-]+'
   # English and Traditional Chinese. A translation sits next to its English
   # page as <name>.zh-TW.md; a page with no translation falls back to English.
   # The plugin adds the language switch to the header.

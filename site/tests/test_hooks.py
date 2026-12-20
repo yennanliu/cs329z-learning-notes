@@ -104,6 +104,53 @@ class Links(unittest.TestCase):
         self.assertIn("[c](https://github.com/yennanliu/cs329z-learning-notes/blob/main/AGENTS.md)", out)
 
 
+class SearchIndex(unittest.TestCase):
+    def test_splits_the_merged_index_by_language(self):
+        merged = {"config": {"lang": ["en", "zh"]}, "docs": [
+            {"location": "lectures/04-tool-use/", "title": "Tool use"},
+            {"location": "zh-TW/lectures/04-tool-use/#x", "title": "工具使用"},
+        ]}
+        en, zh = hooks.split_search_index(merged)
+        self.assertEqual([d["location"] for d in en["docs"]], ["lectures/04-tool-use/"])
+        self.assertEqual([d["location"] for d in zh["docs"]], ["lectures/04-tool-use/#x"])
+        self.assertEqual(zh["config"], merged["config"])
+
+
+class PageDetails(unittest.TestCase):
+    def test_dates_in_each_language(self):
+        self.assertEqual(hooks.format_date("2026-12-08", zh=False), "December 8, 2026")
+        self.assertEqual(hooks.format_date("2026-12-08", zh=True), "2026 年 12 月 8 日")
+
+    def test_last_changed_dates_come_from_git(self):
+        dates = hooks.last_changed_dates()
+        self.assertRegex(dates.get("README.md", ""), r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_description_is_the_first_plain_paragraph(self):
+        md = ("# Title\n\n**Course material:** [slides](x.pdf)\n\n<a id=\"x\"></a>\n\n"
+              "This note covers [five parts](y.md): why *tools* help, and how `models` call them.\n\n## Part")
+        self.assertEqual(hooks.page_description(md),
+                         "This note covers five parts: why tools help, and how models call them.")
+
+    def test_long_descriptions_are_cut_at_a_word(self):
+        text = hooks.page_description("# T\n\n" + "word " * 60)
+        self.assertLessEqual(len(text), 161)
+        self.assertTrue(text.endswith("word…"))
+
+    def test_images_load_lazily(self):
+        html = '<p><img src="a.png" alt="A"><img loading="eager" src="b.png"></p>'
+        out = hooks.on_page_content(html)
+        self.assertIn('<img loading="lazy" decoding="async" src="a.png"', out)
+        self.assertIn('<img loading="eager" src="b.png">', out)
+
+    def test_readme_drops_its_link_to_the_website_on_the_website(self):
+        page = SimpleNamespace(file=SimpleNamespace(src_uri="README.md"), meta={})
+        md = "**English** · [繁體中文](README.zh-TW.md) · [Read on the website](https://x.org/w/)\n"
+        out = hooks.on_page_markdown(md, page=page, config={"site_url": "https://x.org/w/"},
+                                     files=[SimpleNamespace(src_uri="README.md")])
+        self.assertNotIn("Read on the website", out)
+        self.assertIn("[繁體中文](https://x.org/w/zh-TW/)", out)
+
+
 class Counts(unittest.TestCase):
     def count(self, uris):
         files = SimpleNamespace(documentation_pages=lambda: [SimpleNamespace(src_uri=u) for u in uris])
