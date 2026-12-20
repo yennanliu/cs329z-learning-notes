@@ -15,3 +15,8 @@ local-notes/
 .claude/worktrees/
 .venv/
 .ipynb_checkpoints/
+
+# GitHub Pages build (site/build.sh)
+.site-docs/
+_site/
+.site-mkdocs.yml
