@@ -149,6 +149,20 @@ class BuiltSite(unittest.TestCase):
         self.assertNotIn("Read on the website", page("."))
         self.assertNotIn("網站版", page("zh-TW"))
 
+    def test_whats_new_in_both_languages(self):
+        self.assertIn("New pages", page("WHATS_NEW"))
+        self.assertIn("新頁面", page("zh-TW/WHATS_NEW"))
+
+    def test_lectures_and_concepts_show_related_field_notes(self):
+        html = page("zh-TW/concepts/context-engineering")
+        self.assertIn('id="related-field-notes"', html)
+        self.assertIn('href="../../field-notes/', html.split('id="related-field-notes"', 1)[1])
+        self.assertIn('id="related-field-notes"', page("lectures/06-agent-design-patterns-and-scaffolds"))
+
+    def test_reader_script_is_loaded(self):
+        self.assertIn("javascripts/reader.js", page("lectures/04-tool-use"))
+        self.assertTrue((SITE / "javascripts/reader.js").exists())
+
     def test_agent_instructions_are_not_published(self):
         for name in ["AGENTS", "CLAUDE"]:
             self.assertFalse((SITE / name).exists())

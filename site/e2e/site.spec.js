@@ -19,6 +19,8 @@ const PAGES = [
   'field-notes/agent-built-code-cost-case-study/',
   'INDEX/',
   'STUDY_GUIDE/',
+  'WHATS_NEW/',
+  'zh-TW/concepts/context-engineering/',
   'no-such-page/',
 ];
 
@@ -118,4 +120,48 @@ test('pages do not scroll sideways on a phone', async ({ page, isMobile }) => {
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
+});
+
+test('a page marked as read is checked in the navigation, in both languages', async ({ page }) => {
+  await open(page, 'concepts/context-engineering/');
+  const button = page.locator('.read-toggle');
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await open(page, 'zh-TW/concepts/context-engineering/');
+  await expect(page.locator('.read-toggle')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.read-toggle')).toContainText('已讀');
+  await expect(page.locator('.md-sidebar--primary a.md-nav__link--active')).toHaveClass(/is-read/);
+  await open(page, 'lectures/04-tool-use/');
+  const link = page.locator('.md-sidebar--primary a.md-nav__link[href$="concepts/context-engineering/"]');
+  await expect(link).toHaveClass(/is-read/);
+  await expect(page.locator('.md-sidebar--primary a.md-nav__link--active')).not.toHaveClass(/is-read/);
+  await open(page, 'zh-TW/concepts/context-engineering/');
+  await page.locator('.read-toggle').click();
+  await expect(page.locator('.read-toggle')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('lectures and concepts list the field notes that connect to them', async ({ page }) => {
+  await open(page, 'zh-TW/concepts/context-engineering/');
+  const cards = page.locator('#related-field-notes ~ .related-notes a');
+  expect(await cards.count()).toBeGreaterThan(0);
+  await expect(cards.first()).toHaveAttribute('href', /^\.\.\/\.\.\/field-notes\//);
+  await cards.first().click();
+  await expect(page).toHaveURL(/\/zh-TW\/field-notes\//);
+});
+
+test("what's new lists recent pages", async ({ page }) => {
+  await open(page, 'WHATS_NEW/');
+  await expect(page.getByRole('heading', { name: 'New pages' })).toBeVisible();
+  expect(await page.locator('.md-typeset table a').count()).toBeGreaterThan(5);
+});
+
+test('printing hides the site chrome and opens collapsed sections', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'printing is checked once');
+  await open(page, 'lectures/04-tool-use/');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.md-header')).toBeHidden();
+  await expect(page.locator('.md-sidebar--primary')).toBeHidden();
+  await expect(page.locator('.read-footer')).toBeHidden();
+  await expect(page.locator('article h1')).toBeVisible();
 });

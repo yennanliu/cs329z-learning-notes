@@ -444,3 +444,102 @@
   border-bottom: 0;
   margin-top: 1.5em;
 }
+
+/* ---------- Related field notes (site/hooks.py) ---------- */
+.md-typeset .related-notes.grid.cards > ul > li {
+  padding: 0.8rem 1rem;
+}
+.md-typeset .related-notes.grid.cards > ul > li > p:first-child {
+  margin-top: 0;
+  font-weight: 650;
+}
+.md-typeset .related-notes.grid.cards > ul > li > p:last-child {
+  margin-bottom: 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.95em;
+}
+
+.md-typeset .related-notes a {
+  text-decoration: none;
+}
+.md-typeset .related-notes a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- What's new (site/whats_new.py) ---------- */
+.md-typeset .whats-new td:first-child,
+.md-typeset .whats-new td:last-child {
+  white-space: nowrap;
+}
+
+/* ---------- Reading progress (site/reader.js) ---------- */
+.read-footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--surface-border);
+}
+.md-typeset .md-button.read-toggle {
+  font-size: 0.75rem;
+  padding: 0.45em 1.2em;
+  cursor: pointer;
+}
+.md-typeset .md-button.read-toggle[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--md-accent-fg-color) 12%, transparent);
+}
+.md-nav__link.is-read::after {
+  content: "✓";
+  margin-left: 0.4em;
+  color: var(--md-accent-fg-color);
+  font-weight: 700;
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .md-header,
+  .md-tabs,
+  .md-sidebar,
+  .md-footer,
+  .md-top,
+  .md-content__button,
+  .read-footer,
+  .headerlink,
+  .md-source-file {
+    display: none !important;
+  }
+  .md-main__inner,
+  .md-content,
+  .md-content__inner {
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  .md-typeset {
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .md-typeset h1,
+  .md-typeset h2,
+  .md-typeset h3 {
+    break-after: avoid;
+  }
+  .md-typeset figure,
+  .md-typeset img,
+  .md-typeset pre,
+  .md-typeset table,
+  .md-typeset .admonition,
+  .md-typeset .grid.cards > ul > li {
+    break-inside: avoid;
+  }
+  .md-typeset__scrollwrap,
+  .md-typeset pre > code {
+    overflow: visible !important;
+    white-space: pre-wrap;
+  }
+  /* Show where links to other sites lead. */
+  .md-typeset p a[href^="http"]::after,
+  .md-typeset li a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    word-break: break-all;
+    color: #555;
+  }
+}
