@@ -14,13 +14,16 @@ docs=.site-docs
 rm -rf "$docs"
 mkdir -p "$docs/javascripts"
 
-# Top-level pages, minus the instructions for coding agents.
+# Top-level pages, minus instructions for coding agents.
 for f in *.md; do
-  [ "$f" = AGENTS.md ] || cp "$f" "$docs/"
+  case "$f" in AGENTS.md|CLAUDE.md) ;; *) cp "$f" "$docs/" ;; esac
 done
 cp LICENSE LICENSE-CODE "$docs/" 2>/dev/null || true
 cp -R lectures concepts field-notes examples resources "$docs/"
 cp site/mathjax.js "$docs/javascripts/"
+mkdir -p "$docs/assets" "$docs/stylesheets"
+cp site/assets/* "$docs/assets/"
+cp site/stylesheets/* "$docs/stylesheets/"
 find "$docs" -name '__pycache__' -prune -exec rm -rf {} +
 
 # A section: the folder's README first, then its pages in file-name order
@@ -32,12 +35,13 @@ section() {
   find "$docs/$dir" -maxdepth 1 -name '*.md' ! -name README.md | sed "s|^$docs/||" | LC_ALL=C sort | sed 's/^/      - /'
 }
 
-top() { [ -f "$docs/$1" ] && echo "  - $1"; return 0; }
+top() { [ -f "$docs/$1" ] && echo "      - $1"; return 0; }
 
 {
   echo "INHERIT: mkdocs.yml"
   echo "nav:"
   echo "  - Home: README.md"
+  echo "  - Start here:"
   for f in STUDY_GUIDE.md INDEX.md LEARN_WITH_AGENT.md GLOSSARY.md CONTRIBUTING.md README.zh-TW.md; do top "$f"; done
   section Lectures lectures
   section Concepts concepts
