@@ -9,7 +9,7 @@
 
 **證據基礎：** 工單討論串（一份問題陳述與三份接續的設計提案，後兩份附有量測）、PR 描述，以及 2026-11-08 至 2026-11-11 的工作階段紀錄。數字來自我以真實 API 金鑰、在相同輸入上進行的執行，測試收據取自公開來源，另有一張合成收據：第一次比較 25 次執行（5 張收據，每張 5 次），第二次比較 112 次執行，涵蓋 8 份辨識出的文字輸入，每份都以兩種方法翻譯。如限制一節所述，樣本很小。收據來源是公開的，但這裡使用的特定測試集合、工作階段紀錄與原始執行輸出都沒有公開，所以讀者無法從這篇筆記重現這些實驗。以下的計數來自工單、PR 或工作階段紀錄，或由紀錄重新計算而得；若有出入，以紀錄中的數值為準。
 
-**課程連結：** [組合工作流程模式](../concepts/workflow-composition-patterns.md)；[以回饋為根據的修訂](../concepts/feedback-grounded-revision.md)；[結構化輸出與驗證](../concepts/structured-output-and-validation.md)；[評估的不確定性與成本](../concepts/evaluation-uncertainty-and-cost.md)；[持久執行與重試](../concepts/durable-execution-and-retries.md)。
+**課程連結：** [組合工作流程模式](../concepts/workflow-composition-patterns.md)；[以回饋為依據的修正](../concepts/feedback-grounded-revision.md)；[結構化輸出與驗證](../concepts/structured-output-and-validation.md)；[評估的不確定性與成本](../concepts/evaluation-uncertainty-and-cost.md)；[持久執行與重試](../concepts/durable-execution-and-retries.md)。
 
 <a id="case-and-context"></a>
 
@@ -114,7 +114,7 @@
 
 ## 課程連結
 
-[組合工作流程模式](../concepts/workflow-composition-patterns.md)提到評估者-最佳化者（evaluator-optimizer）模式，由回饋驅動另一次嘗試，並指出這個迴圈需要一個標準與一個停止規則。在這裡，標準是結構檢查，停止規則是在共用時間預算內升級一次。[以回饋為根據的修訂](../concepts/feedback-grounded-revision.md)要求在加入修訂迴圈之前，先有訊號、範圍與停止條件；這個案例在一個小型正式環境範例中三者都具備。
+[組合工作流程模式](../concepts/workflow-composition-patterns.md)提到評估者-最佳化者（evaluator-optimizer）模式，由回饋驅動另一次嘗試，並指出這個迴圈需要一個標準與一個停止規則。在這裡，標準是結構檢查，停止規則是在共用時間預算內升級一次。[以回饋為依據的修正](../concepts/feedback-grounded-revision.md)要求在加入修訂迴圈之前，先有訊號、範圍與停止條件；這個案例在一個小型正式環境範例中三者都具備。
 
 [結構化輸出與驗證](../concepts/structured-output-and-validation.md)把形式檢查與意義檢查分開。翻譯檢查是形式檢查加上數字檢查，不是意義檢查，我對它的主張也僅止於此。[OCR 到 ERP 筆記](ocr-to-erp-validation-gates.md)是相鄰的案例：在那裡，檢查失敗決定的是要阻擋、替換還是記錄；在這裡，檢查失敗會觸發對較強模型的呼叫。
 

@@ -9,7 +9,7 @@
 
 **證據基礎：** 貢獻者自己使用程式開發代理人（Claude Code）重寫服務的經驗，依據 repository 中的檢查包裝腳本、隔離的容器測試環境、觀察筆記、契約規格，以及分別針對舊版容器映像檔與重寫後服務所記錄的測試執行。公司、服務、合作夥伴與協定名稱都以通用描述取代。確切的映像檔摘要值、指令與測試數量都被省略，所以讀者無法從本篇驗證這些數字。
 
-**課程連結：** [可驗證任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md#three-components-make-an-executable-exercise)；[評分器設計與證據](../concepts/grader-design-and-evidence.md#separate-criteria-evidence-and-the-grader)；[工具介面與執行邊界](../concepts/tool-interfaces-and-execution-boundaries.md#separate-the-layers)；[第 10 講：一個範例任務的剖析](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#anatomy-of-an-example-task)；[第 12 講：任務效度](../lectures/12-data-selection-and-quality.md#part-2-which-tasks-are-worth-training-on-pdf-pages-13-34)
+**課程連結：** [可驗證的任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md#three-components-make-an-executable-exercise)；[評分器設計與證據](../concepts/grader-design-and-evidence.md#separate-criteria-evidence-and-the-grader)；[工具介面與執行邊界](../concepts/tool-interfaces-and-execution-boundaries.md#separate-the-layers)；[第 10 講：一個範例任務的剖析](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#anatomy-of-an-example-task)；[第 12 講：任務效度](../lectures/12-data-selection-and-quality.md#part-2-which-tasks-are-worth-training-on-pdf-pages-13-34)
 
 <a id="case-and-context"></a>
 
@@ -19,7 +19,7 @@
 
 ### 沒有原始碼的重寫
 
-我需要重寫一個舊的後端服務，它的原始碼 repository 已經遺失。成品倉庫中只剩下該服務 staging 與正式環境建置的已編譯容器映像檔，加上一個配套的對外轉送映像檔，以及一份不完整的營運文件，而文件內容並不總是與實際執行中的服務行為相符。
+我需要重寫一個舊的後端服務，它的原始碼 repository 已經遺失。產出物倉庫中只剩下該服務 staging 與正式環境建置的已編譯容器映像檔，加上一個配套的對外轉送映像檔，以及一份不完整的營運文件，而文件內容並不總是與實際執行中的服務行為相符。
 
 直接把這個任務交給程式開發代理人（agent），就沒有任何獨立的事實基準。如果代理人從不完整的文件推斷需求，又同時撰寫實作與測試，那麼測試通過只代表新程式碼符合代理人自己的假設。
 
@@ -78,7 +78,7 @@ flowchart LR
 
 ### 步驟 3：先觀察筆記，再規格，再契約測試
 
-每一個觀察到的行為，在成為重寫的需求之前，都會經過三份不同的成品。
+每一個觀察到的行為，在成為重寫的需求之前，都會經過三份不同的產出物。
 
 首先，來自靜態包裝程式與容器測試執行的原始發現，會寫進編號的觀察筆記。其次，這些事實會被提升到一份契約規格中，規格把每個行為 ID 連結到支持它的觀察筆記，並標示其信心等級。第三，只有經過驗證的行為，才會成為契約測試中的黑箱斷言。
 
@@ -121,11 +121,11 @@ flowchart LR
 
 這些連結是我對課程筆記的詮釋，並非課程本身的主張。
 
-- **在執行之前合成環境與驗證器。** [可驗證任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md#three-components-make-an-executable-exercise)把一個可執行的練習描述為任務指示、環境與驗證器三者，提到第 10 講指出測試應該檢查產生的行為，而不是代理人如何產生它，並說明在第 10 講與第 12 講中，參考解答如何在代理人試驗執行之前，驗證環境與驗證器。在這裡，第一階段在第二階段的重寫任務開始之前，以舊執行檔作為參考成品，合成了容器化環境與契約測試驗證器。
+- **在執行之前合成環境與驗證器。** [可驗證的任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md#three-components-make-an-executable-exercise)把一個可執行的練習描述為任務指示、環境與驗證器三者，提到第 10 講指出測試應該檢查產生的行為，而不是代理人如何產生它，並說明在第 10 講與第 12 講中，參考解答如何在代理人試驗執行之前，驗證環境與驗證器。在這裡，第一階段在第二階段的重寫任務開始之前，以舊執行檔作為參考產出物，合成了容器化環境與契約測試驗證器。
 - **分開標準、證據與評分器。** [評分器設計與證據](../concepts/grader-design-and-evidence.md#separate-criteria-evidence-and-the-grader)區分了定義成功的標準、評估期間檢查的證據，以及進行檢查的評分器（grader）。在這裡，契約規格定義了標準，依據的是第一階段編號的觀察筆記，而未經驗證的猜測則被隔離在開放問題檔案中。在測試執行期間，程式碼評分器（`CONTRACT_IMAGE` 測試）只檢查容器測試環境蒐集到的執行時期證據，包括 HTTP 回應、假伺服器的請求日誌、訊息代理模擬器的訊息，以及拒絕代理伺服器的紀錄。
 - **任務效度與公平的需求。** [第 12 講](../lectures/12-data-selection-and-quality.md#part-2-which-tasks-are-worth-training-on-pdf-pages-13-34)警告不要使用會強制未明說細節的測試。讓契約測試嚴格地只對 HTTP、訊息代理訊息與代理目標做黑箱檢查，使重寫後的服務能改變內部結構，同時保持外部相容。
 - **橫跨代理人主機與測試容器的執行邊界。** [工具介面與執行邊界](../concepts/tool-interfaces-and-execution-boundaries.md#separate-the-layers)把模型請求的內容，與主機應用程式允許並執行的內容分開。在這個工作流程中，靜態包裝腳本給了程式開發代理人一個遮蔽過的檢查介面，而仰賴專案指示而非主機權限 hooks，代表代理人的執行框架並沒有強制阻擋直接讀檔。一旦代理人觸發測試執行，容器進入點覆寫、loopback 主機對應與拒絕代理伺服器，就會對所涵蓋的流量路徑施加執行時期控制：跳過舊的啟動腳本、把列出的網域名稱導向 loopback，以及攔截會遵守代理設定之用戶端的對外 HTTP 與 HTTPS 呼叫；不過預設的 Docker bridge 網路仍然不會阻擋對未對應主機或原始 IP 的直接連線。
-- **與驗證關卡的對比。** [代理人管線驗證關卡](agent-pipeline-verification-gates.md)在有原始碼庫、且由不同角色撰寫與把關測試的情況下，防止程式開發代理人為自己的工作評分。本案例處理的是那之前的一步：當沒有原始碼庫留下時，必須先從舊成品中萃取出驗證器。
+- **與驗證關卡的對比。** [代理人管線驗證關卡](agent-pipeline-verification-gates.md)在有原始碼庫、且由不同角色撰寫與把關測試的情況下，防止程式開發代理人為自己的工作評分。本案例處理的是那之前的一步：當沒有原始碼庫留下時，必須先從舊產出物中萃取出驗證器。
 
 <a id="limits-and-open-questions"></a>
 

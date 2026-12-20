@@ -31,7 +31,7 @@
 
 ## 最佳化的是指標所量測的東西
 
-課堂中的指標檢查三個擷取出的欄位，卻不檢查事件名稱（[PDF 第 39 頁](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=39)）。最佳化器可能在這個指標上提升表現，卻沒有發現錯誤的事件名稱或不安全的行事曆行動。在 GEPA 最佳化之後，一個 20 個範例的集合上顯示的測試分數從 55% 提高到 100%（[PDF 第 40–43 頁](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=40)）；這是這次示範與這個測試集的結果，不是一般性的保證。在宣稱有所改進之前，請先檢查指標、資料切分以及產生出的產物。在這個示範中，被檢查的產物是修訂過的指示（[PDF 第 44 頁](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=44)）。
+課堂中的指標檢查三個擷取出的欄位，卻不檢查事件名稱（[PDF 第 39 頁](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=39)）。最佳化器可能在這個指標上提升表現，卻沒有發現錯誤的事件名稱或不安全的行事曆行動。在 GEPA 最佳化之後，一個 20 個範例的集合上顯示的測試分數從 55% 提高到 100%（[PDF 第 40–43 頁](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=40)）；這是這次示範與這個測試集的結果，不是一般性的保證。在宣稱有所改進之前，請先檢查指標、資料切分以及產生出的產出物。在這個示範中，被檢查的產出物是修訂過的指示（[PDF 第 44 頁](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=44)）。
 
 <a id="what-changes-during-optimization"></a>
 

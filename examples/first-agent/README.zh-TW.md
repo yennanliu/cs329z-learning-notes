@@ -5,7 +5,7 @@
 
 **這是實務延伸，不是課程實驗。** 這是為這份筆記撰寫的一個小程式。一個本機語言模型提出工具呼叫（tool call），由程式檢查並執行。它就是[第 1 講：代理人迴圈](../../lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components)與[第 4 講：一次工具呼叫中發生了什麼？](../../lectures/04-tool-use.md#what-happens-in-a-tool-call)裡的那個迴圈，做成了可以執行的版本。
 
-和[腳本化的 ReAct 示意](../react-trace/README.md)不同，這裡的決定來自真正的模型，所以一次執行可能會讓你意外。
+和[腳本化的 ReAct 示範](../react-trace/README.md)不同，這裡的決定來自真正的模型，所以一次執行可能會讓你意外。
 
 <a id="what-the-program-does"></a>
 

@@ -123,7 +123,7 @@ flowchart LR
 
 兩篇相關的實務筆記：
 
-- [從截圖規格到兩人團隊的 UAT 瓶頸](visual-contracts-for-a-two-person-agent-build.md)中，兩個人先就一個規格 PR 達成共識，工程師才把工作交給代理人執行框架（harness）。這篇筆記則有四個角色，每個角色各有自己的代理人。
+- [兩人團隊：從截圖規格到 UAT 瓶頸](visual-contracts-for-a-two-person-agent-build.md)中，兩個人先就一個規格 PR 達成共識，工程師才把工作交給代理人執行框架（harness）。這篇筆記則有四個角色，每個角色各有自己的代理人。
 - [每一層只以自己的身分簽署](approval-ownership-in-agent-hierarchies.md)探討在多層代理人工作階段之間，誰可以記錄核准、又以誰的名義記錄。我的工具在人與人之間也有同樣的缺口。
 
 <a id="limits-and-open-questions"></a>

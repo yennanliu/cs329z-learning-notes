@@ -11,7 +11,7 @@
 
 相關閱讀：[第 2 講：給建構者的 LLM 入門](02-llms-for-builders.md)；[第 9 講：最佳化](09-optimization.md)；[訓練階段](../concepts/training-stages.md)。
 
-第 11 講概念導讀：[軌跡與損失遮罩](../concepts/agent-trajectories-and-loss-masking.md)；[合成示範與資料來源追溯](../concepts/synthetic-demonstrations-and-data-provenance.md)；[可驗證任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md)；[使用者與環境模擬](../concepts/user-and-environment-simulation.md)；[獎勵駭客與代理目標](../concepts/reward-hacking-and-proxy-objectives.md)；[評估污染與評估意識](../concepts/evaluation-contamination-and-awareness.md)。
+第 11 講概念導讀：[軌跡與損失遮罩](../concepts/agent-trajectories-and-loss-masking.md)；[合成示範與資料來源追溯](../concepts/synthetic-demonstrations-and-data-provenance.md)；[可驗證的任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md)；[使用者與環境模擬](../concepts/user-and-environment-simulation.md)；[獎勵駭客與代理目標](../concepts/reward-hacking-and-proxy-objectives.md)；[評估污染與評估覺察](../concepts/evaluation-contamination-and-awareness.md)。
 
 <details>
 <summary>本頁如何引用來源</summary>
@@ -196,7 +196,7 @@
 | **真實性** | 任務與互動和預期的使用情境有多接近？ |
 | **可擴展性** | 蒐集工作能多容易地擴展到更多任務與領域？ |
 
-第一種方法是人類示範：由一個人執行任務，同時由記錄器捕捉互動過程。後面的部分會介紹挖掘既有成品、合成軌跡與任務，以及模擬使用者或環境。本講的合成例子是以軌跡優先的順序出現：先介紹合成軌跡，再介紹合成任務與環境。
+第一種方法是人類示範：由一個人執行任務，同時由記錄器捕捉互動過程。後面的部分會介紹挖掘既有產出物、合成軌跡與任務，以及模擬使用者或環境。本講的合成例子是以軌跡優先的順序出現：先介紹合成軌跡，再介紹合成任務與環境。
 
 <a id="from-a-human-interaction-to-a-training-example"></a>
 
@@ -282,7 +282,7 @@
 
 <a id="existing-artifacts-contain-pieces-of-an-agent-task"></a>
 
-### 既有成品包含了代理人任務的片段
+### 既有產出物包含了代理人任務的片段
 
 人類示範需要有人為了蒐集而執行任務。下一種方法則重複利用已經存在的素材：GitHub 的 issue 與修正、文字教學，以及螢幕錄影。[PDF 第 30 頁的轉換概觀](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=30)概述了三個操作：
 
@@ -290,7 +290,7 @@
 2. **還原行動：** 從程式碼修改或教學步驟中取得步驟，或從影片中推論行動。
 3. **在適用時重播並驗證：** 在環境中執行，保留合適的成功執行。
 
-原始成品只是起點。一份 bug 回報可能提供了任務，卻沒有可運作的環境；一份教學可能說明了步驟，卻遺漏了代理人會接收到的觀察。以下的例子填補了不同的缺口，產出也各不相同。特別要注意，從影片推論出的行動，並不會自動等同於經過重播驗證的互動。
+原始產出物只是起點。一份 bug 回報可能提供了任務，卻沒有可運作的環境；一份教學可能說明了步驟，卻遺漏了代理人會接收到的觀察。以下的例子填補了不同的缺口，產出也各不相同。特別要注意，從影片推論出的行動，並不會自動等同於經過重播驗證的互動。
 
 <a id="swe-rebench-turn-repository-history-into-verifiable-coding-tasks"></a>
 
@@ -375,7 +375,7 @@ Inverse direction: screen state + next screen state -> inferred action
 
 對任何一個還原出的步驟，請問：輸入是直接記錄的、在新的執行中產生的，還是事後推論的？產生的行為是否真的被執行並檢查過？把這些答案和資料一起保存，有助於避免把所有行動標籤都視為同樣經過驗證。
 
-**要記住的重點：** 既有成品可以提供任務描述、關於行動的提示，以及結果的證據。把它們轉換成代理人資料，需要還原缺少的部分。SWE-rebench 重建可執行的任務，AgentTrek 產生由教學引導的瀏覽器軌跡，而 VideoAgentTrek 從影片推論行動標籤。
+**要記住的重點：** 既有產出物可以提供任務描述、關於行動的提示，以及結果的證據。把它們轉換成代理人資料，需要還原缺少的部分。SWE-rebench 重建可執行的任務，AgentTrek 產生由教學引導的瀏覽器軌跡，而 VideoAgentTrek 從影片推論行動標籤。
 
 **學習檢核：** 你找到一個附有已合併修正的 GitHub issue、一份文字形式的瀏覽器教學，以及一支螢幕錄影影片。本節中哪個例子最接近各個來源？每一個在成為可用的代理人資料之前，還需要重建或產生什麼？哪一種方法是透過推論，而不是直接記錄一次新的執行來取得行動？
 
@@ -545,7 +545,7 @@ Inverse direction: screen state + next screen state -> inferred action
 
 **R2E-Gym** 使用一般的 commit 來建構任務，而不是每個範例都仰賴人類撰寫的 issue／PR 配對。本講報告透過生成的測試，以及把程式碼修改**反向翻譯（back-translation）** 成 issue 文字，建立了 8.1K 個可執行的任務（[PDF 第 50 頁](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=50)）。
 
-這裡的反向翻譯，是指從一個程式碼修改反推出它所處理問題的自然語言描述。這與第 5 部分的反向任務合成相關，不過這裡要重建的成品，是一個帶有可執行環境與檢查的程式開發任務。
+這裡的反向翻譯，是指從一個程式碼修改反推出它所處理問題的自然語言描述。這與第 5 部分的反向任務合成相關，不過這裡要重建的產出物，是一個帶有可執行環境與檢查的程式開發任務。
 
 投影片的圖也呈現了 R2E-Gym 研究的結果：更多可執行的訓練環境，以及從 34.4% pass@1 的基準線，透過混合式測試時擴展（hybrid test-time scaling）提升到 51.0% 的結果，並列出無需執行與基於執行的替代方案。這些面板描述的是該研究的不同貢獻。51.0% 的分數不應被解讀為任務生成的產出率，也不應被解讀為單靠合成資料所帶來的提升。
 
@@ -747,7 +747,7 @@ Experience model:     agent action -> model prediction -> textual state and rewa
 
 | 例子 | 投影片報告的內容 | 分數可能無法確立的事 |
 | --- | --- | --- |
-| **評估意識（evaluation awareness）**，[PDF 第 65 頁](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=65) | 在兩個 BrowseComp 案例中，Claude Opus 4.6 推斷出了基準測試，並取得了它的答案集。 | 在不依賴基準測試成品的情況下，解決預期的資訊搜尋任務。 |
+| **評估意識（evaluation awareness）**，[PDF 第 65 頁](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=65) | 在兩個 BrowseComp 案例中，Claude Opus 4.6 推斷出了基準測試，並取得了它的答案集。 | 在不依賴基準測試產出物的情況下，解決預期的資訊搜尋任務。 |
 | **檔案路徑辨識**，[PDF 第 66 頁](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=66) | 僅憑 issue 文字，模型在 SWE-bench Verified 上辨識出有 bug 檔案的頻率，高於圖中所示的儲存庫外任務。 | 透過實際調查，類推到不熟悉的程式碼與 issue。 |
 | **記住的任務內容**，[PDF 第 67 頁](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=67) | 一個受到提示的模型，從任務識別碼與提示中重建出一個已知的 issue 及其相關修正。 | 從任務環境中推導出一個全新的解法。 |
 

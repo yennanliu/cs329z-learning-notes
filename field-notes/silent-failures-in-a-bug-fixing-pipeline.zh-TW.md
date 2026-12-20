@@ -145,7 +145,7 @@ Production ERROR log
 
 [工具可讀性](../concepts/tool-legibility.md#results-and-recovery)頁面引述了一篇文章的建議：工具結果應保留真實的執行狀態，並舉了一個看似通過的輸出尾端隱藏了先前失敗的例子。全專案範圍的查詢丟掉了這個狀態：被拒絕的讀取和空的讀取看起來一模一樣。[第 4 講的失效模式表](../lectures/04-tool-use.md#failure-modes-to-test-explicitly)問的是一條鏈在行動之前是否回應了錯誤；在這個案例中，錯誤從未可見到能被回應。
 
-相關的實務筆記：[修 bug 的代理人](bug-fixing-agent.md)驗證代理人的修正是否正確；這篇筆記則往前看一步，看代理人是否收到了它需要的證據。[讓程式開發代理人不給自己的工作打分的關卡](agent-pipeline-verification-gates.md)檢查代理人產生的證據，包括執行的測試是否少於計畫；這篇筆記涵蓋的是建構代理人輸入的流水線。[代理人影片產出物驗證](agent-video-artifact-validation.md)警告不要把一次成功的工具呼叫當成讀回結果的替代品，而擴充失敗是這條規則的另一個案例。
+相關的實務筆記：[修 bug 的代理人](bug-fixing-agent.md)驗證代理人的修正是否正確；這篇筆記則往前看一步，看代理人是否收到了它需要的證據。[讓程式開發代理人不能為自己的工作打分數的關卡](agent-pipeline-verification-gates.md)檢查代理人產生的證據，包括執行的測試是否少於計畫；這篇筆記涵蓋的是建構代理人輸入的流水線。[代理人影片產出物驗證](agent-video-artifact-validation.md)警告不要把一次成功的工具呼叫當成讀回結果的替代品，而擴充失敗是這條規則的另一個案例。
 
 <a id="limits-and-open-questions"></a>
 

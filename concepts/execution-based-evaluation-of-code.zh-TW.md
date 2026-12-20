@@ -29,7 +29,7 @@
 
 能套用的修補，代表它可以安裝到指定的程式庫快照上。**失敗轉通過測試（fail-to-pass tests）** 應該在修復前失敗、修復後通過，顯示修補改變了目標行為。**通過轉通過測試（pass-to-pass tests）** 應該在修復前後都通過，作為這些案例沒有出現回歸的證據。一個修補可以乾淨地套用，卻仍然在任一組測試中失敗。[PDF 第 46–49 頁](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=46)
 
-行為測試允許與歷史修正不同的實作，只要它們滿足受測的需求即可。涵蓋範圍與公平性仍然重要。一個測試套件可能漏掉某個回歸，也可能因為要求任務從未指定的東西而拒絕有效的解法。請見[評分器設計與證據](grader-design-and-evidence.md)與[可驗證任務與環境合成](verifiable-tasks-and-environment-synthesis.md)。
+行為測試允許與歷史修正不同的實作，只要它們滿足受測的需求即可。涵蓋範圍與公平性仍然重要。一個測試套件可能漏掉某個回歸，也可能因為要求任務從未指定的東西而拒絕有效的解法。請見[評分器設計與證據](grader-design-and-evidence.md)與[可驗證的任務與環境合成](verifiable-tasks-and-environment-synthesis.md)。
 
 <a id="distinguish-grading-from-feedback-during-the-attempt"></a>
 

@@ -45,12 +45,12 @@
 
 **適合從這裡開始，如果：** 你已經能追蹤一個代理人由模型呼叫與工具呼叫組成的迴圈。如果還不能，請從[第一條路線](#understand-how-agents-work)開始。練習時用一個想像的工作流程就夠了。
 
-![建議的閱讀順序：結果檢查、成品證據、恢復、執行政策與監督。](resources/learning-roadmap-reliability.svg)
+![建議的閱讀順序：結果檢查、產出物證據、恢復、執行政策與監督。](resources/learning-roadmap-reliability.svg)
 
 1. **在代理人的回報之外定義成功。** 閱讀[第 13 講：任務設定](lectures/13-evaluation-fundamentals-and-benchmark-design.md#task-formulation-request-environment-and-verification)與[評分器設計與證據](concepts/grader-design-and-evidence.md)。對每一項需求，哪個檔案、狀態或其他結果能證明它已經達成？
-2. **看一個失準的成功訊號。** 閱讀[影片成品驗證](field-notes/agent-video-artifact-validation.md)。計畫說了什麼、存下來的是什麼、播放出來的又是什麼？這是一個人遇到的事件，不代表這種錯誤發生的頻率。
+2. **看一個失準的成功訊號。** 閱讀[影片產出物驗證](field-notes/agent-video-artifact-validation.md)。計畫說了什麼、存下來的是什麼、播放出來的又是什麼？這是一個人遇到的事件，不代表這種錯誤發生的頻率。
 3. **恢復時不重複副作用。** 閱讀[第 5 講：重試與等待](lectures/05-frameworks-and-orchestration.md#retries-and-waits-solve-different-failures)與[持久執行與重試](concepts/durable-execution-and-retries.md)。你要怎麼區分一個失敗的操作，和一個已經完成但回應遺失的操作？
-4. **限制代理人能做什麼、能分享什麼。** 閱讀[第 17 講：威脅建模](lectures/17-safety-and-risks.md#threat-modeling-four-questions-before-choosing-an-evaluation)與[控制流程與資料流程防禦](concepts/control-flow-and-data-flow-defenses.md)。把它們和[程式開發代理人的最小權限](field-notes/least-privilege-for-a-coding-agent.md)比較：指示、指令模式檢查與移除憑證各自限制了什麼？其中的事件都是意外，所以無法說明這套設定面對蓄意攻擊時能撐多久。
+4. **限制代理人能做什麼、能分享什麼。** 閱讀[第 17 講：威脅建模](lectures/17-safety-and-risks.md#threat-modeling-four-questions-before-choosing-an-evaluation)與[控制流與資料流防禦](concepts/control-flow-and-data-flow-defenses.md)。把它們和[程式開發代理人的最小權限](field-notes/least-privilege-for-a-coding-agent.md)比較：指示、指令模式檢查與移除憑證各自限制了什麼？其中的事件都是意外，所以無法說明這套設定面對蓄意攻擊時能撐多久。
 5. **把偵測連到行動。** 閱讀[執行期監控與監督](concepts/runtime-monitoring-and-oversight.md)。如果偵測器或某個人標記出問題，系統能在行動發生前停下來嗎？當做決定所需的證據缺失時，應該怎麼處理？
 
 **你應該能夠：** 說明結果檢查、恢復規則與權限檢查各自呈現什麼、遺漏什麼，以及系統的哪個部分會停止或暫停一個行動。走完這條路線不代表代理人已經可以上線。
@@ -69,7 +69,7 @@
 2. **檢查什麼會進到下一次模型呼叫。** 閱讀[第 6 講：上下文管理](lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75)與[上下文工程](concepts/context-engineering.md)。當上下文被裁減或摘要時，哪些指示與證據必須保留下來？token 比較少，本身並不會讓上下文變得更好。
 3. **區分儲存與可用的記憶。** 閱讀[第 7 講：為什麼代理人需要記憶](lectures/07-agent-memory-architectures.md#part-1-why-agents-need-memory-pdf-pages-8-13)與[儲存的歷史與模型上下文](concepts/stored-history-and-model-context.md)。一個儲存的事實要出現在之後的提示詞裡，必須發生什麼事？
 4. **跟著一次真實的調查。** 閱讀[個人代理人作業系統的記憶](field-notes/personal-agent-os-memory.md)。哪些證據支持作者關於「載入了什麼」的結論？為什麼檔案讀取次數需要修正？這只是一套設定，不能代表所有記憶系統。
-5. **問問這些資訊該不該被使用。** 閱讀[個人記憶的適當使用](concepts/appropriate-use-of-personal-memory.md)。一個被記住的事實可能過時、出於猜測、不相關或屬於隱私，即使它確實送到了模型面前。
+5. **問問這些資訊該不該被使用。** 閱讀[適當使用個人記憶](concepts/appropriate-use-of-personal-memory.md)。一個被記住的事實可能過時、出於猜測、不相關或屬於隱私，即使它確實送到了模型面前。
 
 **你應該能夠：** 分辨缺少來源、檢索失敗、缺少上下文，以及證據不足以支持的結論，並說出什麼證據能顯示發生的是哪一種。
 
@@ -103,7 +103,7 @@
 **區分：** 模型的一個回合結束、任務達到驗收標準，以及預算或迭代上限結束了這次嘗試。控制邊界請參考[代理人執行框架設計](concepts/agent-harness-design.md)。這些案例談的是任務層級的停止；它們不是某個供應商 API 迴圈的參考資料。
 
 1. [Gemini LangGraph 研究迴圈](field-notes/gemini-langgraph-research-agent.md#what-the-code-does)：一份固定版本原始碼研究，區分了由模型判斷的「足夠」與由程式強制的迴圈上限。達到上限時，可能在證據仍有缺漏的情況下就產出最終答案。
-2. [影片成品驗證](field-notes/agent-video-artifact-validation.md#lessons-and-trade-offs)：一個第一手事件，檢查存下來的成品與實際播放，而不是把計畫或成功的呼叫當成完成。
+2. [影片產出物驗證](field-notes/agent-video-artifact-validation.md#lessons-and-trade-offs)：一個第一手事件，檢查存下來的產出物與實際播放，而不是把計畫或成功的呼叫當成完成。
 3. [失敗即關閉（fail-closed）的記憶評論者](field-notes/fail-closed-memory-critic.md#lessons-and-trade-offs)：一個事件與一個小型實驗說明，為什麼用「預設核准」來結束評估者迴圈是不安全的。其中建議的重試／升級政策並不是經過測量的恢復實作。
 
 **套用看看：** 為「已驗證完成」、「預算用盡」與「驗證受阻」分別定義結果。什麼證據能確立任務已完成？想做更長的比較，請用[檢查與結果](#checks-and-outcomes)。
@@ -173,7 +173,7 @@
 
 **區分：** 工具回應成功、預期的狀態改變，以及最終結果被接受。參考[評估工具使用](concepts/evaluating-tool-use.md#evaluate-at-several-levels)。
 
-1. [影片成品驗證](field-notes/agent-video-artifact-validation.md#lessons-and-trade-offs)：核准的剪輯計畫、存下來的時間軸與播放出來的影片，需要不同的檢查。
+1. [影片產出物驗證](field-notes/agent-video-artifact-validation.md#lessons-and-trade-offs)：核准的剪輯計畫、存下來的時間軸與播放出來的影片，需要不同的檢查。
 2. [靜默的資料補充失敗](field-notes/silent-failures-in-a-bug-fixing-pipeline.md#lessons-and-trade-offs)：一條管線持續產出修正草稿，而它的上下文補充步驟卻默默地無法存取所需的日誌。
 3. [代理人撰寫的標準答案](field-notes/agent-written-answer-keys.md#testing-one-proposed-fix)：一個小型的建構實驗顯示，只看輸出的評分器接受了沒有改動的重構練習；額外的檢查涵蓋了不同的需求，但沒有證明普遍的正確性。
 
@@ -207,7 +207,7 @@
 
 ### 檢查一項改進
 
-**區分：** 改變了指示、改變了測量方式，以及在可比較的任務上行為真的改善。參考[以回饋為依據的修訂](concepts/feedback-grounded-revision.md)。
+**區分：** 改變了指示、改變了測量方式，以及在可比較的任務上行為真的改善。參考[以回饋為依據的修正](concepts/feedback-grounded-revision.md)。
 
 1. [植入缺陷的審查測試](field-notes/code-review-rules-planted-defects.md#lessons-and-trade-offs)：一個小型的測試案例比較，區分了發現的分派、重複發現的減少，以及尚未證實的召回率提升。
 2. [抽取分數與變動的標準答案](field-notes/extraction-scores-and-changing-ground-truth.md#lessons-and-trade-offs)：私有參考表的審查發現，預期值混雜了來源事實、業務預設值與外部紀錄。一個看似是模型的錯誤，可能反而需要修正標籤或釐清任務。
@@ -238,7 +238,7 @@
 | 依此順序閱讀 | 要檢視什麼 | 繼續之前要回答的問題 |
 | --- | --- | --- |
 | [代理人撰寫的標準答案](field-notes/agent-written-answer-keys.md#testing-one-proposed-fix) | 一個私人家教專案與一個小型建構實驗：只看輸出的評分接受了沒有改動的重構練習；結構檢查與額外輸入則抓到了不同的錯誤提交。 | 原本的檢查缺少了哪一項需求？新的控制仍然無法證明什麼？ |
-| [影片成品驗證](field-notes/agent-video-artifact-validation.md#lessons-and-trade-offs) | 一個第一手事件，區分了核准的剪輯計畫、存下來的時間軸與實際播放。 | 為什麼計畫可能是對的，成品或觀看體驗卻是錯的？ |
+| [影片產出物驗證](field-notes/agent-video-artifact-validation.md#lessons-and-trade-offs) | 一個第一手事件，區分了核准的剪輯計畫、存下來的時間軸與實際播放。 | 為什麼計畫可能是對的，產出物或觀看體驗卻是錯的？ |
 | [抽取分數與變動的標準答案](field-notes/extraction-scores-and-changing-ground-truth.md#lessons-and-trade-offs) | 私有參考表的審查發現，文件事實、業務預設值與外部紀錄混進了預期值。 | 什麼時候應該修正標籤、釐清任務或提供其他來源，而不是更換模型？ |
 
 **套用看看：** 在你自己的系統裡挑一項需求。寫下能確立它的證據、目前的檢查可能接受的一個不完整結果，以及一個應該失敗的控制案例。用假想的系統也可以。
@@ -277,13 +277,13 @@
 
 **課程起點：** [第 1 講：複合系統](lectures/01-introduction-to-agentic-systems.md#compound-systems-and-control)、[第 4 講：工具使用](lectures/04-tool-use.md)與[第 8 講：多代理人系統](lectures/08-multi-agent-systems.md)。從[工作流程與代理人](concepts/workflows-vs-agents.md)與[結構化輸出與驗證](concepts/structured-output-and-validation.md#three-distinct-checks)開始。
 
-從安全的角度來看，請繼續閱讀[第 17 講：從設計著手的防禦](lectures/17-safety-and-risks.md#part-5-defense-by-design-pdf-pages-50-62)與[控制流程與資料流程防禦](concepts/control-flow-and-data-flow-defenses.md)。用[執行期監控與監督](concepts/runtime-monitoring-and-oversight.md)來問：審查者能觀察到什麼、能阻止什麼。下面的案例說明的是執行與審查的邊界；它們不是能抵抗該講中注入或共謀攻擊的證據。
+從安全的角度來看，請繼續閱讀[第 17 講：從設計著手的防禦](lectures/17-safety-and-risks.md#part-5-defense-by-design-pdf-pages-50-62)與[控制流與資料流防禦](concepts/control-flow-and-data-flow-defenses.md)。用[執行期監控與監督](concepts/runtime-monitoring-and-oversight.md)來問：審查者能觀察到什麼、能阻止什麼。下面的案例說明的是執行與審查的邊界；它們不是能抵抗該講中注入或共謀攻擊的證據。
 
 | 依此順序閱讀 | 要檢視什麼 | 繼續之前要回答的問題 |
 | --- | --- | --- |
 | [有界的警報調查](field-notes/alert-investigation.md) | 第一手實務：程式掌管已知的路由與值；模型解讀證據；系統變更需要人工核准。它的回饋到評估迴圈還在規劃中。 | 哪些決定是固定的？哪些需要判斷？參數驗證器無法確立什麼？ |
 | [hooks 與技能](field-notes/hooks-as-guardrails-skills-as-advice.md#lessons-and-trade-offs) | 一位貢獻者的外掛測試，區分了由模型載入的建議與由宿主執行的關卡；新手情境是模擬的，而且各宿主的能力不同。 | 一條規則的哪個部分是被強制執行的、只是提供給上下文的，或是留給人工核准的？ |
-| [程式開發代理人的驗證關卡](field-notes/agent-pipeline-verification-gates.md) | 分階段管線、重新驗證，以及分開的已驗證／未驗證狀態的第一手經驗；沒有對關卡成效的對照比較。 | 誰產出成品？誰檢查它？當驗證無法完成時會發生什麼事？ |
+| [程式開發代理人的驗證關卡](field-notes/agent-pipeline-verification-gates.md) | 分階段管線、重新驗證，以及分開的已驗證／未驗證狀態的第一手經驗；沒有對關卡成效的對照比較。 | 誰產出產出物？誰檢查它？當驗證無法完成時會發生什麼事？ |
 
 **套用看看：** 把一個有重大後果的行動，從提出、值驗證、授權、執行到回讀整個對應出來。說出每一步的決定者。哪一項缺少的控制，是再加一條技能指示也無法補上的？
 
@@ -306,7 +306,7 @@
 
 ### 回饋與改進
 
-**課程起點：** [第 9 講：最佳化](lectures/09-optimization.md)與[第 12 講：資料品質](lectures/12-data-selection-and-quality.md)。參考[以回饋為依據的修訂](concepts/feedback-grounded-revision.md)與[由代理人驅動的最佳化迴圈](concepts/agent-driven-optimization-loops.md)。
+**課程起點：** [第 9 講：最佳化](lectures/09-optimization.md)與[第 12 講：資料品質](lectures/12-data-selection-and-quality.md)。參考[以回饋為依據的修正](concepts/feedback-grounded-revision.md)與[由代理人驅動的最佳化迴圈](concepts/agent-driven-optimization-loops.md)。
 
 | 依此順序閱讀 | 要檢視什麼 | 繼續之前要回答的問題 |
 | --- | --- | --- |

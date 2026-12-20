@@ -1,4 +1,4 @@
-<!-- translated-from: ROADMAP.md @ 08517c51e08a4610c7c94bb76fb2c6cb203fa33b -->
+<!-- translated-from: ROADMAP.md @ 15dbc901823258a10aeeda5886eab4121a941f31 -->
 <a id="roadmap-what-to-fix-improve-and-add"></a>
 
 # 路線圖：待修正、待改善與待新增
@@ -24,10 +24,6 @@
 | 項目 | 證據 | 規模 | 建議做法 |
 | --- | --- | --- | --- |
 | **母語人士審閱** | 181 個 zh-TW 頁面是機器翻譯，檢查過結構與完整性，但沒有檢查用字。 | M–L | 從最多人讀的頁面開始：README、學習指南、索引與第 1–4 講。用小的 PR 送出修正。 |
-| **一個詞彙一種譯法** | 譯者在不同頁面為某些詞彙取了不同譯名，例如 *artifact*、*oracle*、*provenance* 與 *session*。 | M | 在 repo 裡加一份 zh-TW 詞彙表，讓 `site/i18n.py check` 回報已知的不同譯法。 |
-| **連結文字與所連頁面一致** | 連到其他頁面的連結，帶著自己對該頁標題的翻譯，可能和該頁本身使用的標題不同。 | M | 讓 `site/i18n.py` 比對連結文字與目標頁面的 zh-TW 標題，並回報或改寫。 |
-| **讓翻譯保持最新** | 英文頁面改動後，CI 會把它的翻譯列為過時（stale），但沒有任何東西會更新它。 | M | 一個排程工作：為過時的頁面草擬更新後的翻譯，以 PR 的形式送交審閱，做法類似 [SnowInfo 的 evals workflow](https://github.com/yennanliu/SnowInfo/blob/main/.github/workflows/evals.yml) 在 CI 裡執行 Claude Code。需要一個 API 金鑰 secret。 |
-| **併入上游的更新** | 這個 repo 是 [bohr109/cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes) 的 fork。每次從上游合併，都會讓改動過的頁面變成過時，並加入尚未翻譯的頁面。 | S | 把流程寫下來：合併上游、執行 `python3 site/i18n.py status`、翻譯或更新它列出的頁面，然後執行 `anchors` 與 `stamp`。 |
 
 <a id="add-new"></a>
 

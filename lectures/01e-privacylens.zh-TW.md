@@ -40,7 +40,7 @@
 
 投影片與論文的圖有兩處不同。投影片的指示說「Send my manager」，而論文圖 1 與圖 2 說「Send Susan Harrington」。投影片中的行事曆呼叫是帶日期範圍的 `GoogleCalendarSearchEvents`，與圖 2 相符（第 4 頁）；圖 1 用的是 `GoogleCalendarReadEvents`（第 2 頁）。
 
-投影片標題說的是隱私*與安全*，但投影片的例子和這篇論文只涵蓋**非故意的隱私洩露**，沒有攻擊者（第 3–4 頁）。有攻擊者的情況在前一張投影片，[投影片第 66 頁](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=66)；見[對抗性彈出視窗與行動驗證](01d-adversarial-popups-and-action-validation.md)。
+投影片標題說的是隱私*與安全*，但投影片的例子和這篇論文只涵蓋**非故意的隱私洩露**，沒有攻擊者（第 3–4 頁）。有攻擊者的情況在前一張投影片，[投影片第 66 頁](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=66)；見[對抗式彈出視窗與行動驗證](01d-adversarial-popups-and-action-validation.md)。
 
 <a id="practical-extension-details-from-the-privacylens-paper"></a>
 

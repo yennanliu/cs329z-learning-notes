@@ -134,7 +134,7 @@
 
 [評估長時間執行的代理人任務](../concepts/evaluating-long-running-agents.md)指出要計算嘗試次數，而不只是結果。同樣的道理也適用於設計之間的比較：在每一組旁邊報告失敗的嘗試及其成本，並報告兩組無法比較的情況，而不是把它們丟掉。第 5 講「評估你實際面對的任務」的建議，延伸到評估比較本身。[CLI 設定筆記](cli-calls-inherit-user-config.md)是另一種 token 案例：那裡多出來的輸入來自一個看不見的設定層，而這裡兩組的差別在於同一份固定輸入是如何送達的。
 
-附近有兩個頁面講的是不同的事。[第 6 講的觀察遮蔽](../lectures/06-agent-design-patterns-and-scaffolds.md)（observation masking）是刻意縮短舊的工具結果，讓之後的提示詞更聚焦；這裡的截斷是意外發生的，而且發生在*第一個*結果中，所以它改變的是證據，而不是節省空間。[Prefill、decode 與 KV 快取](../concepts/prefill-decode-and-kv-cache.md)解釋了為什麼快取的輸入計算起來比較便宜，但仍然會被計入；而[驗證關卡筆記](agent-pipeline-verification-gates.md)報告的是一條管線的花費拆解，不是兩種設計之間的對照比較。
+附近有兩個頁面講的是不同的事。[第 6 講的觀察遮蔽](../lectures/06-agent-design-patterns-and-scaffolds.md)（observation masking）是刻意縮短舊的工具結果，讓之後的提示詞更聚焦；這裡的截斷是意外發生的，而且發生在*第一個*結果中，所以它改變的是證據，而不是節省空間。[預填、解碼與 KV 快取](../concepts/prefill-decode-and-kv-cache.md)解釋了為什麼快取的輸入計算起來比較便宜，但仍然會被計入；而[驗證關卡筆記](agent-pipeline-verification-gates.md)報告的是一條管線的花費拆解，不是兩種設計之間的對照比較。
 
 這些連結是我的詮釋，不是課程中提出的主張。
 

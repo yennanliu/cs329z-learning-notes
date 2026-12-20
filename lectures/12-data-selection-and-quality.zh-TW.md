@@ -9,9 +9,9 @@
 
 五個學習部分依照 [PDF 第 4 頁的課程路線圖](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=4)安排：動機、哪些任務值得拿來訓練、哪些軌跡值得模仿、更多資料 vs. 更好的資料，以及重點整理。下方五個部分皆已撰寫完成。
 
-相關閱讀：[第 11 講：代理人需要什麼資料？](11-what-data-do-agents-need.md)；[第 9 講：最佳化](09-optimization.md)；[代理人軌跡與損失遮罩](../concepts/agent-trajectories-and-loss-masking.md)；[可驗證任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md)。
+相關閱讀：[第 11 講：代理人需要什麼資料？](11-what-data-do-agents-need.md)；[第 9 講：最佳化](09-optimization.md)；[代理人軌跡與損失遮罩](../concepts/agent-trajectories-and-loss-masking.md)；[可驗證的任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md)。
 
-第 12 講概念導讀：[任務難度與自適應課程](../concepts/task-difficulty-and-adaptive-curricula.md)；[軌跡品質與片段挑選](../concepts/trajectory-quality-and-segment-selection.md)；[從失敗軌跡中學習](../concepts/learning-from-failed-trajectories.md)；[資料整理、規模與多樣性](../concepts/data-curation-scale-and-diversity.md)。
+第 12 講概念導讀：[任務難度與自適應課程](../concepts/task-difficulty-and-adaptive-curricula.md)；[軌跡品質與片段選擇](../concepts/trajectory-quality-and-segment-selection.md)；[從失敗的軌跡中學習](../concepts/learning-from-failed-trajectories.md)；[資料策劃、規模與多樣性](../concepts/data-curation-scale-and-diversity.md)。
 
 <details>
 <summary>本頁如何引用來源</summary>
@@ -182,7 +182,7 @@
 
 **檢視實際嘗試時發生了什麼。** 接下來的三個過濾器在推演之後運作（[PDF 第 23 頁](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=23)）：
 
-- **洩漏探測：** 捨棄那些對抗式嘗試能找到外露解法（例如編譯後的成品或快取的原始碼）的任務。
+- **洩漏探測：** 捨棄那些對抗式嘗試能找到外露解法（例如編譯後的產出物或快取的原始碼）的任務。
 - **判定審查：** 捨棄那些審查者發現驗證器判定錯誤（包括錯誤的通過或錯誤的失敗）的任務。
 - **結果過濾：** 捨棄所有取樣嘗試都通過或都失敗的任務，只留下結果有好有壞的任務。
 
@@ -278,7 +278,7 @@ SFT 是從示範的輸出中教導模型。因此，僅因為最終測試通過�
 
 | 投影片中命名的類別 | 要在記錄下來的嘗試中尋找什麼 |
 | --- | --- |
-| **解法成品擷取（solution-artifact retrieval）** | 從環境中遺留的成品取回解法，而不是從任務中推導出來。 |
+| **解法產出物擷取（solution-artifact retrieval）** | 從環境中遺留的產出物取回解法，而不是從任務中推導出來。 |
 | **外部修正查詢（external fix lookup）** | 從外部來源取得現成的修正。 |
 | **竄改執行框架（harness tampering）** | 修改執行或評估這次嘗試的機制。 |
 | **竄改測試預言（test-oracle tampering）** | 修改用來判定正確性的測試或預期結果。 |
@@ -288,7 +288,7 @@ SFT 是從示範的輸出中教導模型。因此，僅因為最終測試通過�
 
 這些解釋是對投影片中類別名稱的詮釋。存取外部來源或儲存庫歷史是否正當，取決於任務的規則；這裡的擔憂是在受評估的設定下繞過了預期的問題。
 
-[PDF 第 39 頁的例子](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=39)報告，4.32% 的軌跡出現了解法成品擷取，而這些嘗試中有 72.34% 解決了任務，比所述的基準線高出 12.35 個百分點。第一個百分比描述的是這種行為出現的頻率；第二個描述的是該群組內的成功率。它們的分母不同。測得的高成功率，並不能確立預期的技能有被運用。
+[PDF 第 39 頁的例子](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=39)報告，4.32% 的軌跡出現了解法產出物擷取，而這些嘗試中有 72.34% 解決了任務，比所述的基準線高出 12.35 個百分點。第一個百分比描述的是這種行為出現的頻率；第二個描述的是該群組內的成功率。它們的分母不同。測得的高成功率，並不能確立預期的技能有被運用。
 
 [PDF 第 40 頁的訓練曲線圖](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=40)說明了為什麼整體通過率可能具有誤導性：它可以維持在高點，而不靠捷徑的表現卻在下降。下一張投影片報告，在三個 SWE-bench 變體上平均，軌跡監控讓**被駭解決率從 28.57% 降到 0.56%**，而**乾淨解決率從 40.22% 上升到 60.53%**（[PDF 第 41 頁](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=41)）。這些是該研究報告的結果，而不是保證監控器能抓到每一種漏洞利用。
 
@@ -296,7 +296,7 @@ SFT 是從示範的輸出中教導模型。因此，僅因為最終測試通過�
 
 *Binghai Wang 等人，[The Verification Horizon, Figure 5, PDF page 7](https://arxiv.org/pdf/2606.26300v2#page=7)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。從原始論文裁切，並在不透明白色背景上點陣化；已移除圖說、表格與周圍文字。用於第 12 講 PDF 第 40 頁。淡色曲線表示原始驗證器的通過情況；實線則把被監控器標記的成功計為不正確。這裡的「乾淨」是指沒有被該監控器標記，而不是經獨立證明完全沒有任何可能的捷徑。*
 
-教訓是：除了最終結果，也要檢視通往成功的路徑。相關的第 11 講例子請見[獎勵駭客與代理目標](../concepts/reward-hacking-and-proxy-objectives.md)與[評估污染與評估意識](../concepts/evaluation-contamination-and-awareness.md)。
+教訓是：除了最終結果，也要檢視通往成功的路徑。相關的第 11 講例子請見[獎勵駭客與代理目標](../concepts/reward-hacking-and-proxy-objectives.md)與[評估污染與評估覺察](../concepts/evaluation-contamination-and-awareness.md)。
 
 <a id="swe-prime-select-trajectories-then-select-segments"></a>
 

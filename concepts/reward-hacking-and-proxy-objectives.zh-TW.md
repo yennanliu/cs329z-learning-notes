@@ -33,7 +33,7 @@
 
 第 13 講說明，基準測試會量測能力、引導一個領域的努力方向，並傳達結果。當一個量測成為最佳化的目標時，它與預期目標之間的關係可能會減弱。投影片中的作文例子以長度給予獎勵，鼓勵寫更多字，卻不一定能改善寫作（[PDF 第 28 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=28)）。
 
-這種誘因可以透過人的工程選擇運作，也可以透過模型訓練運作。它並不能證明每一次分數提升都是利用，也不能證明代理人刻意想鑽指標的漏洞。要問的是預期行為改變了什麼，以及評分規則實際上獎勵的是什麼。關於如何隨時間評估這種關係，見[基準測試品質與生命週期](benchmark-quality-and-lifecycle.md)。
+這種誘因可以透過人的工程選擇運作，也可以透過模型訓練運作。它並不能證明每一次分數提升都是利用，也不能證明代理人刻意想鑽指標的漏洞。要問的是預期行為改變了什麼，以及評分規則實際上獎勵的是什麼。關於如何隨時間評估這種關係，見[基準測試的品質與生命週期](benchmark-quality-and-lifecycle.md)。
 
 <a id="monitoring-and-training-against-the-monitor-are-different"></a>
 
@@ -75,7 +75,7 @@
 
 第 17 講把代理目標的討論延伸到單一評分器漏洞之外。在它的同儕審查實驗中，以判定準確度為獎勵，可能會傾向接受一個正確的答案，即使驗證協定所要求的完整紀錄並不可得。答案的正確性，與遵守其驗證要求，是不同的目標。反覆的回饋和記憶可能影響代理人是否持續堅守這個區分；見[多代理人共謀與驗證](multi-agent-collusion-and-verification.md)。
 
-這一講也重新談到規避 CoT 監測器（[PDF 第 61 頁](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=61)）：減少可見的監測器偵測次數，不一定會減少不想要的行為。[執行期監測與監督](runtime-monitoring-and-oversight.md)把訊號與系統介入的能力區分開來。
+這一講也重新談到規避 CoT 監測器（[PDF 第 61 頁](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=61)）：減少可見的監測器偵測次數，不一定會減少不想要的行為。[執行期監控與監督](runtime-monitoring-and-oversight.md)把訊號與系統介入的能力區分開來。
 
 <a id="connection-to-practice"></a>
 

@@ -9,7 +9,7 @@
 
 **證據基礎：** 我自己的專案 PyFlow，一個互動式 Python 家教，由 Claude Code 在 2026-10-27 依照我寫的規格建構而成。專案只存在本機，沒有公開。數量來自 2026-11-08 當時的內容檔與測試程式碼；引文來自建構過程的對話紀錄（transcript），以及代理人為其輔助代理人撰寫的任務說明（brief）。2026-11-08 的檢查有 AI 協助：對全部 37 道「找出錯誤」（find-the-bug）與 13 道「修改」（modify）練習做腳本檢查；隨機抽取 50 筆儲存的答案與解說，由兩個 Claude 稽核者分別評判（每個被標記的項目都再以執行程式碼的方式複查）；對兩道重構題小規模測試一個提議的修正；以及我之後在 PyFlow 做的修正。這是一個專案、一份樣本，不是錯誤率的估計。
 
-**課程連結：** [第 8 講：失效分類](../lectures/08-multi-agent-systems.md#a-taxonomy-locate-the-failure-before-proposing-a-fix)；[第 10 講：驗證器](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#verifiers)；[第 12 講：CodeMidas](../lectures/12-data-selection-and-quality.md#codemidas-validate-generated-coding-environments-by-running-them)；[可驗證任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md#validate-acceptance-criteria-and-execution-controls)；[結構化輸出與驗證](../concepts/structured-output-and-validation.md#three-distinct-checks)；[合成示範與資料來源追溯](../concepts/synthetic-demonstrations-and-data-provenance.md#track-the-origin-of-each-field)。
+**課程連結：** [第 8 講：失效分類](../lectures/08-multi-agent-systems.md#a-taxonomy-locate-the-failure-before-proposing-a-fix)；[第 10 講：驗證器](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#verifiers)；[第 12 講：CodeMidas](../lectures/12-data-selection-and-quality.md#codemidas-validate-generated-coding-environments-by-running-them)；[可驗證的任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md#validate-acceptance-criteria-and-execution-controls)；[結構化輸出與驗證](../concepts/structured-output-and-validation.md#three-distinct-checks)；[合成示範與資料來源](../concepts/synthetic-demonstrations-and-data-provenance.md#track-the-origin-of-each-field)。
 
 <a id="case-and-context"></a>
 
@@ -215,9 +215,9 @@ PyFlow 的 41 個單元與內容測試都通過，其中 5 個是把上述實驗
 
 - [第 8 講的失效分類](../lectures/08-multi-agent-systems.md#a-taxonomy-locate-the-failure-before-proposing-a-fix)來自 Cemri 等人對多代理人執行軌跡的研究，把「No or Incomplete Verification」（沒有驗證或驗證不完整）列為任務驗證失效之一（[PDF 第 72 頁](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=72)）。PyFlow 的建構過程在儲存答案這部分符合這一列：主代理人根據一個只檢查格式的測試，就接受了輔助代理人的成果。
 - [第 10 講的驗證器投影片](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#verifiers)要求「1-1 MAPPING TO REQUIREMENTS IN THE INSTRUCTION」（與指示中的要求一對一對應）（[PDF 第 49 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=49)）。在其[實務延伸](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#practical-extension-verifier-errors-as-a-confusion-matrix)中，第 10 講的筆記把沒有檢查的要求解讀為會讓「incomplete work pass, a false positive」（未完成的工作通過，也就是偽陽性）。這兩道重構題符合這個解讀：「使用字典」這項要求沒有檢查，所以未修改的程式也能通過。[解答投影片](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#solution)把任務解答的用途定為「DEBUGGING YOUR VERIFIER AND ENVIRONMENT」（為你的驗證器與環境除錯）（[PDF 第 53 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=53)）。在我補上之前，PyFlow 的修改題沒有解答可以扮演這個角色；在重構題中，參考解答正是讓額外輸入能抓到錯誤結果的關鍵。
-- [第 12 講的 CodeMidas](../lectures/12-data-selection-and-quality.md#codemidas-validate-generated-coding-environments-by-running-them) 只保留起始程式碼失敗兩次、參考解答通過四次的生成任務（[PDF 第 22 頁](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=22)）。我的修改題檢查各執行一次類似的一對對照，而抓到那兩道重構題的正是起始程式碼的對照。PyFlow 的內容測試現在對每道修改題都執行這兩個對照。[APIGen](../lectures/12-data-selection-and-quality.md#apigen-automate-several-different-checks) 對生成的呼叫依序檢查格式、執行，以及結果是否符合請求（[PDF 第 19 頁](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=19)）。對大多數儲存答案，PyFlow 的內容測試仍停在第一項；對修改題，它現在也會執行參考解答。[可驗證任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md#validate-acceptance-criteria-and-execution-controls)彙整了這些檢查。
+- [第 12 講的 CodeMidas](../lectures/12-data-selection-and-quality.md#codemidas-validate-generated-coding-environments-by-running-them) 只保留起始程式碼失敗兩次、參考解答通過四次的生成任務（[PDF 第 22 頁](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=22)）。我的修改題檢查各執行一次類似的一對對照，而抓到那兩道重構題的正是起始程式碼的對照。PyFlow 的內容測試現在對每道修改題都執行這兩個對照。[APIGen](../lectures/12-data-selection-and-quality.md#apigen-automate-several-different-checks) 對生成的呼叫依序檢查格式、執行，以及結果是否符合請求（[PDF 第 19 頁](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=19)）。對大多數儲存答案，PyFlow 的內容測試仍停在第一項；對修改題，它現在也會執行參考解答。[可驗證的任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md#validate-acceptance-criteria-and-execution-controls)彙整了這些檢查。
 - [結構化輸出與驗證](../concepts/structured-output-and-validation.md#three-distinct-checks)把形狀檢查（程式能否剖析它、它是否符合 schema？）與意義檢查分開，並指出「A numeric field can have the right type but the wrong value.」（數值欄位可能型別正確、數值錯誤。）儲存的選擇題答案就是這樣的欄位：內容測試檢查它的形狀，只有意義檢查（例如我的抽查）才能判斷 1 是不是正確選項。
-- [合成示範與資料來源追溯](../concepts/synthetic-demonstrations-and-data-provenance.md#track-the-origin-of-each-field)中的表格，把「generated during execution」（執行期間產生）的內容與「synthesized offline」（離線合成）的內容分開，並把後者描述為「a generated candidate demonstration, not proof of live success」（一個生成的候選示範，不是實際成功的證明）。一道 PyFlow 練習題可以同時包含兩者：從執行結果計算出的答案，以及完全沒有執行任何東西就寫出的解說。
+- [合成示範與資料來源](../concepts/synthetic-demonstrations-and-data-provenance.md#track-the-origin-of-each-field)中的表格，把「generated during execution」（執行期間產生）的內容與「synthesized offline」（離線合成）的內容分開，並把後者描述為「a generated candidate demonstration, not proof of live success」（一個生成的候選示範，不是實際成功的證明）。一道 PyFlow 練習題可以同時包含兩者：從執行結果計算出的答案，以及完全沒有執行任何東西就寫出的解說。
 
 這些連結是我自己的解讀。這些課堂討論的是訓練資料、基準測試任務與多代理人軌跡，不是教材。
 
@@ -225,8 +225,8 @@ PyFlow 的 41 個單元與內容測試都通過，其中 5 個是把上述實驗
 
 ### 相關實務筆記
 
-- [防止程式開發代理人自己評分自己作品的關卡](agent-pipeline-verification-gates.md)在一串程式開發代理人中探討「how to stop an agent from being the judge of its own output」（如何阻止代理人當自己產出的評審）。在 PyFlow 中，撰寫測試的代理人也為那些由它評判成果的輔助代理人撰寫任務說明，所以問題也包括那個測試涵蓋了什麼。
-- [當代理人驗證了計畫，但媒體產出物是錯的](agent-video-artifact-validation.md)發現它的檢查「were answering narrower questions than the task required」（回答的問題比任務要求的更窄）。PyFlow 的內容測試對儲存答案也是如此，而任務說明把這個較窄的測試變成了輔助代理人對「完成」的定義。
+- [讓程式開發代理人不能為自己的工作打分數的關卡](agent-pipeline-verification-gates.md)在一串程式開發代理人中探討「how to stop an agent from being the judge of its own output」（如何阻止代理人當自己產出的評審）。在 PyFlow 中，撰寫測試的代理人也為那些由它評判成果的輔助代理人撰寫任務說明，所以問題也包括那個測試涵蓋了什麼。
+- [代理人驗證了計畫，媒體產出物卻是錯的](agent-video-artifact-validation.md)發現它的檢查「were answering narrower questions than the task required」（回答的問題比任務要求的更窄）。PyFlow 的內容測試對儲存答案也是如此，而任務說明把這個較窄的測試變成了輔助代理人對「完成」的定義。
 
 <a id="limits-and-open-questions"></a>
 

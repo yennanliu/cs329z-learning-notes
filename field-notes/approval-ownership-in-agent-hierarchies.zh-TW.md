@@ -131,7 +131,7 @@ signs as "the requester"   signs as "the supervising session"
 
 ### 與三篇相關實務筆記的關係
 
-- [核准一項記憶更正並沒有驗證該主張](inferred-attribution-in-durable-memory.md)談的是一個人確實核准了，而這項核准隨後被解讀為檢查過內容。這裡的問題更早：這究竟是誰的核准。
+- [核准一項記憶更正，並沒有驗證那個主張](inferred-attribution-in-durable-memory.md)談的是一個人確實核准了，而這項核准隨後被解讀為檢查過內容。這裡的問題更早：這究竟是誰的核准。
 - [hook 是防護機制，skill 是建議](hooks-as-guardrails-skills-as-advice.md)談的是規則應該放在哪裡。在我的案例中，拒絕來自宿主，而不是我寫的任何東西，所以這篇筆記談的是如何與這樣的檢查共處，而不是如何建構一個。
 - [在代理人動手建構之前先對問題達成共識](first-principles-document-against-drift.md)談的是如何避免長時間的代理人工作偏離問題。這篇筆記涵蓋了一道在無人看管的執行期間服務同一目標的防線：已核准規格中的測試，只有在需求提出者親自核准時才會修改。兩者相輔相成：一個確立工作的目的，另一個阻止無人看管的工作階段悄悄改變它。
 

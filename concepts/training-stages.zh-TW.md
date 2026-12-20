@@ -39,7 +39,7 @@
 | **RL** | 圖示設定中由學生模型產生的嘗試。 | 任務獎勵。 |
 | **On-policy 蒸餾（on-policy distillation）** | 目前學生模型的嘗試。 | 教師模型在學生產生的前綴上給出的 token 機率。 |
 
-SFT 描述的是一種訓練方法；蒸餾描述的是從教師模型轉移知識。用教師模型產生的示範進行 SFT，本身就是蒸餾。它和圖中的 on-policy 方法的差別，在於訓練軌跡（trajectory）的來源與所提供的回饋。請見[蒸餾與 on-policy 學習](distillation-and-on-policy-learning.md)和[獎勵與相對優勢](rewards-and-relative-advantages.md)。
+SFT 描述的是一種訓練方法；蒸餾描述的是從教師模型轉移知識。用教師模型產生的示範進行 SFT，本身就是蒸餾。它和圖中的 on-policy 方法的差別，在於訓練軌跡（trajectory）的來源與所提供的回饋。請見[蒸餾與同策略學習](distillation-and-on-policy-learning.md)和[獎勵與相對優勢](rewards-and-relative-advantages.md)。
 
 訓練階段指的是模型開發中的各個階段；這些方法可以在同一個階段內組合使用。只把同樣的示範當作提示詞上下文重複使用，並不會更新模型權重。請見[少樣本示範](few-shot-demonstrations-and-bootstrapping.md)和[選擇最佳化策略](lm-programs-and-optimization.md#choose-and-combine-strategies)。
 
@@ -49,7 +49,7 @@ SFT 描述的是一種訓練方法；蒸餾描述的是從教師模型轉移知�
 
 [第 11 講：代理人資料的類型](../lectures/11-what-data-do-agents-need.md#part-2-types-of-agent-data-pdf-pages-12-18)說明同一個環境如何提供許多次推演（rollout）（[PDF 第 13-17 頁](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=13)）。把這些推演的軌跡整理成示範輸出，可以用於 SFT；為嘗試評分，則能為 RL 提供獎勵。環境是用來進行嘗試的設定，本身並不是一份記錄下來的解答。
 
-在圖示的 SFT 設定中，代理人輸出的 token 是預測目標，而指令與工具結果則作為這些預測的條件。損失遮罩（loss mask）會讓只屬於上下文的 token 不直接計入預測損失；它並不會讓模型讀不到這些 token。請見[代理人軌跡與損失遮罩](agent-trajectories-and-loss-masking.md)。關於建立練習用的設定，請見[可驗證任務與環境合成](verifiable-tasks-and-environment-synthesis.md)。
+在圖示的 SFT 設定中，代理人輸出的 token 是預測目標，而指令與工具結果則作為這些預測的條件。損失遮罩（loss mask）會讓只屬於上下文的 token 不直接計入預測損失；它並不會讓模型讀不到這些 token。請見[代理人軌跡與損失遮罩](agent-trajectories-and-loss-masking.md)。關於建立練習用的設定，請見[可驗證的任務與環境合成](verifiable-tasks-and-environment-synthesis.md)。
 
 <a id="why-it-matters-for-agents"></a>
 

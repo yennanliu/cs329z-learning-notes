@@ -1,0 +1,27 @@
+{
+  "about": "The Traditional Chinese chosen for terms the translations use often or rendered in more than one way. A variant listed here is reported by `python3 site/i18n.py check` in a translation whose English page uses the term. `allow` lists longer words that contain a variant but mean something else. To change a choice, change it here and in the pages, in one pull request.",
+  "terms": [
+    {"en": "agent", "zh": "代理人", "variants": ["智能體", "智慧體"]},
+    {"en": "subagent", "zh": "子代理人"},
+    {"en": "artifact", "zh": "產出物", "variants": ["成品", "產物"], "allow": ["副產物"]},
+    {"en": "benchmark", "zh": "基準測試"},
+    {"en": "context engineering", "zh": "上下文工程", "variants": ["脈絡工程", "語境工程"]},
+    {"en": "context window", "zh": "上下文視窗", "variants": ["上下文窗口", "脈絡視窗"]},
+    {"en": "fail-closed", "zh": "失敗即關閉"},
+    {"en": "field note", "zh": "實務筆記", "variants": ["現場筆記", "田野筆記"]},
+    {"en": "grader", "zh": "評分器", "note": "評分者 for a person who grades."},
+    {"en": "guardrail", "zh": "防護機制", "variants": ["護欄"]},
+    {"en": "harness", "zh": "執行框架"},
+    {"en": "observation masking", "zh": "觀察遮蔽", "variants": ["觀察遮罩"]},
+    {"en": "oracle", "zh": "神諭", "variants": ["判準", "預言"], "note": "An oracle solution (the reference solution of a task) is 標準解答."},
+    {"en": "orchestrator", "zh": "編排者"},
+    {"en": "prompt", "zh": "提示詞", "variants": ["提示語"]},
+    {"en": "provenance", "zh": "來源追溯", "variants": ["來源紀錄"], "note": "出處 is fine in running text for where a piece of content came from."},
+    {"en": "reward hacking", "zh": "獎勵駭客", "variants": ["獎勵駭取", "獎勵破解"]},
+    {"en": "rollout", "zh": "推演"},
+    {"en": "session", "zh": "工作階段", "variants": ["會話"], "note": "對話 is a conversation, not a session."},
+    {"en": "trajectory", "zh": "軌跡"},
+    {"en": "verifier", "zh": "驗證器"},
+    {"en": "workflow", "zh": "工作流程", "variants": ["工作流"], "allow": ["工作流程"]}
+  ]
+}

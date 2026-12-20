@@ -15,7 +15,7 @@
 
 ## 提議、評估與選擇
 
-反思式提示詞最佳化（reflective prompt optimization）利用先前嘗試的資訊提出候選指令，再執行任務來評估它們。目標模型的權重可以保持固定。對某個提議提示詞的有說服力的解釋，並不是它有效的證據；提供這個訊號的是評估。請見 [LM 程式與指標驅動的最佳化](lm-programs-and-optimization.md)。
+反思式提示詞最佳化（reflective prompt optimization）利用先前嘗試的資訊提出候選指令，再執行任務來評估它們。目標模型的權重可以保持固定。對某個提議提示詞的有說服力的解釋，並不是它有效的證據；提供這個訊號的是評估。請見 [LM 程式與以指標驅動的最佳化](lm-programs-and-optimization.md)。
 
 課堂對比了幾種機制：
 
@@ -44,7 +44,7 @@ TextGrad 的文字梯度是以語言表達的回饋，而不是穿過任意工�
 
 課堂上的基準測試結果是針對所展示設定的證據，而不是普遍適用的排名。**實務延伸：** 把提議與選擇用的案例和最終評估分開，除了平均分數也要檢視失敗類別，並把搜尋成本與反覆出現的提示詞長度納入考量。最佳化器無法確立其指標中遺漏的要求。
 
-關於重試單一任務與改善可重複使用組態之間的差異，請見[基於回饋的修訂](feedback-grounded-revision.md)。關於修改程式碼的實驗迴圈，請見[代理人驅動的最佳化](agent-driven-optimization-loops.md)。
+關於重試單一任務與改善可重複使用組態之間的差異，請見[以回饋為依據的修正](feedback-grounded-revision.md)。關於修改程式碼的實驗迴圈，請見[代理人驅動的最佳化](agent-driven-optimization-loops.md)。
 
 <a id="check-your-understanding"></a>
 

@@ -43,7 +43,7 @@
 
 ## 復原需要回饋，而不只是再猜一次
 
-AgentRefine 示範了在無效或沒有效果的行動之後，回饋如何引導出修正。這與要求模型在沒有引導下自我修正不同：環境提供了關於錯誤的證據。它也不同於單純在推論時進行反思（reflection），因為修正微調（refinement tuning）會用選定的示範目標來更新模型權重。請見[以回饋為根據的修訂](feedback-grounded-revision.md)與[代理人軌跡與損失遮罩](agent-trajectories-and-loss-masking.md)。
+AgentRefine 示範了在無效或沒有效果的行動之後，回饋如何引導出修正。這與要求模型在沒有引導下自我修正不同：環境提供了關於錯誤的證據。它也不同於單純在推論時進行反思（reflection），因為修正微調（refinement tuning）會用選定的示範目標來更新模型權重。請見[以回饋為依據的修正](feedback-grounded-revision.md)與[代理人軌跡與損失遮罩](agent-trajectories-and-loss-masking.md)。
 
 <a id="check-your-understanding"></a>
 

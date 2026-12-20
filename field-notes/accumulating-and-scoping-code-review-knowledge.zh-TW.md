@@ -9,7 +9,7 @@
 
 **證據基礎：** 自 2026 年 7 月起，在多個 repository 上營運一個常駐的 PR 審查機器人（由討論串觸發規則擷取）以及一個依路徑界定範圍的本機程式碼審查技能，所做的直接觀察。
 
-**課程連結：** [第 15 講：偏誤與驗證判斷](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#part-4-biases-and-validating-judgment-pdf-pages-69-82)；[評審偏誤與驗證](../concepts/judge-biases-and-validation.md)；[以模型進行評判](../concepts/model-based-judging.md)；[代理人的上下文工程](../concepts/context-engineering.md#the-idea)；[提示詞注入與信任邊界](../concepts/prompt-injection-and-trust-boundaries.md#track-authority-not-just-suspicious-wording)
+**課程連結：** [第 15 講：偏誤與驗證判斷](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#part-4-biases-and-validating-judgment-pdf-pages-69-82)；[評審偏差與驗證](../concepts/judge-biases-and-validation.md)；[以模型進行評判](../concepts/model-based-judging.md)；[代理人的上下文工程](../concepts/context-engineering.md#the-idea)；[提示詞注入與信任邊界](../concepts/prompt-injection-and-trust-boundaries.md#track-authority-not-just-suspicious-wording)
 
 <a id="case-and-context"></a>
 
@@ -59,7 +59,7 @@
 
 ## 課程連結
 
-[第 15 講](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#autometrics-learn-an-evaluator-from-a-small-human-labeled-set)與[評審偏誤與驗證](../concepts/judge-biases-and-validation.md#learn-criteria-and-weights-from-human-feedback)探討了評估者如何從人類回饋中學習標準，而不是依賴一份通用的評分準則。我們的 `learn:` 迴圈與提煉出的誤判清單，是在日常實務中逐步套用這個想法，但[驗證上的缺口](../concepts/judge-biases-and-validation.md#practical-extension-reserve-evidence-for-validation)仍然存在。新增一條規則針對的是觀察到的案例，並沒有保留的基準測試來驗證它能否泛化，或檢查新規則是否壓制了真陽性。
+[第 15 講](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#autometrics-learn-an-evaluator-from-a-small-human-labeled-set)與[評審偏差與驗證](../concepts/judge-biases-and-validation.md#learn-criteria-and-weights-from-human-feedback)探討了評估者如何從人類回饋中學習標準，而不是依賴一份通用的評分準則。我們的 `learn:` 迴圈與提煉出的誤判清單，是在日常實務中逐步套用這個想法，但[驗證上的缺口](../concepts/judge-biases-and-validation.md#practical-extension-reserve-evidence-for-validation)仍然存在。新增一條規則針對的是觀察到的案例，並沒有保留的基準測試來驗證它能否泛化，或檢查新規則是否壓制了真陽性。
 
 [以模型進行評判](../concepts/model-based-judging.md#specify-the-judgment-before-choosing-a-model)指出，當評審缺少正確的評分準則或狀態證據時，流暢的理由並不能證明判定正確。提供各專案的下游說明，能把模糊的先驗變成可檢查的專案特定標準。本機執行器依路徑條件載入，也對應了[代理人的上下文工程](../concepts/context-engineering.md#the-idea)中的「選擇」（`Select`）做法，不過我們沒有和一次載入所有規則的做法進行對照比較。
 
