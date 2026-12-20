@@ -69,6 +69,27 @@ test('the home page leads to the lectures and the other language', async ({ page
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
 });
 
+test('breadcrumbs show where a page sits, in both languages', async ({ page }) => {
+  await open(page, 'field-notes/alert-investigation/');
+  const crumbs = page.locator('.md-path__item');
+  await expect(crumbs).toHaveCount(3);
+  await expect(crumbs.nth(0)).toHaveText('Home');
+  await expect(crumbs.nth(1).locator('a')).toHaveAttribute('href', '../');
+  await expect(page.locator('.md-path [aria-current="page"]'))
+    .toHaveText((await page.locator('article h1').first().innerText()).replace(/¶$/, '').trim());
+
+  await open(page, 'zh-TW/field-notes/alert-investigation/');
+  await expect(page.locator('.md-path__item').first()).toHaveText('首頁');
+  await expect(page.locator('.md-path__item').nth(1)).toHaveText('實務筆記');
+
+  // A section's README is listed once, as the current page.
+  await open(page, 'field-notes/');
+  await expect(page.locator('.md-path__item')).toHaveCount(2);
+  // The home page has none.
+  await open(page, '');
+  await expect(page.locator('.md-path')).toHaveCount(0);
+});
+
 test('the language toggle keeps the reader on the same page', async ({ page }) => {
   await open(page, 'lectures/04-tool-use/');
   await page.locator('.lang-toggle__link').first().click();

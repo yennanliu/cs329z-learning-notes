@@ -5,6 +5,8 @@
 //   (localStorage), with no account, and a page read in one language counts
 //   in the other too.
 // - A reading progress bar at the top of the window.
+// - Long titles in the left navigation, cut to two lines, show in full on
+//   hover.
 // - Printing: collapsed sections (<details>) open before printing.
 (function () {
   var KEY = "cs329z-read";
@@ -98,7 +100,19 @@
     update();
   }
 
+  // The left navigation cuts long titles to two lines (extra.css): those
+  // links get their full title as a tooltip.
+  function titleClampedLinks() {
+    document.querySelectorAll(".md-sidebar--primary .md-nav__link .md-ellipsis").forEach(function (span) {
+      var link = span.closest(".md-nav__link");
+      if (link && !link.title && span.scrollHeight > span.clientHeight + 1) {
+        link.title = span.textContent.trim();
+      }
+    });
+  }
+
   function init() {
+    titleClampedLinks();
     var read = load();
     addButton(read);
     markNavigation(read);

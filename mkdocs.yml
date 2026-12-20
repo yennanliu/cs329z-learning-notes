@@ -28,6 +28,8 @@ theme:
     repo: fontawesome/brands/github
   features:
     - navigation.tracking
+    # Breadcrumbs above the title (site/overrides/partials/path.html).
+    - navigation.path
     - navigation.tabs
     - navigation.sections
     - navigation.top
