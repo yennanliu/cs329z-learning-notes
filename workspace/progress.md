@@ -9,3 +9,5 @@
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/02b-inference-and-training-dry-run/
 
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/03-rag-and-agents/
+
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/04-tool-use/
