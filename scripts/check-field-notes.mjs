@@ -3,13 +3,16 @@ import { join, relative } from 'node:path';
 
 const required = ['Contributor', 'Source type', 'Evidence basis', 'Course connections'];
 const exempt = new Set(['readme.md', 'agents.md']);
+// Translations (note.zh-TW.md) translate the labels too; site/i18n.py checks
+// that they keep their English note's structure and links.
+const isTranslation = (name) => name.toLowerCase().endsWith('.zh-tw.md');
 
 function notesIn(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) return notesIn(path);
     return entry.isFile() && entry.name.endsWith('.md')
-      && !exempt.has(entry.name.toLowerCase()) ? [path] : [];
+      && !exempt.has(entry.name.toLowerCase()) && !isTranslation(entry.name) ? [path] : [];
   });
 }
 

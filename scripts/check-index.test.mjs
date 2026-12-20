@@ -57,3 +57,32 @@ test('new notes in existing or new folders need an INDEX.md link', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('a translation needs no INDEX.md link when its English page exists', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'check-index-'));
+  const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' }).trim();
+
+  try {
+    git('init', '-q');
+    git('config', 'user.name', 'Index Check');
+    git('config', 'user.email', 'index-check@example.invalid');
+    mkdirSync(join(dir, 'concepts'));
+    writeFileSync(join(dir, 'concepts', 'old-note.md'), '# Old note\n');
+    writeFileSync(join(dir, 'INDEX.md'), '[Old note](concepts/old-note.md)\n');
+    git('add', '.');
+    git('commit', '-qm', 'Initial index');
+    const base = git('rev-parse', 'HEAD');
+
+    writeFileSync(join(dir, 'concepts', 'old-note.zh-TW.md'), '# 舊筆記\n');
+    writeFileSync(join(dir, 'concepts', 'orphan.zh-TW.md'), '# 沒有英文版\n');
+    git('add', '.');
+    git('commit', '-qm', 'Add translations');
+
+    const result = spawnSync(process.execPath, [script, base], { cwd: dir, encoding: 'utf8' });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /concepts\/orphan\.zh-TW\.md/);
+    assert.doesNotMatch(result.stderr, /old-note\.zh-TW\.md/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

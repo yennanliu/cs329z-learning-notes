@@ -1,6 +1,7 @@
 name: Deploy site to GitHub Pages
 
-# Builds the notes into a website with MkDocs (site/build.sh) and publishes it
+# Builds the notes into a website with MkDocs (site/build.sh), in English and
+# Traditional Chinese, tests it, and publishes it
 # to GitHub Pages. Pull requests only build, so a change that breaks the site
 # shows up before merge; pushes to main build and deploy.
 # Requires Settings -> Pages -> Source: "GitHub Actions".
@@ -34,6 +35,14 @@ jobs:
         run: site/build.sh
         env:
           NO_MKDOCS_2_WARNING: '1'
+      # Unit tests of the site's scripts, the zh-TW translation checks, and
+      # tests of the built site (both languages, the language toggle).
+      - name: Test
+        run: python -m unittest discover -s site/tests -v
+        env:
+          SITE_DIR: _site
+      - name: Translation status (a report; never fails the build)
+        run: python site/i18n.py status --markdown >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
         with:

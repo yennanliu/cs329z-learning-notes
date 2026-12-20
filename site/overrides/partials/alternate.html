@@ -1,0 +1,17 @@
+{#-
+  Language toggle (replaces Material's language menu). With two languages, one
+  click goes to the same page in the other language. The links come from the
+  i18n plugin (mkdocs.yml), which points each one at the current page.
+-#}
+{% set current = i18n_page_locale or config.theme.language %}
+{% set short = {"en": "EN", "zh-TW": "中文"} %}
+{% set switch_to = {"en": "Switch to English", "zh-TW": "切換為繁體中文"} %}
+<div class="md-header__option lang-toggle">
+  {% for alt in config.extra.alternate if alt.lang != current %}
+    <a class="lang-toggle__link" href="{{ alt.link | url }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}"
+       title="{{ switch_to.get(alt.lang, alt.name) }}" aria-label="{{ switch_to.get(alt.lang, alt.name) }}">
+      {% include ".icons/material/translate.svg" %}
+      <span>{{ short.get(alt.lang, alt.name) }}</span>
+    </a>
+  {% endfor %}
+</div>

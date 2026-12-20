@@ -52,8 +52,12 @@ COUNTED = {
 }
 
 
+TRANSLATION = re.compile(r"\.zh-TW\.md$")
+
+
 def on_files(files, config):
-    uris = [f.src_uri for f in files.documentation_pages()]
+    # Count each page once, whichever language's file the build is using.
+    uris = {TRANSLATION.sub(".md", f.src_uri) for f in files.documentation_pages()}
     config.extra["counts"] = {
         key: sum(1 for uri in uris if pattern.fullmatch(uri))
         for key, pattern in COUNTED.items()
@@ -61,9 +65,24 @@ def on_files(files, config):
     return files
 
 
-def on_page_markdown(markdown: str, page, **kwargs) -> str:
-    if page.file.src_uri == "README.md":
-        page.meta["template"] = "home.html"
+H1 = re.compile(r"^# +(.+?)\s*#*\s*$", re.M)
+
+
+def page_title(markdown: str) -> str | None:
+    """The text of the page's first level-1 heading, without Markdown."""
+    in_fence = False
+    for line in markdown.split("\n"):
+        if FENCE.match(line):
+            in_fence = not in_fence
+            continue
+        m = None if in_fence else H1.match(line)
+        if m:
+            text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", m.group(1))  # links
+            return re.sub(r"[`*_]", "", text).strip()
+    return None
+
+
+def _escape_currency(markdown: str) -> str:
     lines, in_fence = [], False
     for line in markdown.split("\n"):
         if FENCE.match(line):
@@ -74,3 +93,18 @@ def on_page_markdown(markdown: str, page, **kwargs) -> str:
         else:
             lines.append(_escape_line(line))
     return "\n".join(lines)
+
+
+def on_page_markdown(markdown: str, page, **kwargs) -> str:
+    markdown = _escape_currency(markdown)
+    if page.file.src_uri in ("README.md", "README.zh-TW.md"):
+        page.meta["template"] = "home.html"
+        return markdown  # the home page's title is the site name
+    # MkDocs takes a page's title only from an H1 that opens the page. A
+    # translation opens with its translated-from marker and the H1's English
+    # anchor (site/i18n.py), so name the title here.
+    if "title" not in page.meta:
+        title = page_title(markdown)
+        if title:
+            page.meta["title"] = title
+    return markdown
