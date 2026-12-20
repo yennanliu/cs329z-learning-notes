@@ -47,7 +47,7 @@
 
 後繼的基準測試可能改變任務領域、介面或評分問題。課堂上舉例的序列並非全都是直接的版本升級。在把兩個分數當作進步的證據之前，要檢查它們的[任務與協定](benchmark-tasks-and-evaluation-protocols.md)是否仍支持這樣的比較。
 
-私有測試集、更新的任務與更強的評分器，分別處理不同的持久性風險（[PDF 第 60 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=60)）。它們並不能證明一個基準測試沒有汙染或無法被鑽漏洞。請見[評估汙染與評估意識](evaluation-contamination-and-awareness.md)。
+私有測試集、更新的任務與更強的評分器，分別處理不同的持久性風險（[PDF 第 60 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=60)）。它們並不能證明一個基準測試沒有汙染或無法被鑽漏洞。請見[評估污染與評估覺察](evaluation-contamination-and-awareness.md)。
 
 **實務延伸：** 基準測試品質與[訓練任務難度](task-difficulty-and-adaptive-curricula.md)服務於不同的目的。課程設計（curriculum）尋求對目前策略有資訊量的學習訊號；基準測試則尋求關於受評估系統的有用證據。中等的訓練成功率並不是普遍適用的基準測試設計目標。
 

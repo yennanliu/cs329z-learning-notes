@@ -52,7 +52,7 @@
 
 **實務延伸：** 評估一項選擇上的變更時，要記錄候選資料池、規則、保留數量、模型、配方與評估設定。盡可能固定其他變數。在一個不變的目標上進步，是關於那個目標的證據，並不會自動成為更廣泛泛化的證據。
 
-關於行為品質，請見[軌跡品質與片段選擇](trajectory-quality-and-segment-selection.md)；關於依目前模型選擇練習內容，請見[任務難度與適應性課程](task-difficulty-and-adaptive-curricula.md)。
+關於行為品質，請見[軌跡品質與片段選擇](trajectory-quality-and-segment-selection.md)；關於依目前模型選擇練習內容，請見[任務難度與自適應課程](task-difficulty-and-adaptive-curricula.md)。
 
 <a id="check-your-understanding"></a>
 

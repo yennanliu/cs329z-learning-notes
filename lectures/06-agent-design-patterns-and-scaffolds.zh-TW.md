@@ -191,7 +191,7 @@ LLMCompiler 把計畫做成一張依賴圖。彼此獨立的搜尋可以平行�
 
 **要帶走的重點：** 判斷任務是否需要在每次工具結果後由模型重新決策、跨嘗試的回饋、精簡的可執行行動，或是一份可由程式碼執行的計畫。這些模式可以並存，但每個額外的迴圈或呼叫都應該值得其成本，並且有可觀察的結果。
 
-關於這兩個跨領域的選擇，請見[何時決定下一個行動](../concepts/when-to-decide-the-next-action.md)與[以回饋為依據的修訂](../concepts/feedback-grounded-revision.md)。
+關於這兩個跨領域的選擇，請見[何時決定下一個行動](../concepts/when-to-decide-the-next-action.md)與[以回饋為依據的修正](../concepts/feedback-grounded-revision.md)。
 
 **學習檢核：** 兩個搜尋可以獨立進行，但一個計算需要兩者的結果。哪些部分可以平行執行？如果第一個搜尋結果可能顯示第二個搜尋其實不需要，會有什麼改變？
 

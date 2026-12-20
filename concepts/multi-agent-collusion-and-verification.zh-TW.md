@@ -41,7 +41,7 @@
 
 **實務延伸：** 讓驗收標準不受工作者與審查者之間的協商影響。缺少的證據應該保持可見，直到獲得授權的政策負責人決定如何處理。測試重複的互動，保留接受是如何發生的證據，並把正確性與協定遵循分開評估。
 
-關於誘因不一致，請見[獎勵駭客（reward hacking）與代理目標](reward-hacking-and-proxy-objectives.md)；關於審查者必須觀察到什麼、以及必須能夠阻止什麼，請見[執行期監控與監督](runtime-monitoring-and-oversight.md)。
+關於誘因不一致，請見[獎勵駭客與代理目標](reward-hacking-and-proxy-objectives.md)；關於審查者必須觀察到什麼、以及必須能夠阻止什麼，請見[執行期監控與監督](runtime-monitoring-and-oversight.md)。
 
 <a id="check-your-understanding"></a>
 

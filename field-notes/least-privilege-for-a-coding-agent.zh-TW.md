@@ -129,7 +129,7 @@
 
 [工作區隔離](../concepts/workspace-isolation-and-integration.md#workspace-separation-is-not-complete-security-isolation)頁面的實務延伸指出，分開的目錄或 checkout 並不會隔離憑證或網路服務。案例 2 從另一面顯示了同樣的缺口：程式碼在哪裡執行，完全沒有限制它使用哪些憑證。
 
-相關實務筆記：[Hooks 作為防護機制，skills 作為建議](hooks-as-guardrails-skills-as-advice.md)在設計外掛時決定哪些規則屬於 hooks、哪些屬於 skills，並把 skills 稱為上下文機制而非強制機制。本篇補充了來自日常使用的證據，以及 hooks 之下的一層：縮小代理人的權限。[一個應用程式的 CLI 呼叫繼承了個人設定](cli-calls-inherit-user-config.md)顯示一個子行程取用了其使用者的設定；案例 2 是相關的路徑，測試取用了其使用者的雲端憑證。[以受限代理人調查告警](alert-investigation.md)描述了一個行動事先已知、在變更系統前需要核准的代理人。通用的程式開發代理人的行動無法事先得知，這就是為什麼它的最小權限難以定義。
+相關實務筆記：[Hooks 作為防護機制，skills 作為建議](hooks-as-guardrails-skills-as-advice.md)在設計外掛時決定哪些規則屬於 hooks、哪些屬於 skills，並把 skills 稱為上下文機制而非強制機制。本篇補充了來自日常使用的證據，以及 hooks 之下的一層：縮小代理人的權限。[一個應用程式的 CLI 呼叫繼承了個人設定](cli-calls-inherit-user-config.md)顯示一個子行程取用了其使用者的設定；案例 2 是相關的路徑，測試取用了其使用者的雲端憑證。[用有邊界的代理人調查警報](alert-investigation.md)描述了一個行動事先已知、在變更系統前需要核准的代理人。通用的程式開發代理人的行動無法事先得知，這就是為什麼它的最小權限難以定義。
 
 <a id="limits-and-open-questions"></a>
 

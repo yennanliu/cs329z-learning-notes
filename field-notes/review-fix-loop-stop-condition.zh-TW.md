@@ -9,7 +9,7 @@
 
 **證據基礎：** 2026 年 7 月到 11 月間，我自己的程式開發代理人設定所留下的紀錄：每次我修改停止規則時，代理人寫下的規則筆記、筆記中逐回合的計數、指標檔中的一行成本紀錄、從 10 月開始的變更紀錄、一個代理人對 78 個阻擋性發現的計數，以及一次小型測量的狀態檔。本筆記提供的是改寫過的規則與計數，不是原始的規則檔或紀錄。那些檔案保持私有，所以讀者無法核對措辭，也無法重跑計數。審查者是代理人，而它們的發現大多沒有經過人工檢查。每條規則都是在某個事件之後改變的，不是有計畫的比較，也沒有對停止規則做過對照比較。
 
-**課程連結：** [以回饋為基礎的修訂](../concepts/feedback-grounded-revision.md)、[第 6 講：評估者－最佳化者](../lectures/06-agent-design-patterns-and-scaffolds.md#five-ways-to-organize-model-calls)、[以執行為基礎的程式碼評估](../concepts/execution-based-evaluation-of-code.md)、[推論時擴展](../concepts/inference-time-scaling.md)、[獎勵駭客與代理目標](../concepts/reward-hacking-and-proxy-objectives.md)，以及[評估的不確定性與成本](../concepts/evaluation-uncertainty-and-cost.md#treat-resources-as-part-of-the-result)。
+**課程連結：** [以回饋為依據的修正](../concepts/feedback-grounded-revision.md)、[第 6 講：評估者－最佳化者](../lectures/06-agent-design-patterns-and-scaffolds.md#five-ways-to-organize-model-calls)、[以執行為基礎的程式碼評估](../concepts/execution-based-evaluation-of-code.md)、[推論時擴展](../concepts/inference-time-scaling.md)、[獎勵駭客與代理目標](../concepts/reward-hacking-and-proxy-objectives.md)，以及[評估的不確定性與成本](../concepts/evaluation-uncertainty-and-cost.md#treat-resources-as-part-of-the-result)。
 
 <a id="case-and-context"></a>
 
@@ -19,7 +19,7 @@
 
 ### 問題
 
-[以回饋為基礎的修訂](../concepts/feedback-grounded-revision.md)要求每個修訂迴圈都要有**訊號**（signal）、**範圍**（scope）與**停止條件**（stop condition）。本筆記談的是停止條件。它回答我在 [Issue #209](https://github.com/bohr109/cs329z-learning-notes/issues/209) 提出的問題：什麼應該讓審查與修正迴圈停下來？回合上限、要求阻擋性發現數必須下降的規則，還是在設計上就減少審查回合？
+[以回饋為依據的修正](../concepts/feedback-grounded-revision.md)要求每個修訂迴圈都要有**訊號**（signal）、**範圍**（scope）與**停止條件**（stop condition）。本筆記談的是停止條件。它回答我在 [Issue #209](https://github.com/bohr109/cs329z-learning-notes/issues/209) 提出的問題：什麼應該讓審查與修正迴圈停下來？回合上限、要求阻擋性發現數必須下降的規則，還是在設計上就減少審查回合？
 
 <a id="the-setup"></a>
 
@@ -171,7 +171,7 @@
 
 ## 課程連結
 
-[以回饋為基礎的修訂](../concepts/feedback-grounded-revision.md)要求訊號、範圍與停止條件：「when to accept, escalate, or end」（何時接受、升級或結束）。在這些紀錄中，訊號是審查者列出的阻擋性發現，範圍在 7 月從一開始的 3 個項目擴大到 13 個受審檔案，而停止條件改了好幾次。該頁警告，一個「that repeatedly judges its own output without an independent signal can reinforce a mistake and spend more tokens without improving the task」（在沒有獨立訊號的情況下反覆評判自己產出的）迴圈，可能會強化錯誤、花更多 token 卻沒有改善任務。我的審查者是獨立的代理人，但文字部分仍然沒有收斂。以下是我的詮釋，不是該頁的主張：當沒有任何固定的東西定義何謂正確答案時，光有獨立的審查者並不夠，因為審查者會從頭評判每個新版本。該頁的下一句也符合 11 月的測量：「feedback can only guide improvement on what it actually checks」（回饋只能引導它實際檢查到的部分改善）。對每項修正的檢查測試的是失敗輸入，而不是其餘的新程式碼行。
+[以回饋為依據的修正](../concepts/feedback-grounded-revision.md)要求訊號、範圍與停止條件：「when to accept, escalate, or end」（何時接受、升級或結束）。在這些紀錄中，訊號是審查者列出的阻擋性發現，範圍在 7 月從一開始的 3 個項目擴大到 13 個受審檔案，而停止條件改了好幾次。該頁警告，一個「that repeatedly judges its own output without an independent signal can reinforce a mistake and spend more tokens without improving the task」（在沒有獨立訊號的情況下反覆評判自己產出的）迴圈，可能會強化錯誤、花更多 token 卻沒有改善任務。我的審查者是獨立的代理人，但文字部分仍然沒有收斂。以下是我的詮釋，不是該頁的主張：當沒有任何固定的東西定義何謂正確答案時，光有獨立的審查者並不夠，因為審查者會從頭評判每個新版本。該頁的下一句也符合 11 月的測量：「feedback can only guide improvement on what it actually checks」（回饋只能引導它實際檢查到的部分改善）。對每項修正的檢查測試的是失敗輸入，而不是其餘的新程式碼行。
 
 [第 6 講](../lectures/06-agent-design-patterns-and-scaffolds.md#five-ways-to-organize-model-calls)把評估者－最佳化者（evaluator-optimizer）列為在以下情況有幫助：「feedback can be stated clearly, the evaluator can provide it, and the generator can improve from it」（回饋可以清楚陳述、評估者能提供它、生成者能據此改善）（PDF 第 20 頁）。我的解讀是：對 7 月變更的程式碼部分，三個條件都成立。對文字部分，審查者能陳述發現，但每次改寫都以新的方式失敗，所以第三個條件不成立。該講在課堂問答中談到 STORM 時，把最大對話長度視為一種設計選擇，而不是品質保證。我的回合上限也是同一類選擇：它們結束了迴圈，但沒有證明工作是正確的。
 
@@ -188,7 +188,7 @@
 ### 相關實務筆記
 
 - [一個獨立的驗證器代理人拒絕了什麼，又漏掉了什麼](verifier-agent-rejections-and-misses.md)計算了一個人的驗證器判決，並追蹤每次拒絕直到後來通過或結束。它指出，要讓它的結果表有意義，修正必須被重新檢查直到通過，並把這個重新檢查算進成本：在 99 次最終通過的拒絕中，有 65 次在下一次驗證器呼叫時就結案，最長的花了 6 次呼叫，另有 51 次拒絕始終沒有通過。我 7 月的迴圈在每次修正後都重新檢查，六回合後仍沒有通過。我後來的規則走的是另一條路：一次修正、對照失敗輸入檢查、沒有完整的第二次審查，然後測量這樣會留下什麼，結果是在高風險修正之後加上一次只針對修正本身的審查。兩篇筆記都發現，通過的檢查不是證明：在那篇中，驗證器確認了一個錯誤的教訓；在這篇中，3 個樣本中有 2 個在已驗證的修正之後，審查者仍回報了阻擋性發現。
-- [用植入的缺陷測試程式碼審查規則](code-review-rules-planted-defects.md)使用三回合上限，並回報它的測試從未達到上限。[修錯代理人的筆記](bug-fixing-agent.md)允許最多兩個審查回合，而[計畫審查者的筆記](plan-reviewer-before-implementation.md)在兩次 REVISE 判決後就停止重新提交計畫。這些紀錄則包含達到上限、又超過上限的迴圈，以及取代上限的做法。
+- [用預先埋入的缺陷測試程式碼審查規則](code-review-rules-planted-defects.md)使用三回合上限，並回報它的測試從未達到上限。[修錯代理人的筆記](bug-fixing-agent.md)允許最多兩個審查回合，而[計畫審查者的筆記](plan-reviewer-before-implementation.md)在兩次 REVISE 判決後就停止重新提交計畫。這些紀錄則包含達到上限、又超過上限的迴圈，以及取代上限的做法。
 
 <a id="limits-and-open-questions"></a>
 

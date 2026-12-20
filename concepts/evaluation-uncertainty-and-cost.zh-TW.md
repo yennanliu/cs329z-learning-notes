@@ -44,7 +44,7 @@
 
 連同不確定性一起報告任務數量、每項任務的執行次數、彙總方式與排除項目。區間並不能修補有偏差的任務選擇，或未揭露的協定變更。請參考[可重現且誠實的評估](reproducible-and-honest-evaluation.md)與[評估長時間執行的代理人](evaluating-long-running-agents.md)。
 
-[重複嘗試的成功率與一致性](repeated-trial-success-and-consistency.md)提供了逐任務的 `pass@k` 與 `pass^k` 估計量，並解釋它們回答的不同問題。不要用把整個基準測試（benchmark）的平均值取次方的方式來計算一致性：不同任務的成功模式可能差異很大。額外的嘗試估計的是一個定義好的量；它們不會自動消除任務選擇偏差或評分器錯誤。
+[重複試驗的成功率與一致性](repeated-trial-success-and-consistency.md)提供了逐任務的 `pass@k` 與 `pass^k` 估計量，並解釋它們回答的不同問題。不要用把整個基準測試（benchmark）的平均值取次方的方式來計算一致性：不同任務的成功模式可能差異很大。額外的嘗試估計的是一個定義好的量；它們不會自動消除任務選擇偏差或評分器錯誤。
 
 <a id="identify-what-the-number-measures"></a>
 
@@ -59,7 +59,7 @@
 | Spearman 或 Kendall 相關係數 | 項目排名之間的關聯。 | 評分完全一致，或答對的百分比。 |
 | Pearson 相關係數 | 數值分數之間的線性關聯。 | 相同的分數尺度，或判斷正確的證明。 |
 
-強相關可能與校準差異並存，而相近的整體成功率也可能掩蓋了互相抵消的偽陽性與偽陰性。[以模型擔任評審](model-based-judging.md)解釋了評分機制；[評審偏差與驗證](judge-biases-and-validation.md)涵蓋參考標籤、系統性影響與保留集檢查。請把統計不確定性與評估者的有效性當成兩個分開的問題。
+強相關可能與校準差異並存，而相近的整體成功率也可能掩蓋了互相抵消的偽陽性與偽陰性。[以模型進行評判](model-based-judging.md)解釋了評分機制；[評審偏差與驗證](judge-biases-and-validation.md)涵蓋參考標籤、系統性影響與保留集檢查。請把統計不確定性與評估者的有效性當成兩個分開的問題。
 
 <a id="treat-resources-as-part-of-the-result"></a>
 

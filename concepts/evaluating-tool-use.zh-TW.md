@@ -42,9 +42,9 @@
 
 ## 為每個證據層級選擇評分器
 
-[第 15 講的評分器比較](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#part-2-grader-types-pdf-pages-12-23)把可執行的檢查、人工判斷與模型判斷，和它們所檢視的證據區分開來。上面的層級描述的是要評估什麼，而不是必須由哪種評分器（grader）來評估：腳本可以檢視軌跡，模型或人也可以檢視最終成品。
+[第 15 講的評分器比較](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#part-2-grader-types-pdf-pages-12-23)把可執行的檢查、人工判斷與模型判斷，和它們所檢視的證據區分開來。上面的層級描述的是要評估什麼，而不是必須由哪種評分器（grader）來評估：腳本可以檢視軌跡，模型或人也可以檢視最終產出物。
 
-[評分器設計與證據](grader-design-and-evidence.md)涵蓋如何選擇標準、辨識偽陽性與偽陰性，以及組合多項檢查。[以模型評審](model-based-judging.md)說明評分準則的格式與主動檢視；[評審偏誤與驗證](judge-biases-and-validation.md)則探討那些判定是否值得信任。對可重複性層級而言，[重複試驗的成功與一致性](repeated-trial-success-and-consistency.md)提供了 `pass@k` 與 `pass^k` 的公式，且不會把平均通過率與所有嘗試皆成功的一致性混為一談。
+[評分器設計與證據](grader-design-and-evidence.md)涵蓋如何選擇標準、辨識偽陽性與偽陰性，以及組合多項檢查。[以模型進行評判](model-based-judging.md)說明評分準則的格式與主動檢視；[評審偏差與驗證](judge-biases-and-validation.md)則探討那些判定是否值得信任。對可重複性層級而言，[重複試驗的成功率與一致性](repeated-trial-success-and-consistency.md)提供了 `pass@k` 與 `pass^k` 的公式，且不會把平均通過率與所有嘗試皆成功的一致性混為一談。
 
 <a id="connection-to-practice"></a>
 
@@ -62,7 +62,7 @@
 
 - [非確定性代理人測試筆記](../field-notes/testing-non-deterministic-agents.md#part-2-revisiting-it-through-the-four-level-framework--what-we-did-and-what-each-level-actually-signals)把一套測試對應到全部四個層級。作者把呼叫與軌跡層級建得最紮實，並以平均通過率關卡重複執行；結果層級最弱，因為沒有任何檢查把最終系統狀態與目標比較。它大部分的指標都是對照門檻的彙整分數，「不是逐項的保證」（"not per-item guarantees."）。
 - [修 bug 代理人](../field-notes/bug-fixing-agent.md#what-i-learned)把檔案差異檢查視為軌跡層級的評估，把部署檢查視為結果層級的評估：「兩者都能抓到只看最終答案的檢查會漏掉的失敗。」（"Both catch failures that a final-answer-only check would miss."）
-- [影片成品實務筆記](../field-notes/agent-video-artifact-validation.md#failure-2-the-expected-cuts-passed-but-the-serialized-timeline-disagreed)描述了一項檢查核准了預定的剪輯點，但存檔的編輯器專案播放的卻是不同的素材。播放讓問題現形；檢視實際產生的專案檔，而不是預期的選取清單，才找到了原因。
+- [影片產出物實務筆記](../field-notes/agent-video-artifact-validation.md#failure-2-the-expected-cuts-passed-but-the-serialized-timeline-disagreed)描述了一項檢查核准了預定的剪輯點，但存檔的編輯器專案播放的卻是不同的素材。播放讓問題現形；檢視實際產生的專案檔，而不是預期的選取清單，才找到了原因。
 - [兩階段路由實務筆記](../field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md#measured-production-impact)報告了變更前後的工具偽陽性率，也就是非預期的狀態變更呼叫。作者指出，這兩個數字來自不同的群組，並非配對比較。
 - [模糊的派送逾時實務筆記](../field-notes/ambiguous-agent-dispatch-timeout.md#course-connections)把面向呼叫端的逾時放在一個邊界上，把兩個代理人工作階段的紀錄放在軌跡層級，而外部結果則仍未查證：「只依賴助理的最終陳述，就會漏掉重複執行。」（"Relying on the assistant's final statement alone would have missed the duplicate execution."）
 - [遮蔽實務筆記](../field-notes/redaction-rules-and-downstream-extraction.md#course-connections)借用呼叫、軌跡與結果的區分，用於一個有兩條偵測路徑的文件處理流程：「偵測器的回應有助於解釋一項決定，而渲染後的文件才顯示實際隱藏了什麼。」（"a detector response helps explain a decision, while the rendered document shows what was actually hidden."）作者的合成失敗表把「偵測器選中了一個允許的地址」，與「選擇正確、但渲染後的遮罩仍把它蓋住」區分開來，並把擷取必要欄位視為一項獨立的結果檢查。

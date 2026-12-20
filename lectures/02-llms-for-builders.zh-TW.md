@@ -9,7 +9,7 @@
 
 這一講分成五個部分：語言模型是什麼、語言模型架構、訓練、推論（inference），以及用於代理人（agent）的 LLM。五個部分都已在下方完成初稿；本頁仍在審閱中。
 
-較短的概念導讀：[注意力與可用上下文](../concepts/attention-and-usable-context.md)；[訓練階段](../concepts/training-stages.md)；[前向傳遞與反向傳遞](../concepts/forward-and-backward-pass.md)；[prefill、decode 與 KV cache](../concepts/prefill-decode-and-kv-cache.md)；[推論時擴展](../concepts/inference-time-scaling.md)；[結構化輸出與驗證](../concepts/structured-output-and-validation.md)；[上下文工程](../concepts/context-engineering.md)；[編碼器－解碼器架構的歷史](../concepts/encoder-decoder-architecture-history.md)；[解碼策略的歷史](../concepts/decoding-strategy-history.md)。
+較短的概念導讀：[注意力與可用的上下文](../concepts/attention-and-usable-context.md)；[訓練階段](../concepts/training-stages.md)；[前向傳遞與反向傳遞](../concepts/forward-and-backward-pass.md)；[預填、解碼與 KV 快取](../concepts/prefill-decode-and-kv-cache.md)；[推論時擴展](../concepts/inference-time-scaling.md)；[結構化輸出與驗證](../concepts/structured-output-and-validation.md)；[上下文工程](../concepts/context-engineering.md)；[編碼器－解碼器架構的歷史](../concepts/encoder-decoder-architecture-history.md)；[解碼策略的歷史](../concepts/decoding-strategy-history.md)。
 
 <details>
 <summary>本頁如何引用來源</summary>

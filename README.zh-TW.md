@@ -105,7 +105,7 @@
 
 可以開一個 issue 討論你的想法，或閱讀[貢獻指南](CONTRIBUTING.md)與[實務筆記指南](field-notes/README.md)後提出 PR。每篇筆記都會標註貢獻者。也歡迎修正錯誤、提供更清楚的例子，或改進閱讀路線。
 
-各類內容的撰寫方式請見[課堂導讀](lectures/README.md)、[概念頁](concepts/README.md)與[實務筆記](field-notes/README.md)的說明。新增的頁面請從 [INDEX.md](INDEX.md) 連結。
+各類內容的撰寫方式請見[課堂導讀](lectures/README.md)、[概念](concepts/README.md)與[實務筆記](field-notes/README.md)的說明。新增的頁面請從 [INDEX.md](INDEX.md) 連結。
 
 <a id="license"></a>
 

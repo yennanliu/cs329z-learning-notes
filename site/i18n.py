@@ -19,8 +19,13 @@ Commands (python3 site/i18n.py <command>):
   anchors FILE...  insert the English heading anchors into translations, and
                    space out bold text that GitHub would not render
   stamp FILE...    record the current English version in translations' markers
-  check [FILE...]  list structural problems of the translations named, or of
-                   all up-to-date ones; exits 1 if there are any
+  link-titles [FILE...]
+                   where the English page links to a page by its title, use
+                   that page's Chinese title as the link text
+  terms            list the term list (site/terms.zh-TW.json)
+  check [FILE...]  list problems in the translations named, or in all
+                   up-to-date ones: structure, links, link titles, and terms
+                   the term list spells differently; exits 1 if there are any
   status [--markdown]
                    list English pages without a translation, and stale ones
                    (never fails: the site shows English for a missing page)
@@ -30,10 +35,11 @@ The markdown package (a MkDocs dependency) is needed for anchors and check.
 
 from __future__ import annotations
 
+import posixpath
 import re
 import subprocess
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -262,6 +268,151 @@ def fix_bold(text: str) -> str:
     return "\n".join(lines)
 
 
+# ---------- Link text and page titles ----------
+#
+# When the English page links to another page by that page's title
+# ([Context engineering](../concepts/context-engineering.md)), the translation
+# should use the title the translated page gives itself, not a translation of
+# its own: one name for each page across the site.
+
+PAGE_LINK = re.compile(
+    r"(?<!!)\[(?P<text>(?:[^\[\]\n]|\[[^\]\n]*\])+)\]"
+    r"\(\s*<?(?P<target>[^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)"
+)
+
+
+@dataclass
+class PageLink:
+    line: int  # index into the page's lines
+    start: int  # of the link text within the line
+    end: int
+    text: str
+    target: str  # repository path of the linked page
+
+
+def page_links(text: str, page: Path) -> list[PageLink]:
+    """Links from a page to other Markdown pages of the wiki, outside code."""
+    found = []
+    for i, line in _lines_outside_code(text):
+        masked = CODE_SPAN.sub(lambda m: "\0" * len(m.group(0)), line)
+        for m in PAGE_LINK.finditer(masked):
+            target = m.group("target").split("#")[0]
+            if not target.endswith(".md") or re.match(r"[a-z][a-z0-9+.-]*:", target):
+                continue
+            path = posixpath.normpath(posixpath.join(page.parent.as_posix(), target))
+            found.append(PageLink(i, m.start("text"), m.end("text"), line[m.start("text"):m.end("text")], path))
+    return found
+
+
+def page_title(text: str) -> str | None:
+    """A page's title: its first level-1 heading."""
+    return next((h.text for h in headings(text) if h.level == 1), None)
+
+
+def _plain(text: str) -> str:
+    return re.sub(r"[*_`]", "", text).strip().casefold()
+
+
+def title_link_fixes(rel: Path, root: Path = ROOT) -> list[tuple[PageLink, str]]:
+    """Links in a translation that should carry the linked page's own title.
+
+    A link qualifies when the English page links to the same page by its
+    English title. Links are paired per target, in order, when both pages
+    link to it the same number of times.
+    """
+    source = source_of(rel)
+    en_links = page_links((root / source).read_text(encoding="utf-8"), source)
+    zh_links = page_links((root / rel).read_text(encoding="utf-8"), source)
+    fixes = []
+    for target in dict.fromkeys(link.target for link in en_links):
+        target_path = Path(target)
+        if is_translation(target_path) or not (root / target_path).exists():
+            continue
+        zh_target = root / translation_of(target_path)
+        if not zh_target.exists():
+            continue
+        en_title = page_title((root / target_path).read_text(encoding="utf-8"))
+        zh_title = page_title(zh_target.read_text(encoding="utf-8"))
+        if not en_title or not zh_title:
+            continue
+        en = [link for link in en_links if link.target == target]
+        zh = [link for link in zh_links if link.target == target]
+        if len(en) != len(zh):
+            continue
+        for en_link, zh_link in zip(en, zh):
+            if _plain(en_link.text) == _plain(en_title) and _plain(zh_link.text) != _plain(zh_title):
+                fixes.append((zh_link, zh_title))
+    return fixes
+
+
+def fix_title_links(rel: Path, root: Path = ROOT) -> int:
+    """Rewrite the links title_link_fixes finds; returns how many changed."""
+    fixes = title_link_fixes(rel, root)
+    if not fixes:
+        return 0
+    lines = (root / rel).read_text(encoding="utf-8").split("\n")
+    for link, title in sorted(fixes, key=lambda f: (f[0].line, -f[0].start)):
+        line = lines[link.line]
+        lines[link.line] = line[:link.start] + title + line[link.end:]
+    (root / rel).write_text("\n".join(lines), encoding="utf-8")
+    return len(fixes)
+
+
+# ---------- Terms ----------
+#
+# site/terms.zh-TW.json lists the Chinese chosen for terms that translators
+# rendered in more than one way. A variant it lists is a problem in a
+# translation whose English page uses the term.
+
+TERMS_FILE = Path(__file__).resolve().parent / "terms.zh-TW.json"
+
+
+@dataclass
+class Term:
+    en: str
+    zh: str
+    variants: list[str] = field(default_factory=list)
+    # Longer words that contain a variant but are not renderings of the term:
+    # 副產物 (by-product) is not a rendering of "artifact".
+    allow: list[str] = field(default_factory=list)
+    note: str = ""
+
+    def used_in(self, english: str) -> bool:
+        return re.search(r"(?<![\w-])" + re.escape(self.en) + r"(?:s|es)?(?![\w-])", english, re.I) is not None
+
+    def variants_in(self, line: str) -> list[str]:
+        found = []
+        for variant in sorted(self.variants, key=len, reverse=True):
+            for m in re.finditer(re.escape(variant), line):
+                if not any(_contains_at(line, word, variant, m.start()) for word in self.allow):
+                    found.append(variant)
+            line = line.replace(variant, "\0" * len(variant))
+        return found
+
+
+def _contains_at(line: str, word: str, part: str, pos: int) -> bool:
+    """Whether part, found at pos, lies inside an occurrence of word."""
+    offset = word.find(part)
+    return offset >= 0 and pos - offset >= 0 and line.startswith(word, pos - offset)
+
+
+def load_terms(path: Path = TERMS_FILE) -> list[Term]:
+    import json
+    return [Term(**t) for t in json.loads(path.read_text(encoding="utf-8"))["terms"]]
+
+
+def term_variants(english: str, chinese: str, terms: list[Term]) -> list[tuple[int, str, Term]]:
+    """(line, variant, term) for each listed variant in a translation, outside code."""
+    found = []
+    for term in terms:
+        if not term.variants or not term.used_in(english):
+            continue
+        for i, line in _lines_outside_code(chinese):
+            masked = CODE_SPAN.sub(lambda m: "\0" * len(m.group(0)), line)
+            found.extend((i + 1, v, term) for v in term.variants_in(masked))
+    return sorted(found, key=lambda f: f[0])
+
+
 # ---------- Checks ----------
 
 def check_translation(rel: Path, root: Path = ROOT) -> list[str]:
@@ -302,6 +453,12 @@ def check_translation(rel: Path, root: Path = ROOT) -> list[str]:
     gone = sorted(set(link_targets(src_text)) - set(link_targets(text)) - own)
     if gone:
         problems.append(f"{rel}: links dropped from the English page: {gone[:5]}")
+
+    for link, title in title_link_fixes(rel, root)[:3]:
+        problems.append(f"{rel}:{link.line + 1}: link to {link.target} says [{link.text}], "
+                        f"its title is [{title}]; run link-titles")
+    for line, variant, term in term_variants(src_text, text, load_terms())[:5]:
+        problems.append(f"{rel}:{line}: {variant} for \"{term.en}\"; the term list (site/terms.zh-TW.json) has {term.zh}")
     return problems
 
 
@@ -368,6 +525,17 @@ def main(argv: list[str]) -> int:
             path = ROOT / rel
             path.write_text(set_marker(path.read_text(encoding="utf-8"), source_of(rel),
                                        blob(source_of(rel))), encoding="utf-8")
+        return 0
+    if command == "link-titles":
+        for rel in args or translations():
+            n = fix_title_links(rel)
+            if n:
+                print(f"{rel}: {n} link(s) now carry the linked page's title")
+        return 0
+    if command == "terms":
+        terms = load_terms()
+        for term in terms:
+            print(f"{term.en}: {term.zh}" + (f" (not {', '.join(term.variants)})" if term.variants else ""))
         return 0
     if command == "check":
         if args:

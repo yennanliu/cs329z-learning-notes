@@ -13,7 +13,7 @@
 
 [PDF 第 1 頁的標題投影片](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=1)將演講命名為「EVALUATING AGENTS」，副標題為「TERMINAL-BENCH AND HARBOR」，日期為 2026 年 10 月 26 日。七個學習部分依照演講順序排列：從演繹式開發到歸納式開發；從規格到評估；以 Terminal-Bench 為例；從 Terminal-Bench 到 Harbor；撰寫任務；評估與推演（rollout）基礎設施；以及維護基準測試。這份投影片沒有議程頁。前四個部分各自從介紹新主題的投影片開始，第 5 到第 7 部分則對應第 55 頁與第 58 頁所示路線圖投影片的三個階段（見[第 6 部分](#a-roadmap-for-building-evals)）。以下七個部分都已完成初稿。
 
-相關閱讀：[第 4 講：工具使用](04-tool-use.md)；[第 5 講：框架與編排](05-frameworks-and-orchestration.md)；[第 9 講：最佳化](09-optimization.md)；[第 11 講：代理人需要什麼資料？](11-what-data-do-agents-need.md)；[第 12 講：資料選擇與品質](12-data-selection-and-quality.md)；[可驗證任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md)；[獎勵駭客與代理目標](../concepts/reward-hacking-and-proxy-objectives.md)；[評估工具使用](../concepts/evaluating-tool-use.md)；[評估長時間執行的代理人任務](../concepts/evaluating-long-running-agents.md)；[代理人執行框架設計](../concepts/agent-harness-design.md)。
+相關閱讀：[第 4 講：工具使用](04-tool-use.md)；[第 5 講：框架與編排](05-frameworks-and-orchestration.md)；[第 9 講：最佳化](09-optimization.md)；[第 11 講：代理人需要什麼資料？](11-what-data-do-agents-need.md)；[第 12 講：資料挑選與品質](12-data-selection-and-quality.md)；[可驗證的任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md)；[獎勵駭客與代理目標](../concepts/reward-hacking-and-proxy-objectives.md)；[評估工具使用](../concepts/evaluating-tool-use.md)；[評估長時間執行的代理人任務](../concepts/evaluating-long-running-agents.md)；[代理人執行框架設計](../concepts/agent-harness-design.md)。
 
 <details>
 <summary>本頁如何引用來源</summary>
@@ -85,7 +85,7 @@
 2. 代理人，透過評估來開發。
 3. 軟體，由代理人生成。
 
-François Chollet 的一篇貼文把同樣的想法套用到程式碼上：「Agentic coding is a form of machine learning. Generated code is best treated as a blackbox artifact whose behavior and generalization should be managed via empirical evaluation, like with any ML model.」（代理式程式開發是機器學習的一種形式。生成的程式碼最好被視為一個黑箱產物，它的行為與泛化能力應該像任何機器學習模型一樣，透過實證評估來管理。）（[PDF 第 21 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=21)）。**黑箱**（blackbox）是指你只根據輸入與輸出來判斷，而不依賴其內部運作方式的東西。
+François Chollet 的一篇貼文把同樣的想法套用到程式碼上：「Agentic coding is a form of machine learning. Generated code is best treated as a blackbox artifact whose behavior and generalization should be managed via empirical evaluation, like with any ML model.」（代理式程式開發是機器學習的一種形式。生成的程式碼最好被視為一個黑箱產出物，它的行為與泛化能力應該像任何機器學習模型一樣，透過實證評估來管理。）（[PDF 第 21 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=21)）。**黑箱**（blackbox）是指你只根據輸入與輸出來判斷，而不依賴其內部運作方式的東西。
 
 生命週期圖在 [PDF 第 22 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=22)再次出現，換上了新的標籤。上排現在是「OLD SWE LIFECYCLE」（舊的 SWE 生命週期），歸納式那一排則是「MODEL, AGENT AND SOFTWARE DEVELOPMENT LIFECYCLE」（模型、代理人與軟體開發生命週期）。重新標示的結果，是把第 16 頁為機器學習呈現的評估迴圈，套用到模型、代理人，以及代理人所寫的軟體上。第 9 講中以代理人進行最佳化的範例，同樣是執行由評估來判定的實驗，而它的總結把評估視為關鍵的控制點（[第 9 講](09-optimization.md#why-the-evaluation-becomes-the-critical-control)）。
 
@@ -192,7 +192,7 @@ aws ec2 run-instances \
 - **環境**（`ENVIRONMENT/DOCKERFILE`）：`FROM python:3.12-slim` 與 `COPY schematic.png /app/schematic.png`。**Dockerfile** 是建置容器映像的配方。**容器**（container）是一個擁有自己檔案與已安裝軟體的隔離環境，因此每次嘗試都從相同的設定開始。這個 Dockerfile 從一個附有 Python 3.12 的小型映像開始，並把示意圖複製到 `/app`。
 - **測試**（`TEST/TEST_OUTPUTS.PY`）：針對代理人產生的檔案所做的斷言：`valid_step_file()`、`watertight()`、`correct_volume()`、`correct_surface_area()`、`correct_principal_inertia()`、`correct_convex_hull_volume()`、`correct_convex_hull_area()`、`correct_topology()` 與 `correct_mean_curvature()`。
 
-每個斷言都檢查物件本身的一項性質：例如它的表面是否封閉、沒有縫隙（watertight，水密）、它的體積，或它的凸包體積（凸包是包住該物件的最小凸形狀）。沒有任何一項檢查代理人是如何做到的。同樣的三個組成部分（指令、環境與驗證器）也出現在[可驗證任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md#three-components-make-an-executable-exercise)中。
+每個斷言都檢查物件本身的一項性質：例如它的表面是否封閉、沒有縫隙（watertight，水密）、它的體積，或它的凸包體積（凸包是包住該物件的最小凸形狀）。沒有任何一項檢查代理人是如何做到的。同樣的三個組成部分（指令、環境與驗證器）也出現在[可驗證的任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md#three-components-make-an-executable-exercise)中。
 
 **要帶走的重點：** Terminal-Bench 建立在「bash is the one tool to rule them all」這個洞見上。它的任務把一段簡短的自然語言指令，與一個定義環境的容器，以及檢查結果的測試配對在一起。投影片呈現了圍繞它的龐大社群與廣泛使用。
 
@@ -266,7 +266,7 @@ aws ec2 run-instances \
 
 最後兩列指的是不同的系統。評估執行框架（evaluation harness）從頭到尾執行評估。代理人執行框架（agent harness）則是包在模型外面、讓它能作為代理人行動的軟體，也就是[代理人執行框架設計](../concepts/agent-harness-design.md#what-the-harness-decides)的主題。
 
-**要帶走的重點：** 演講從 Terminal-Bench（大致是一個基準測試，「WE MAKE THE EVAL」）談到 Harbor（一組工具，讓「YOU MAKE THE EVAL」）；投影片把「LESSONS」與「TOOLS」配對，但沒有解釋這一組的意思。代理人評估與單輪評估不同，因為代理人會在環境中執行許多步驟。在這張圖的例子中，代理人的行動改變了環境，所以分數來自對結果的測試，而不是代理人的回報。其他代理人評估則可能改為評分最終答案、產出的成品或軌跡；例如 BrowseComp 評分的是多步驟瀏覽嘗試最後的文字答案（[第 13 講，PDF 第 48 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=48)）。這套詞彙區分了任務與其試驗、試驗與其軌跡，以及評估執行框架與代理人執行框架。
+**要帶走的重點：** 演講從 Terminal-Bench（大致是一個基準測試，「WE MAKE THE EVAL」）談到 Harbor（一組工具，讓「YOU MAKE THE EVAL」）；投影片把「LESSONS」與「TOOLS」配對，但沒有解釋這一組的意思。代理人評估與單輪評估不同，因為代理人會在環境中執行許多步驟。在這張圖的例子中，代理人的行動改變了環境，所以分數來自對結果的測試，而不是代理人的回報。其他代理人評估則可能改為評分最終答案、產出的產出物或軌跡；例如 BrowseComp 評分的是多步驟瀏覽嘗試最後的文字答案（[第 13 講，PDF 第 48 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=48)）。這套詞彙區分了任務與其試驗、試驗與其軌跡，以及評估執行框架與代理人執行框架。
 
 **學習檢核：** 一個代理人對一項任務嘗試五次，通過三次。依照 PDF 第 42 頁的定義，這涉及多少個任務、試驗與軌跡？要試用不同的代理人，你會修改哪一個執行框架？要讓五次嘗試同時執行，又會修改哪一個？PDF 第 39 頁的「YOU MAKE THE EVAL」這一行，與 PDF 第 28 頁提出的問題有什麼關係？
 
@@ -372,9 +372,9 @@ my-task/
 
 ### 獎勵駭客
 
-**獎勵駭客**（reward hacking）是指在沒有完成任務本意的情況下拿到通過的分數；見[獎勵駭客與代理目標](../concepts/reward-hacking-and-proxy-objectives.md#the-measured-signal-is-a-proxy)。「REWARD HACKING」投影片列出三項防禦：封鎖嚴密的代理人環境、驗證器環境隔離，以及代理人程式碼執行隔離（[PDF 第 51 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=51)）。它的圖畫了兩個分開的方框。代理人在代理人環境中工作，並產生一個**成品**（artifact），也就是它留下的輸出，例如第 38 頁任務中的 STEP 檔。只有這個成品會被送進驗證器環境，測試就放在那裡。依照圖上的畫法，測試從不進入代理人的環境，因此代理人無法讀取或修改它們。[第 11 講](11-what-data-do-agents-need.md#reward-hacking-finding-a-shortcut-to-the-score)描述了程式開發任務中的獎勵駭客捷徑，例如外洩的 Git 歷史透露出修正內容，以及呼叫 `sys.exit(0)` 讓執行框架看到表面上的成功；也描述了一項在評分前還原測試檔案的研究。投影片沒有說明三項防禦中的哪一項對應哪一種捷徑。
+**獎勵駭客**（reward hacking）是指在沒有完成任務本意的情況下拿到通過的分數；見[獎勵駭客與代理目標](../concepts/reward-hacking-and-proxy-objectives.md#the-measured-signal-is-a-proxy)。「REWARD HACKING」投影片列出三項防禦：封鎖嚴密的代理人環境、驗證器環境隔離，以及代理人程式碼執行隔離（[PDF 第 51 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=51)）。它的圖畫了兩個分開的方框。代理人在代理人環境中工作，並產生一個**產出物**（artifact），也就是它留下的輸出，例如第 38 頁任務中的 STEP 檔。只有這個產出物會被送進驗證器環境，測試就放在那裡。依照圖上的畫法，測試從不進入代理人的環境，因此代理人無法讀取或修改它們。[第 11 講](11-what-data-do-agents-need.md#reward-hacking-finding-a-shortcut-to-the-score)描述了程式開發任務中的獎勵駭客捷徑，例如外洩的 Git 歷史透露出修正內容，以及呼叫 `sys.exit(0)` 讓執行框架看到表面上的成功；也描述了一項在評分前還原測試檔案的研究。投影片沒有說明三項防禦中的哪一項對應哪一種捷徑。
 
-![投影片的三項防禦列在兩個分開的方框上方。在代理人環境中，代理人產生一個成品。只有這個成品會被複製到驗證器環境，測試則留在那裡。](../resources/lecture-10/verifier-isolation.svg)
+![投影片的三項防禦列在兩個分開的方框上方。在代理人環境中，代理人產生一個產出物。只有這個產出物會被複製到驗證器環境，測試則留在那裡。](../resources/lecture-10/verifier-isolation.svg)
 
 *依據 [PDF 第 51 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=51)的圖重新繪製。範例檔名取自第 38 頁的任務。與投影片相同，這張圖沒有把每項防禦對應到圖中的某個部分。*
 
@@ -396,7 +396,7 @@ my-task/
 
 有幾張投影片提到的問題，可以解讀為第 49 頁混淆矩陣中的錯誤。投影片本身並沒有建立這些連結；這是本筆記的解讀。
 
-- **偽陽性**會讓不符合任務的工作通過。獎勵駭客藉由鑽檢查的漏洞產生偽陽性。第 52 頁的 Lean 例子針對的是檢查器本身，這也是為什麼光是隔離測試（第 51 頁）還不夠：一個有 bug 的隔離驗證器，仍然可能接受一個不良的成品。模型是透過上網搜尋找到這個 bug 的，這正是第 47 頁網路存取取捨的其中一面；關於如何決定一項任務允許哪些資訊來源，見[評估汙染與評估意識](../concepts/evaluation-contamination-and-awareness.md#define-the-ability-the-score-is-meant-to-measure)。
+- **偽陽性**會讓不符合任務的工作通過。獎勵駭客藉由鑽檢查的漏洞產生偽陽性。第 52 頁的 Lean 例子針對的是檢查器本身，這也是為什麼光是隔離測試（第 51 頁）還不夠：一個有 bug 的隔離驗證器，仍然可能接受一個不良的產出物。模型是透過上網搜尋找到這個 bug 的，這正是第 47 頁網路存取取捨的其中一面；關於如何決定一項任務允許哪些資訊來源，見[評估污染與評估覺察](../concepts/evaluation-contamination-and-awareness.md#define-the-ability-the-score-is-meant-to-measure)。
 - **偽陰性**會讓符合任務的工作失敗。檢查指令中從未要求的東西就會產生偽陰性，就像第 12 講那個要求精確訊息的例子。第 61 頁（見[版本管理](#versioning)）把「Fix overly-strict verifier」（修正過於嚴格的驗證器）列為一種驗證器變更。
 - 第 49 頁的**一一對應**能同時防範這兩種錯誤。一個沒有對應要求的檢查，有造成偽陰性的風險；一個沒有對應檢查的要求，則會讓不完整的工作通過，也就是偽陽性。
 - 第 60 頁（見 [CI/CD](#cicd-benchmarks-are-software)）把「FALSE NEGATIVES」（偽陰性）與「REWARD HACKING」（獎勵駭客）列為來自實際使用的 bug 回報類型之一，所以這兩種錯誤都可能在任務發布之後才浮現，而不只是在撰寫任務時。
@@ -433,9 +433,9 @@ my-task/
 
 ### 推演基礎設施
 
-一次**推演**（rollout）是代理人在一項任務上的一次執行，與第 42 頁所說的試驗大致相同（[第 11 講](11-what-data-do-agents-need.md#a-record-of-an-attempt-versus-a-setup-for-attempting-tasks)）。「ROLLOUT INFRA」（推演基礎設施）投影片上寫著「TEST / TRAIN / PROD」（測試／訓練／正式環境）這一行，並用一句話描述 Harbor：「Harbor is a framework for running any agent with any model on any task in any sandbox in parallel.」（Harbor 是一個框架，能以任何模型、在任何沙箱中，對任何任務平行執行任何代理人。）（[PDF 第 57 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=57)）。它的圖把任務、模型、代理人、沙箱與技能輸入 Harbor Rollout Engine（Harbor 推演引擎），引擎再接著輸出到軌跡分析、評估、最佳化、任務 QA 與成品。
+一次**推演**（rollout）是代理人在一項任務上的一次執行，與第 42 頁所說的試驗大致相同（[第 11 講](11-what-data-do-agents-need.md#a-record-of-an-attempt-versus-a-setup-for-attempting-tasks)）。「ROLLOUT INFRA」（推演基礎設施）投影片上寫著「TEST / TRAIN / PROD」（測試／訓練／正式環境）這一行，並用一句話描述 Harbor：「Harbor is a framework for running any agent with any model on any task in any sandbox in parallel.」（Harbor 是一個框架，能以任何模型、在任何沙箱中，對任何任務平行執行任何代理人。）（[PDF 第 57 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=57)）。它的圖把任務、模型、代理人、沙箱與技能輸入 Harbor Rollout Engine（Harbor 推演引擎），引擎再接著輸出到軌跡分析、評估、最佳化、任務 QA 與產出物。
 
-![任務、模型、代理人、沙箱與技能輸入 Harbor Rollout Engine，引擎再輸出到軌跡分析、評估、最佳化、任務 QA 與成品。](../resources/lecture-10/harbor-rollout-engine.svg)
+![任務、模型、代理人、沙箱與技能輸入 Harbor Rollout Engine，引擎再輸出到軌跡分析、評估、最佳化、任務 QA 與產出物。](../resources/lecture-10/harbor-rollout-engine.svg)
 
 *依據 [PDF 第 57 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=57)的圖重新繪製。*
 
@@ -489,7 +489,7 @@ my-task/
 
 有些歸類值得注意。修正提示詞中的錯字屬於中繼資料變更，而修正規格不足或規格過度的提示詞，則會改變代理人環境。神諭代理人的不穩定屬於中繼資料，而驗證器的不穩定則屬於驗證器變更。**固定**（pin）一個相依項目，是指固定某個軟體套件的確切版本，讓它在不同次執行之間無法改變。投影片沒有說明這個版本號屬於單一任務還是整個基準測試。整份投影片的其他地方也出現了三段式版本號：第 62 頁的收據屬於一個標示為「Terminal-Bench 4.0.0」的工作，第 60 頁則把 Harbor 標示為「v1.1.0」。兩張投影片都沒有把這些數字與這套規則連結起來。
 
-**實務延伸：** 解讀這些標籤的一種方式，是看已經蒐集到的結果會如何處理。當代理人環境改變時，先前的試驗是在嘗試一項不同的任務，所以必須重新執行。當只有驗證器改變時，代理人的工作仍然有效，所以可以重新評分儲存下來的成品，而不需要再執行代理人。這依賴於第 51 頁的隔離（只有成品會傳給驗證器），以及保留每次試驗的成品（第 62 頁）。當只有中繼資料改變時，先前的結果可以原封不動地重複使用。(x,y,z) 的形式很像軟體中常見的 major.minor.patch 版本號，但投影片賦予每一段各自的意義。
+**實務延伸：** 解讀這些標籤的一種方式，是看已經蒐集到的結果會如何處理。當代理人環境改變時，先前的試驗是在嘗試一項不同的任務，所以必須重新執行。當只有驗證器改變時，代理人的工作仍然有效，所以可以重新評分儲存下來的產出物，而不需要再執行代理人。這依賴於第 51 頁的隔離（只有產出物會傳給驗證器），以及保留每次試驗的產出物（第 62 頁）。當只有中繼資料改變時，先前的結果可以原封不動地重複使用。(x,y,z) 的形式很像軟體中常見的 major.minor.patch 版本號，但投影片賦予每一段各自的意義。
 
 <a id="results-with-receipts"></a>
 
@@ -497,7 +497,7 @@ my-task/
 
 **課堂問答。** 當基準測試在兩次模型發布之間有所變動時，要如何比較這兩個版本？講者描述的做法包括：拉開基準測試更新的間隔、保留歷來的排行榜結果，以及公開個別試驗的獎勵與紀錄。比較兩個分數時，先檢查基準測試的版本，再檢視總分背後的試驗。[問答，53:45](https://youtu.be/7GW-9ug2nvw?t=3225)
 
-「RESULTS」（結果）投影片要求「FULL RECEIPTS FOR EVERY ROW」（每一列都要有完整的收據）：也就是每筆排行榜項目背後，逐次試驗的軌跡、日誌、成品與獎勵（[PDF 第 62 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=62)）。它的左半部顯示 Terminal-Bench 4.0 排行榜，描述為「A benchmark to measure and evolve with the frontier of agent work」（一個衡量代理人工作前沿並與之共同演進的基準測試）。每一列把一個模型（括號中附有設定，例如 (max) 或 (xhigh)）與一個代理人配對，並回報附 ± 範圍的解決率、發布日期、token 數與成本。投影片沒有定義這些設定。前三列如下：
+「RESULTS」（結果）投影片要求「FULL RECEIPTS FOR EVERY ROW」（每一列都要有完整的收據）：也就是每筆排行榜項目背後，逐次試驗的軌跡、日誌、產出物與獎勵（[PDF 第 62 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=62)）。它的左半部顯示 Terminal-Bench 4.0 排行榜，描述為「A benchmark to measure and evolve with the frontier of agent work」（一個衡量代理人工作前沿並與之共同演進的基準測試）。每一列把一個模型（括號中附有設定，例如 (max) 或 (xhigh)）與一個代理人配對，並回報附 ± 範圍的解決率、發布日期、token 數與成本。投影片沒有定義這些設定。前三列如下：
 
 | 名次 | 模型 | 代理人 | 解決率 |
 | --- | --- | --- | --- |
@@ -513,7 +513,7 @@ my-task/
 - **結果：** 狀態為 Completed（已完成），獎勵為 0.00。
 - **Token：** Output（209,680）、Prompt（603,298）與 Cached（11,473,297），總計 12,286,275 個 token。**快取**（cached）token 是模型供應商從先前請求中重複使用、而不必重新處理的輸入 token。
 - **時間：** Env Setup（1 分 20 秒）、Agent Setup（39 秒，經縮放）、Agent Execution（1 小時 17 分 29 秒）與 Verifier（49 秒），總計 1 小時 21 分 21 秒。
-- **紀錄：** 軌跡（112 個步驟）、代理人、驗證器、成品、設定、lock、日誌與例外等分頁，以及這次試驗的 `harbor run` 指令，這條指令在投影片邊緣被截斷。軌跡的第一步是一則以 `<skills_instructions>` 開頭的系統訊息，說明什麼是技能，並介紹代理人可以使用的技能清單。
+- **紀錄：** 軌跡（112 個步驟）、代理人、驗證器、產出物、設定、lock、日誌與例外等分頁，以及這次試驗的 `harbor run` 指令，這條指令在投影片邊緣被截斷。軌跡的第一步是一則以 `<skills_instructions>` 開頭的系統訊息，說明什麼是技能，並介紹代理人可以使用的技能清單。
 
 這張收據把執行的狀態與獎勵分開回報：這次試驗已完成，而它的獎勵是 0.00。每一列背後都有這樣的收據，讀者就能打開試驗來檢查一個結果。
 
@@ -566,7 +566,7 @@ my-task/
 | 課程概念 | 案例與證據 | 帶回你自己系統的問題 |
 | --- | --- | --- |
 | 測試驗證器能否區分不完整與正確的工作。 | [代理人撰寫的解答鍵](../field-notes/agent-written-answer-keys.md)：兩個重構練習在起始程式碼完全未改動的情況下就通過了。現在有一項結構檢查會拒絕這種情況，額外的輸入則能抓出結構正確但結果錯誤的改寫；這項實驗使用的是人為建構的提交內容。 | 哪些正面與負面的對照，能揭露你的評分器缺少了哪項要求？ |
-| 檢查交付成果，而不只是計畫。 | [影片成品驗證](../field-notes/agent-video-artifact-validation.md)：擁有者實際播放時發現了兩個失敗；檢查產出的 JSON 草稿找出了對應錯誤，修復後的回讀則確認了修正。 | 你的驗證器實際檢查的是哪個成品或後置條件？還有什麼需要由人來判斷？ |
+| 檢查交付成果，而不只是計畫。 | [影片產出物驗證](../field-notes/agent-video-artifact-validation.md)：擁有者實際播放時發現了兩個失敗；檢查產出的 JSON 草稿找出了對應錯誤，修復後的回讀則確認了修正。 | 你的驗證器實際檢查的是哪個產出物或後置條件？還有什麼需要由人來判斷？ |
 
 接著閱讀[檢查與結果](../STUDY_GUIDE.md#checks-and-outcomes)。
 

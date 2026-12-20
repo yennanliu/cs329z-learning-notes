@@ -226,7 +226,7 @@
 
 [PDF 第 18 頁](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=18)展示 SWE-bench issue #465。雖然投影片的說明文字描述的是一個沒有被解決卻通過的任務，但截圖具體涉及的是**儲存庫狀態外洩**（repository-state leakage）：代理人可以查看包含最終修正或解法細節的未來 commit。
 
-[原始 issue](https://github.com/SWE-bench/SWE-bench/issues/465) 描述了透過儲存庫歷史取得存取的方式，包括一個 `git log --all` 的例子。用這種方式取得的成功修補，並不能證明它與只使用預期的任務當下資訊所產生的修補具有相同的解題能力。因此，除了評分器之外，評估環境及其可存取的歷史也是必須控制的一部分。請見[評估汙染與評估意識](../concepts/evaluation-contamination-and-awareness.md)。
+[原始 issue](https://github.com/SWE-bench/SWE-bench/issues/465) 描述了透過儲存庫歷史取得存取的方式，包括一個 `git log --all` 的例子。用這種方式取得的成功修補，並不能證明它與只使用預期的任務當下資訊所產生的修補具有相同的解題能力。因此，除了評分器之外，評估環境及其可存取的歷史也是必須控制的一部分。請見[評估污染與評估覺察](../concepts/evaluation-contamination-and-awareness.md)。
 
 <a id="impossiblebench-makes-specification-conflicts-explicit"></a>
 
@@ -307,7 +307,7 @@
 
 **口頭說明：為什麼多輪情境很重要。** 講者強調，多輪條件反映了人們實際提問的方式：沒有人會帶著一段 2,000 字的任務描述來找 AI；人們是和它聊天，所以使用本質上就是多輪的（[錄影，31:14](https://youtu.be/svGRZtwuUs4?t=1874)）。講者對這個結果的總結是，模型在多輪情境中往往會變得較不可靠，而且一旦偏離軌道，往往無法恢復（[錄影，32:19](https://youtu.be/svGRZtwuUs4?t=1939)）。
 
-**實務解讀：** 可用的上下文並不自動等於正確的當前規格。後來的需求可能與先前的假設衝突，而僅僅把需求附加上去，可能會讓那個假設仍然嵌在正在進行的解法中。請見[注意力與可用上下文](../concepts/attention-and-usable-context.md)以及[上下文工程](../concepts/context-engineering.md)。
+**實務解讀：** 可用的上下文並不自動等於正確的當前規格。後來的需求可能與先前的假設衝突，而僅僅把需求附加上去，可能會讓那個假設仍然嵌在正在進行的解法中。請見[注意力與可用的上下文](../concepts/attention-and-usable-context.md)以及[上下文工程](../concepts/context-engineering.md)。
 
 <a id="the-working-environment-accumulates-clutter-too"></a>
 
@@ -937,7 +937,7 @@
 | **評估意識**（evaluation awareness） | 系統察覺到自己正在被測試，並可能在這些條件下有不同的表現。 |
 | **藏拙**（sandbagging） | 策略性地表現不佳可能隱藏能力，所以低分不一定代表沒有能力。 |
 
-這些是對投影片所列術語的說明；這張結尾投影片並沒有提供新的實驗來證明任何一種情況在某個特定系統中發生過。單有評估意識也不能證明藏拙。相關的區分請見[評估汙染與評估意識](../concepts/evaluation-contamination-and-awareness.md)。
+這些是對投影片所列術語的說明；這張結尾投影片並沒有提供新的實驗來證明任何一種情況在某個特定系統中發生過。單有評估意識也不能證明藏拙。相關的區分請見[評估污染與評估覺察](../concepts/evaluation-contamination-and-awareness.md)。
 
 **實務延伸：** 在比較評估與部署時，保留任務條件、模型與執行框架（harness）的版本、互動歷史、權限，以及觀察到的結果。一個通過的基準測試提供的是在其協定下的證據，而不是為每一個未來的環境或互動長度背書。
 

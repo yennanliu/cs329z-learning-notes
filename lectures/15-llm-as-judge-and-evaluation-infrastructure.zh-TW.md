@@ -11,7 +11,7 @@
 
 相關閱讀：[第 13 講：評估基礎與基準測試設計](13-evaluation-fundamentals-and-benchmark-design.md)；[基準測試任務與評估協定](../concepts/benchmark-tasks-and-evaluation-protocols.md)；[評估工具使用](../concepts/evaluating-tool-use.md)；[評估的不確定性與成本](../concepts/evaluation-uncertainty-and-cost.md)。
 
-概念參考：[評分器設計與證據](../concepts/grader-design-and-evidence.md)；[以模型評判](../concepts/model-based-judging.md)；[評審偏誤與驗證](../concepts/judge-biases-and-validation.md)；[重複試驗的成功率與一致性](../concepts/repeated-trial-success-and-consistency.md)。
+概念參考：[評分器設計與證據](../concepts/grader-design-and-evidence.md)；[以模型進行評判](../concepts/model-based-judging.md)；[評審偏差與驗證](../concepts/judge-biases-and-validation.md)；[重複試驗的成功率與一致性](../concepts/repeated-trial-success-and-consistency.md)。
 
 <details>
 <summary>本頁如何引用來源</summary>
@@ -268,7 +268,7 @@ fail, pass, fail, fail, pass
 
 ## 第 3 部分：以 LM 擔任評審（PDF 第 24-68 頁）
 
-可重複使用的參考：[以模型評判](../concepts/model-based-judging.md)。
+可重複使用的參考：[以模型進行評判](../concepts/model-based-judging.md)。
 
 <a id="three-phases-three-evaluation-questions"></a>
 
@@ -522,7 +522,7 @@ ROUGE 等傳統指標用詞序列的重疊來比較文字與參考答案。用�
 
 ## 第 4 部分：偏誤與驗證評判（PDF 第 69-82 頁）
 
-可重複使用的參考：[評審偏誤與驗證](../concepts/judge-biases-and-validation.md)。
+可重複使用的參考：[評審偏差與驗證](../concepts/judge-biases-and-validation.md)。
 
 <a id="consistent-judgment-can-still-be-systematically-wrong"></a>
 
@@ -776,7 +776,7 @@ pass^2 = p^2           = 25%
 | 課程概念 | 案例與證據 | 帶進你自己系統的問題 |
 | --- | --- | --- |
 | 給每個評分器一項它能評估的要求。 | [HTML 投影片版面檢查](../field-notes/html-slide-layout-checks.md)描述了一個第一手的工作流程：由程式碼檢查投影片邊界，由模型審查可讀性與設計意圖。文中的投影片範例是簡化過的例子。 | 當文字與圖片重疊時，幾何計算能證明什麼？什麼仍需要視覺判斷？ |
-| 把每一項評分準則的給分與其參考對照。 | [檢查模型評分器的給分](../field-notes/model-grader-verification.md#3-look-at-each-item-not-just-the-total)以一個虛構的答案說明一項第一手觀察。評分器少給了一個應得的分數，又多給了一個不應得的分數，結果總分仍是預期的 2/3。 | 如果測試只檢查總分，會漏掉哪兩個錯誤？ |
+| 把每一項評分準則的給分與其參考對照。 | [檢查模型評分器給的分數](../field-notes/model-grader-verification.md#3-look-at-each-item-not-just-the-total)以一個虛構的答案說明一項第一手觀察。評分器少給了一個應得的分數，又多給了一個不應得的分數，結果總分仍是預期的 2/3。 | 如果測試只檢查總分，會漏掉哪兩個錯誤？ |
 | 把評估者的判定，與它的可用性以及關卡的政策分開。 | [失敗即關閉的記憶評論者](../field-notes/fail-closed-memory-critic.md)：一次第一手事件，以及一個在本機以 7B 模型進行、帶有模擬失敗的小型實驗，把預設核准與解析出的錯誤判定區分開來。實驗中沒有執行下游的記憶檢索。 | 當評審逾時或回傳無法使用的輸出時，結果是未知的嗎？系統接下來可以做什麼？ |
 | 讓重複執行的彙整方式配合部署的問題。 | [測試非確定性的代理人](../field-notes/testing-non-deterministic-agents.md)：一位建構者描述了整合評分器與一個以平均通過率為準的升級關卡，並明確把它與 `pass^k` 區分；最終狀態的比對仍在計畫中。 | 你的關卡測量的是平均成功率、至少一次成功，還是所有嘗試的一致性？每次通過的試驗需要什麼證據？ |
 

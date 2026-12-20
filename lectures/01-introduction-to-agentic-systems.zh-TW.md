@@ -200,11 +200,11 @@
 
 安全方面的例子進一步拓寬了視野。[任務完成與安全合規（投影片第 64 頁）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=64)可能出現分歧。代理人可能在[詢問缺少的使用者偏好（投影片第 65 頁）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=65)之前就採取行動、被[對抗性彈出視窗（投影片第 66 頁）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=66)引開，或洩漏對[特定接收者（投影片第 67 頁）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=67)而言不恰當的資訊。這一講也提到了[諂媚與獎勵竄改（投影片第 68 頁）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=68)，以及[多代理人共謀（投影片第 69 頁）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=69)。這些例子促使評估除了檢視最終結果之外，也要檢視證據、中間行動，以及是否遵守了界線。
 
-**課堂延伸導讀：** [對抗性彈出視窗與行動驗證](01d-adversarial-popups-and-action-validation.md)為剛接觸代理人安全的讀者介紹投影片第 66 頁背後那篇論文的術語、假設、結果與限制。它用一個虛構情境來討論行動驗證、人工審查與評估概念。
+**課堂延伸導讀：** [對抗式彈出視窗與行動驗證](01d-adversarial-popups-and-action-validation.md)為剛接觸代理人安全的讀者介紹投影片第 66 頁背後那篇論文的術語、假設、結果與限制。它用一個虛構情境來討論行動驗證、人工審查與評估概念。
 
 **課堂延伸導讀：** [PrivacyLens](01e-privacylens.md) 涵蓋投影片第 67 頁背後的論文。它說明這篇論文如何從隱私規範建構測試案例，並比較兩種評估方式：詢問模型分享是否恰當，以及讓模型寫出最終行動。它也涵蓋了論文的結果，以及論文指出的限制。
 
-**課堂延伸導讀：** [The Mom Test、提問框架與 LLM 諂媚](01f-sycophancy-and-question-framing.md)探討將問題重新框定作為一種提示詞介入手段，用以應對投影片第 68 頁的諂媚挑戰，內容包括實作範例、量測到的發現，以及解讀這些發現時的限制。
+**課堂延伸導讀：** [The Mom Test、問題框架與 LLM 的諂媚](01f-sycophancy-and-question-framing.md)探討將問題重新框定作為一種提示詞介入手段，用以應對投影片第 68 頁的諂媚挑戰，內容包括實作範例、量測到的發現，以及解讀這些發現時的限制。
 
 **學習檢核：** 一個代理人第一次執行時完成了檔案清理。以相同請求重新執行時，它刪除了不同的檔案；換成措辭略有不同的請求時，它中途停下；還有一次執行，它失敗了卻回報成功。每個問題分別屬於投影片第 62 頁三個面向中的哪一個？如果一次被算作完成的執行，同時刪除了使用者要求保留的檔案，那屬於投影片第 61 頁的哪項挑戰？
 

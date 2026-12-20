@@ -19,7 +19,7 @@
 
 ### 問題
 
-模型經常被當作評分器（grader）使用：它依照評分準則為答案打分，或判斷代理人的輸出是否夠好。[第 5 講的筆記](../lectures/05-frameworks-and-orchestration.md#three-pillars-of-an-ai-system)把「LLM 評審」（"an LLM judge"）列為判斷系統是否運作的方法之一（[PDF 第 13 頁](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=13)）。[推論時擴展（inference-time scaling）](../concepts/inference-time-scaling.md)頁面把這個角色稱為驗證器（verifier），並提出兩點：多次嘗試只有在驗證器能辨認出好答案時才有幫助；而多次執行可能彼此一致，卻仍然共享同一個錯誤（[PDF 第 145-148 頁](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=145)）。
+模型經常被當作評分器（grader）使用：它依照評分準則為答案打分，或判斷代理人的輸出是否夠好。[第 5 講的筆記](../lectures/05-frameworks-and-orchestration.md#three-pillars-of-an-ai-system)把「LLM 評審」（"an LLM judge"）列為判斷系統是否運作的方法之一（[PDF 第 13 頁](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=13)）。[推論時擴展](../concepts/inference-time-scaling.md)頁面把這個角色稱為驗證器（verifier），並提出兩點：多次嘗試只有在驗證器能辨認出好答案時才有幫助；而多次執行可能彼此一致，卻仍然共享同一個錯誤（[PDF 第 145-148 頁](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=145)）。
 
 那麼，如果由模型來評分，要怎麼檢查它給的分數？
 

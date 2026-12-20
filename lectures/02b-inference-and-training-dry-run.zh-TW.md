@@ -5,7 +5,7 @@
 
 **實務延伸：** 文中的候選機率、小型網路與兩次訓練更新，都是貢獻者自行設計的教學範例。
 
-**課程連結：** [第 2 講：LLMs for Builders](02-llms-for-builders.md)，特別是解碼（decoding）與下一個 token 的訓練。請參考[課堂投影片](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)，以及較簡短的[前向傳播與反向傳播](../concepts/forward-and-backward-pass.md)概念導讀。
+**課程連結：** [第 2 講：給建構者的 LLM 入門](02-llms-for-builders.md)，特別是解碼（decoding）與下一個 token 的訓練。請參考[課堂投影片](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)，以及較簡短的[前向傳播與反向傳播](../concepts/forward-and-backward-pass.md)概念導讀。
 
 **閱讀時間：** 約 15 分鐘。
 

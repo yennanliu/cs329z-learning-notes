@@ -9,7 +9,7 @@
 
 **證據基礎：** 我的工作流程寫進每個 PR 描述中的成本表，由代理人自己的對話紀錄（transcript）計算而來。我在那一季結束時用一支小腳本統計這些表：五個私人 repo 中共 453 個已合併的變更，其中 383 個有成本表，340 個有腳本讀得出來的總額，移除八個記錄整個工作階段累計總額的表之後，分析了 332 個。金額是工作流程計量器依其所套用的費率估算的。本筆記另外說明了一個抄錯的費率所造成的修正。對話紀錄與 repo 都是私有的。工作流程本身只描述到足以解讀數字的程度。
 
-**課程連結：** [第 8 講：團隊的成本](../lectures/08-multi-agent-systems.md#what-the-team-costs)與[比較任務適配度與成本](../lectures/08-multi-agent-systems.md#compare-task-fit-and-cost-not-just-agent-count)；[第 13 講：回報檢查清單](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#a-reporting-checklist)；[第 5 講：遙測資料顯示了什麼](../lectures/05-frameworks-and-orchestration.md#what-telemetry-shows)；[評估的不確定性與成本](../concepts/evaluation-uncertainty-and-cost.md#treat-resources-as-part-of-the-result)；[Prefill、decode 與 KV 快取](../concepts/prefill-decode-and-kv-cache.md#why-it-matters-for-agents)；[多代理人編排](../concepts/multi-agent-orchestration.md)。
+**課程連結：** [第 8 講：團隊的成本](../lectures/08-multi-agent-systems.md#what-the-team-costs)與[比較任務適配度與成本](../lectures/08-multi-agent-systems.md#compare-task-fit-and-cost-not-just-agent-count)；[第 13 講：回報檢查清單](../lectures/13-evaluation-fundamentals-and-benchmark-design.md#a-reporting-checklist)；[第 5 講：遙測資料顯示了什麼](../lectures/05-frameworks-and-orchestration.md#what-telemetry-shows)；[評估的不確定性與成本](../concepts/evaluation-uncertainty-and-cost.md#treat-resources-as-part-of-the-result)；[預填、解碼與 KV 快取](../concepts/prefill-decode-and-kv-cache.md#why-it-matters-for-agents)；[多代理人編排](../concepts/multi-agent-orchestration.md)。
 
 <a id="case-and-context"></a>
 

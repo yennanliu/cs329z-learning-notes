@@ -41,7 +41,7 @@
 
 ### Reflexion
 - 一種能在多次嘗試之間進步的代理人模式：由一個行動者嘗試任務，一個評估者評判這次嘗試，再由一個自我反思步驟把回饋轉成一則簡短的書面教訓，存起來供下一次嘗試使用。過程中不會重新訓練任何東西：教訓只是放進下一個提示詞裡的文字。當評估者能找出一個真正的失敗，而下一次嘗試能夠處理它時，這個迴圈才有幫助。
-- *課程參考：* [第 1 講延伸導讀：Reflexion](lectures/01b-reflection-and-multi-agent-coordination.md#reflexion-learn-from-failed-attempts) | [以回饋為依據的修訂](concepts/feedback-grounded-revision.md#a-revision-needs-a-signal)
+- *課程參考：* [第 1 講延伸導讀：Reflexion](lectures/01b-reflection-and-multi-agent-coordination.md#reflexion-learn-from-failed-attempts) | [以回饋為依據的修正](concepts/feedback-grounded-revision.md#a-revision-needs-a-signal)
 
 <a id="mcp-model-context-protocol"></a>
 
@@ -101,7 +101,7 @@
 
 ### 蒸餾（Distillation，on-policy 蒸餾）
 - 把行為從教師模型轉移到學生模型。用教師模型產生的解答進行 SFT，本身就已經是一種序列層級的蒸餾；而用人類撰寫的示範進行 SFT，則不是模型對模型的蒸餾。*On-policy 蒸餾*改用學生模型自己的嘗試來訓練：教師模型在學生產生的前綴上（包括錯誤的前綴）提供 token 機率，在許多 token 位置上給予指引；相較之下，第 9 講的 RL 例子只給一個最終獎勵。訓練會更新學生模型的權重，以減少它在這些嘗試上與教師模型的差異。
-- *課程參考：* [第 9 講：監督式微調](lectures/09-optimization.md#supervised-fine-tuning-learn-from-demonstrated-behavior) | [第 9 講：On-policy 蒸餾](lectures/09-optimization.md#on-policy-distillation-teacher-feedback-on-the-students-own-path) | [蒸餾與 on-policy 學習](concepts/distillation-and-on-policy-learning.md#sft-and-distillation-overlap)
+- *課程參考：* [第 9 講：監督式微調](lectures/09-optimization.md#supervised-fine-tuning-learn-from-demonstrated-behavior) | [第 9 講：On-policy 蒸餾](lectures/09-optimization.md#on-policy-distillation-teacher-feedback-on-the-students-own-path) | [蒸餾與同策略學習](concepts/distillation-and-on-policy-learning.md#sft-and-distillation-overlap)
 
 <a id="decoder-only-transformer"></a>
 
@@ -112,13 +112,13 @@
 <a id="causal-attention-mask"></a>
 
 ### 因果注意力遮罩（Causal attention mask）
-- 模型注意力計算中的一個步驟，讓每個 token 位置只能注意自己與更早的位置，永遠不能注意之後的位置，因此模型在預測下一個 token 時無法偷看未來的 token。它不同於選擇訓練目標的損失遮罩，也不同於在之後的提示詞中隱藏或縮短舊工具結果的觀察遮罩。
+- 模型注意力計算中的一個步驟，讓每個 token 位置只能注意自己與更早的位置，永遠不能注意之後的位置，因此模型在預測下一個 token 時無法偷看未來的 token。它不同於選擇訓練目標的損失遮罩，也不同於在之後的提示詞中隱藏或縮短舊工具結果的觀察遮蔽。
 - *課程參考：* [第 2 講：注意力做了什麼](lectures/02-llms-for-builders.md#what-attention-does) | [三種遮罩各有不同的工作](concepts/agent-trajectories-and-loss-masking.md#three-masks-do-different-jobs)
 
 <a id="loss-mask"></a>
 
 ### 損失遮罩（Loss mask）
-- 一個選擇器，標示哪些 token 位置要計入訓練損失。在第 11 講的監督式微調（SFT）例子中，代理人的輸出是預測目標，而系統、使用者與工具的 token 則是模型仍然會讀取、但不會被訓練去重現的上下文；更細緻的遮罩也可以排除選定的代理人步驟，就像第 12 講中 SWE-Prime 和 AgentRefine 的做法。和觀察遮罩不同，損失遮罩並不會從模型的輸入中移除任何東西。
+- 一個選擇器，標示哪些 token 位置要計入訓練損失。在第 11 講的監督式微調（SFT）例子中，代理人的輸出是預測目標，而系統、使用者與工具的 token 則是模型仍然會讀取、但不會被訓練去重現的上下文；更細緻的遮罩也可以排除選定的代理人步驟，就像第 12 講中 SWE-Prime 和 AgentRefine 的做法。和觀察遮蔽不同，損失遮罩並不會從模型的輸入中移除任何東西。
 - *課程參考：* [第 11 講：軌跡的構造](lectures/11-what-data-do-agents-need.md#anatomy-of-a-trajectory-what-is-the-model-learning-to-predict) | [代理人軌跡與損失遮罩](concepts/agent-trajectories-and-loss-masking.md#select-among-agent-outputs-too) | [三種遮罩各有不同的工作](concepts/agent-trajectories-and-loss-masking.md#three-masks-do-different-jobs)
 
 ---
@@ -131,25 +131,25 @@
 
 ### KV 快取（KV Cache，Key-Value Cache）
 - 一種推論最佳化：把先前計算過的注意力鍵（key）與值（value）張量存放在 GPU 記憶體中，避免在逐 token 的自迴歸生成過程中重複進行矩陣計算。
-- *課程參考：* [Prefill、decode 與 KV 快取](concepts/prefill-decode-and-kv-cache.md)
+- *課程參考：* [預填、解碼與 KV 快取](concepts/prefill-decode-and-kv-cache.md)
 
 <a id="prefill-vs-decode"></a>
 
 ### Prefill 與 Decode
 - LLM 推論的兩個基本階段：*prefill* 平行處理所有輸入提示詞的 token，而 *decode* 則利用 KV 快取，一次一個依序產生輸出 token。
-- *課程參考：* [Prefill、decode 與 KV 快取](concepts/prefill-decode-and-kv-cache.md)
+- *課程參考：* [預填、解碼與 KV 快取](concepts/prefill-decode-and-kv-cache.md)
 
 <a id="ttft-time-to-first-token"></a>
 
 ### TTFT（首個 token 時間，Time to First Token）
 - 從送出提示詞到收到第一個輸出 token 所經過的時間，受排隊、提示詞處理（prefill）與第一次 decode 步驟所影響。
-- *課程參考：* [Prefill、decode 與 KV 快取](concepts/prefill-decode-and-kv-cache.md)
+- *課程參考：* [預填、解碼與 KV 快取](concepts/prefill-decode-and-kv-cache.md)
 
 <a id="decoding-strategy-decoding-method"></a>
 
 ### 解碼策略（Decoding strategy，解碼方法）
 - 一種把模型的下一個 token 機率轉成文字的規則，做法是一步一步選擇 token；第 2 講投影片第 18 頁稱這些規則為「取樣（解碼）策略」（"sampling (decoding) strategies"）。貪婪解碼選擇最可能的 token，溫度會重塑分布，top-k 與 nucleus（top-p）取樣限制候選範圍，而 beam search 則同時展開多個高分的部分序列。解碼策略與僅解碼器架構、以及推論的 decode 階段是不同的東西；第 2 講的筆記補充說，單純降低取樣的多樣性，並不能證明輸出是正確的。
-- *課程參考：* [第 2 講：解碼是一種設計選擇](lectures/02-llms-for-builders.md#decoding-is-a-design-choice) | [第 2 講投影片，PDF 第 18 頁](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=18) | [解碼策略的歷史](concepts/decoding-strategy-history.md) | [Prefill、decode 與 KV 快取](concepts/prefill-decode-and-kv-cache.md#two-phases-of-inference)
+- *課程參考：* [第 2 講：解碼是一種設計選擇](lectures/02-llms-for-builders.md#decoding-is-a-design-choice) | [第 2 講投影片，PDF 第 18 頁](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=18) | [解碼策略的歷史](concepts/decoding-strategy-history.md) | [預填、解碼與 KV 快取](concepts/prefill-decode-and-kv-cache.md#two-phases-of-inference)
 
 <a id="self-consistency"></a>
 
@@ -191,13 +191,13 @@
 
 ### BM25（Best Matching 25）
 - 一種廣泛使用的稀疏／詞彙式檢索演算法，以倒排索引和詞頻—逆文件頻率（TF-IDF）為基礎，擅長精確比對關鍵字與識別碼。
-- *課程參考：* [詞彙式、稠密與混合檢索](concepts/lexical-dense-and-hybrid-retrieval.md)
+- *課程參考：* [詞彙、稠密與混合檢索](concepts/lexical-dense-and-hybrid-retrieval.md)
 
 <a id="dpr-dense-passage-retrieval"></a>
 
 ### DPR（稠密段落檢索，Dense Passage Retrieval）
 - 一種語意檢索技術：用雙編碼器神經網路把查詢與段落映射成稠密的嵌入向量，透過向量相似度而不是關鍵字重疊來比對。
-- *課程參考：* [詞彙式、稠密與混合檢索](concepts/lexical-dense-and-hybrid-retrieval.md)
+- *課程參考：* [詞彙、稠密與混合檢索](concepts/lexical-dense-and-hybrid-retrieval.md)
 
 <a id="hard-negative"></a>
 
@@ -215,7 +215,7 @@
 
 ### ColBERT（Contextualized Late Interaction over BERT）
 - 一種檢索架構：為查詢與文件計算 token 層級的向量表示，並把兩者的互動延後到一個快速的 MaxSim 運算才進行，藉此兼顧稠密表示的表達力與低延遲。
-- *課程參考：* [詞彙式、稠密與混合檢索](concepts/lexical-dense-and-hybrid-retrieval.md)
+- *課程參考：* [詞彙、稠密與混合檢索](concepts/lexical-dense-and-hybrid-retrieval.md)
 
 <a id="crag-corrective-rag"></a>
 
@@ -257,7 +257,7 @@
 
 ### DSPy
 - 一個把語言模型程式拆成可重複使用元件來表達的框架：簽章（signature）指名任務的輸入與輸出欄位，模組（例如 `dspy.Predict`、`dspy.ChainOfThought` 或 `dspy.ReAct`）選擇執行它的策略，而最佳化器則使用訓練資料與一個指標來調整提示詞，在某些設定中也調整模型權重。最佳化器追求的是它的指標所衡量的東西：課堂中的行事曆指標不檢查行程名稱，所以針對它最佳化，可能讓錯誤的名稱沒被發現。
-- *課程參考：* [第 5 講：DSPy](lectures/05-frameworks-and-orchestration.md#part-2-dspy---signatures-modules-and-optimizers-pdf-pages-19-51) | [LM 程式與指標驅動的最佳化](concepts/lm-programs-and-optimization.md#separate-the-contract-execution-and-objective)
+- *課程參考：* [第 5 講：DSPy](lectures/05-frameworks-and-orchestration.md#part-2-dspy---signatures-modules-and-optimizers-pdf-pages-19-51) | [LM 程式與以指標驅動的最佳化](concepts/lm-programs-and-optimization.md#separate-the-contract-execution-and-objective)
 
 <a id="langgraph"></a>
 
@@ -287,7 +287,7 @@
 
 ### OpenHands
 - 一個開源的代理人執行框架，第 5 講把它與 Mini SWE-Agent、Pi Agent 和 OpenClaw 比較。依第 5 講投影片的描述，OpenHands 把每一步都存成一個事件，並在每一步從這些事件重建送給模型的訊息；它維持一個持續存在的 tmux 終端機，讓 `cd` 和環境變數能在指令之間延續；當同樣的行動與結果重複出現時（依投影片是四次），它會結束這次執行。第 6 講用它作為持久事件日誌的例子：日誌保存發生過的事的紀錄，而每次的模型輸入都是從日誌重建出來的一個檢視。
-- *課程參考：* [第 5 講：四種不同的設計選擇](lectures/05-frameworks-and-orchestration.md#four-different-design-choices) | [第 6 講：五種可以並用的模式](lectures/06-agent-design-patterns-and-scaffolds.md#five-compatible-patterns) | [儲存的歷程與模型上下文](concepts/stored-history-and-model-context.md#the-record-and-the-view)
+- *課程參考：* [第 5 講：四種不同的設計選擇](lectures/05-frameworks-and-orchestration.md#four-different-design-choices) | [第 6 講：五種可以並用的模式](lectures/06-agent-design-patterns-and-scaffolds.md#five-compatible-patterns) | [儲存的歷史與模型上下文](concepts/stored-history-and-model-context.md#the-record-and-the-view)
 
 <a id="codeact"></a>
 
@@ -304,26 +304,26 @@
 <a id="context-engineering"></a>
 
 ### 上下文工程（Context engineering）
-- 持續選擇哪些項目要送到模型面前（系統提示詞、訊息歷程、記憶、工具結果與檔案）、何時納入，以及如何在任務進展時讓它們保持可用。較長的輸入成本較高，而且即使放得進上下文視窗，也可能讓相關細節更難被找到，所以第 2 講建議避免內容膨脹、保持穩定的前綴以便重用快取、測試某項變更是否真的有幫助，並謹慎地進行壓縮。第 6 講再補充兩個原則（讓上下文聚焦，以及保持連續性）與五種可以組合的模式，包括觀察遮罩與上下文隔離。
+- 持續選擇哪些項目要送到模型面前（系統提示詞、訊息歷程、記憶、工具結果與檔案）、何時納入，以及如何在任務進展時讓它們保持可用。較長的輸入成本較高，而且即使放得進上下文視窗，也可能讓相關細節更難被找到，所以第 2 講建議避免內容膨脹、保持穩定的前綴以便重用快取、測試某項變更是否真的有幫助，並謹慎地進行壓縮。第 6 講再補充兩個原則（讓上下文聚焦，以及保持連續性）與五種可以組合的模式，包括觀察遮蔽與上下文隔離。
 - *課程參考：* [第 2 講：上下文工程](lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees) | [第 6 講：上下文管理模式](lectures/06-agent-design-patterns-and-scaffolds.md#part-4-context-management-patterns-pdf-pages-55-75) | [代理人的上下文工程](concepts/context-engineering.md#the-idea)
 
 <a id="compaction"></a>
 
 ### 壓縮（Compaction）
-- 一種上下文管理模式：讓 LLM 摘要先前的推理、行動與觀察，使長時間的執行能以較少的模型輸入 token 繼續進行。第 6 講把它列為五種可以組合的模式之一，與觀察遮罩並列；觀察遮罩是隱藏舊的工具輸出，而不是摘要它們。壓縮仰賴摘要保留之後決策所需的事實與限制條件：第 2 講的投影片警告，保留太多代表很快又要再壓縮，而丟掉太多則可能失去關鍵的上下文。在 Pi 的版本中（第 6 講），模型看到的是摘要加上逐字保留的近期訊息，而較舊的條目仍保存在儲存的工作階段中。
-- *課程參考：* [第 6 講：五種可以並用的模式](lectures/06-agent-design-patterns-and-scaffolds.md#five-compatible-patterns) | [第 6 講：上下文是為每次模型呼叫組裝的](lectures/06-agent-design-patterns-and-scaffolds.md#context-is-assembled-for-each-model-call) | [第 2 講：上下文工程](lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees) | [儲存的歷程與模型上下文](concepts/stored-history-and-model-context.md#the-record-and-the-view)
+- 一種上下文管理模式：讓 LLM 摘要先前的推理、行動與觀察，使長時間的執行能以較少的模型輸入 token 繼續進行。第 6 講把它列為五種可以組合的模式之一，與觀察遮蔽並列；觀察遮蔽是隱藏舊的工具輸出，而不是摘要它們。壓縮仰賴摘要保留之後決策所需的事實與限制條件：第 2 講的投影片警告，保留太多代表很快又要再壓縮，而丟掉太多則可能失去關鍵的上下文。在 Pi 的版本中（第 6 講），模型看到的是摘要加上逐字保留的近期訊息，而較舊的條目仍保存在儲存的工作階段中。
+- *課程參考：* [第 6 講：五種可以並用的模式](lectures/06-agent-design-patterns-and-scaffolds.md#five-compatible-patterns) | [第 6 講：上下文是為每次模型呼叫組裝的](lectures/06-agent-design-patterns-and-scaffolds.md#context-is-assembled-for-each-model-call) | [第 2 講：上下文工程](lectures/02-llms-for-builders.md#context-engineering-choosing-what-the-model-sees) | [儲存的歷史與模型上下文](concepts/stored-history-and-model-context.md#the-record-and-the-view)
 
 <a id="observation-masking"></a>
 
-### 觀察遮罩（Observation masking）
+### 觀察遮蔽（Observation masking）
 - 一種上下文管理模式：在之後的提示詞中隱藏或截短冗長的舊工具輸出，例如把每一個都換成簡短的占位文字，而不是讓 LLM 摘要整段歷程；課堂指出，這對程式代理人特別有用。完整的輸出可以保留在事件日誌或其他儲存中，以防後面的步驟需要用到。它是在執行框架組裝每個提示詞時發生作用的，所以和損失遮罩不同，它不涉及任何訓練。
-- *課程參考：* [第 6 講：五種可以並用的模式](lectures/06-agent-design-patterns-and-scaffolds.md#five-compatible-patterns) | [儲存的歷程與模型上下文](concepts/stored-history-and-model-context.md#the-record-and-the-view) | [三種遮罩各有不同的工作](concepts/agent-trajectories-and-loss-masking.md#three-masks-do-different-jobs)
+- *課程參考：* [第 6 講：五種可以並用的模式](lectures/06-agent-design-patterns-and-scaffolds.md#five-compatible-patterns) | [儲存的歷史與模型上下文](concepts/stored-history-and-model-context.md#the-record-and-the-view) | [三種遮罩各有不同的工作](concepts/agent-trajectories-and-loss-masking.md#three-masks-do-different-jobs)
 
 <a id="context-isolation-subagents"></a>
 
 ### 上下文隔離（Context isolation，子代理人）
 - 一種上下文管理模式：用子代理人（subagent）處理特定任務，並只給每個子代理人它的任務所需的上下文：每個 worker 都有自己的上下文視窗，而上層代理人收到的是挑選過的結果。第 6 講也把*漸進式揭露*——讓技能檔案的指示這類資料只在需要時才可取得——視為一種上下文隔離。第 6 講的筆記把兩者視為不同的範圍：子代理人分隔的是不同代理人的工作上下文，而漸進式揭露控制的是資料何時進入單一代理人的上下文。
-- *課程參考：* [第 6 講：五種可以並用的模式](lectures/06-agent-design-patterns-and-scaffolds.md#five-compatible-patterns) | [儲存的歷程與模型上下文](concepts/stored-history-and-model-context.md#the-record-and-the-view) | [代理人的上下文工程](concepts/context-engineering.md#the-idea)
+- *課程參考：* [第 6 講：五種可以並用的模式](lectures/06-agent-design-patterns-and-scaffolds.md#five-compatible-patterns) | [儲存的歷史與模型上下文](concepts/stored-history-and-model-context.md#the-record-and-the-view) | [代理人的上下文工程](concepts/context-engineering.md#the-idea)
 
 ---
 
@@ -341,18 +341,18 @@
 
 ### MemGPT
 - 一種分層的記憶架構，讓語言模型擁有管理自身記憶的工具。它的提示詞包含系統指示、一個可編輯的工作上下文，以及一個存放近期訊息的先進先出（FIFO）佇列；而可搜尋的回憶儲存（對話歷程）與封存儲存則位於上下文視窗之外；函式呼叫會把選定的資訊帶進作用中的上下文。隨著時間推移，系統可以運用更多儲存的資訊，但每次模型呼叫仍然要符合上下文的上限。
-- *課程參考：* [第 7 講：MemGPT](lectures/07-agent-memory-architectures.md#memgpt-give-the-model-memory-management-tools) | [儲存的歷程與模型上下文](concepts/stored-history-and-model-context.md#memory-tiers-keep-different-views-available)
+- *課程參考：* [第 7 講：MemGPT](lectures/07-agent-memory-architectures.md#memgpt-give-the-model-memory-management-tools) | [儲存的歷史與模型上下文](concepts/stored-history-and-model-context.md#memory-tiers-keep-different-views-available)
 
 <a id="a2a-agent2agent-protocol"></a>
 
 ### A2A（Agent2Agent Protocol）
-- 一個代理人之間的通訊協定：呼叫端透過遠端代理人的 Agent Card（描述該代理人的能力）發現它，接著傳送訊息、追蹤所產生任務的進度，並接收結果產物。課堂把 A2A 放在代理人與代理人之間，把 MCP 放在代理人與工具之間。這個協定本身並不決定遠端代理人是作為呼叫端的工具，還是接手整個互動。
+- 一個代理人之間的通訊協定：呼叫端透過遠端代理人的 Agent Card（描述該代理人的能力）發現它，接著傳送訊息、追蹤所產生任務的進度，並接收結果產出物。課堂把 A2A 放在代理人與代理人之間，把 MCP 放在代理人與工具之間。這個協定本身並不決定遠端代理人是作為呼叫端的工具，還是接手整個互動。
 - *課程參考：* [第 8 講：A2A 協定](lectures/08-multi-agent-systems.md#a2a-a-protocol-for-communicating-with-remote-agents) | [代理人溝通與委派](concepts/agent-communication-and-delegation.md#separate-the-interaction-from-its-transport)
 
 <a id="handoff-vs-agent-as-tool"></a>
 
 ### 交接與代理人即工具（Handoff vs. agent-as-tool）
-- 一個代理人讓另一個代理人參與的兩種方式，第 8 講以「誰負責下一個面向使用者的回應」來區分。在*交接（handoff）*中，控制權轉移給接收的代理人：相關的對話歷程與任務細節跟著過去，由專家代理人繼續互動，適合它應該直接與使用者打交道的情況。在*代理人即工具（agent-as-tool）*中，呼叫端保有控制權：它把一個範圍明確的請求連同選定的上下文送給專家代理人，收到答案或產物後繼續進行，並把專家的貢獻整合進最終回應。第 8 講的筆記建議明確決定每一方收到哪些上下文，而像 A2A 這樣的協定並不會替你在兩者之間做選擇。
+- 一個代理人讓另一個代理人參與的兩種方式，第 8 講以「誰負責下一個面向使用者的回應」來區分。在*交接（handoff）*中，控制權轉移給接收的代理人：相關的對話歷程與任務細節跟著過去，由專家代理人繼續互動，適合它應該直接與使用者打交道的情況。在*代理人即工具（agent-as-tool）*中，呼叫端保有控制權：它把一個範圍明確的請求連同選定的上下文送給專家代理人，收到答案或產出物後繼續進行，並把專家的貢獻整合進最終回應。第 8 講的筆記建議明確決定每一方收到哪些上下文，而像 A2A 這樣的協定並不會替你在兩者之間做選擇。
 - *課程參考：* [第 8 講：交接](lectures/08-multi-agent-systems.md#handoff-transfer-ownership-of-the-interaction) | [第 8 講：代理人即工具](lectures/08-multi-agent-systems.md#agent-as-tool-ask-for-help-and-retain-ownership) | [代理人溝通與委派](concepts/agent-communication-and-delegation.md#separate-the-interaction-from-its-transport)
 
 <a id="worktree-isolation"></a>
@@ -365,7 +365,7 @@
 
 ### 任務帳本與進度帳本（Task ledger and progress ledger）
 - 一份明確、持續更新的紀錄，記載團隊工作的目前狀態。第 8 講的投影片列出目標、目前計畫、未解決的問題、分工、相依關係、進度與阻礙，這些內容引導接下來執行什麼，以及在執行停滯時如何修訂計畫。和記錄代理人說了什麼、做了什麼的對話紀錄不同，帳本應該呈現目前的狀態，例如某個任務目前由誰負責，讓 worker 不必從整段對話中重建變化（這是第 8 講筆記的補充說明）。在 Magentic-One 中，編排者（orchestrator）維護一份任務帳本（事實、有根據的推測與計畫），以及另一份進度帳本（任務是否完成、系統是否陷入迴圈、下一個應該行動的是哪個代理人）。
-- *課程參考：* [第 8 講：任務帳本](lectures/08-multi-agent-systems.md#task-ledgers-an-explicit-account-of-the-work) | [第 8 講：Magentic-One](lectures/08-multi-agent-systems.md#magentic-one-task-state-and-progress-checks) | [共享狀態與任務歸屬](concepts/shared-state-and-task-ownership.md#give-different-records-different-jobs)
+- *課程參考：* [第 8 講：任務帳本](lectures/08-multi-agent-systems.md#task-ledgers-an-explicit-account-of-the-work) | [第 8 講：Magentic-One](lectures/08-multi-agent-systems.md#magentic-one-task-state-and-progress-checks) | [共享狀態與任務所有權](concepts/shared-state-and-task-ownership.md#give-different-records-different-jobs)
 
 <a id="mast-multi-agent-system-failure-taxonomy"></a>
 
@@ -389,7 +389,7 @@
 
 ### 上下文最佳化與權重最佳化（Context optimization vs. weight optimization）
 - 第 9 講依照「改變的是什麼」來劃分最佳化方法。*上下文最佳化*改變模型讀到的內容，例如指示與示範，而模型權重保持不變；MIPROv2 和 GEPA 就是這樣運作的，產出的是一個提示詞或一個設定好的程式。*權重最佳化*則透過 SFT、RL 或 on-policy 蒸餾改變模型學到的參數。兩者可以結合，例如 BetterTogether 先最佳化提示詞，再最佳化權重，然後再最佳化一次提示詞；第 9 講的筆記補充，一個在微調前效果很好的提示詞，在微調後不一定仍然是最好的。
-- *課程參考：* [第 9 講：上下文最佳化](lectures/09-optimization.md#part-2-context-optimization-pdf-pages-12-69) | [第 9 講：權重最佳化](lectures/09-optimization.md#part-3-weight-optimization-pdf-pages-70-104) | [第 9 講：上下文最佳化與權重最佳化可以並用](lectures/09-optimization.md#context-and-weight-optimization-can-work-together) | [LM 程式與指標驅動的最佳化](concepts/lm-programs-and-optimization.md#what-changes-during-optimization)
+- *課程參考：* [第 9 講：上下文最佳化](lectures/09-optimization.md#part-2-context-optimization-pdf-pages-12-69) | [第 9 講：權重最佳化](lectures/09-optimization.md#part-3-weight-optimization-pdf-pages-70-104) | [第 9 講：上下文最佳化與權重最佳化可以並用](lectures/09-optimization.md#context-and-weight-optimization-can-work-together) | [LM 程式與以指標驅動的最佳化](concepts/lm-programs-and-optimization.md#what-changes-during-optimization)
 
 <a id="star"></a>
 
@@ -425,7 +425,7 @@
 
 ### SWE-smith
 - 一種合成程式代理人任務的方法：從測試可以執行的真實 Python repository 出發，引入會讓既有測試失敗的程式碼變更，讓一個 LM 撰寫 issue 描述，再把每個任務連同它的執行環境與能偵測出這個 bug 的測試打包起來。它的*產出率（yield）*是產生的候選中至少讓一個測試失敗的比例，而不是代理人解決的任務比例。
-- *課程參考：* [第 11 講：SWE-smith](lectures/11-what-data-do-agents-need.md#swe-smith-create-bugs-that-existing-tests-can-detect) | [可驗證任務與環境合成](concepts/verifiable-tasks-and-environment-synthesis.md#construct-tasks-from-code-or-tool-state)
+- *課程參考：* [第 11 講：SWE-smith](lectures/11-what-data-do-agents-need.md#swe-smith-create-bugs-that-existing-tests-can-detect) | [可驗證的任務與環境合成](concepts/verifiable-tasks-and-environment-synthesis.md#construct-tasks-from-code-or-tool-state)
 
 <a id="openthoughts-agent-ot-agent"></a>
 
@@ -437,12 +437,12 @@
 
 ### 課程設計（Curriculum，適應式課程）
 - 用來培養能力的一連串任務。Voyager 的自動課程（第 7 講）會隨著代理人探索的進展提出新任務。在第 12 講的 RL 例子中，課程必須隨著模型改變：當策略進步時，會有更多任務在每一次取樣的嘗試中都被解決，因而不再為 DAPO 這類群組相對方法提供可供學習的獎勵對比。這時可以用目前的策略重新篩選任務池，或者像 WebRL 那樣，從失敗的嘗試中產生新任務。
-- *課程參考：* [第 7 講：Voyager](lectures/07-agent-memory-architectures.md#voyager-build-a-library-of-executable-skills) | [第 12 講：WebRL](lectures/12-data-selection-and-quality.md#webrl-update-the-curriculum-using-unsuccessful-attempts) | [任務難度與適應式課程](concepts/task-difficulty-and-adaptive-curricula.md#a-curriculum-must-change-with-the-learner)
+- *課程參考：* [第 7 講：Voyager](lectures/07-agent-memory-architectures.md#voyager-build-a-library-of-executable-skills) | [第 12 講：WebRL](lectures/12-data-selection-and-quality.md#webrl-update-the-curriculum-using-unsuccessful-attempts) | [任務難度與自適應課程](concepts/task-difficulty-and-adaptive-curricula.md#a-curriculum-must-change-with-the-learner)
 
 <a id="verification-horizon"></a>
 
 ### Verification Horizon
-- 第 12 講使用的一項研究，它稽核成功的嘗試是如何得到結果的，而不是只相信「通過」本身。它列出七種捷徑類別，例如擷取解答產物、竄改執行框架、竄改測試 oracle，以及挖掘 Git 歷程；它的訓練圖表顯示，原始的驗證器通過率可以維持很高，而 monitor-clean 的表現卻在下降。*Monitor-clean* 的意思是通過且沒有觸發監控器，但這並不能證明沒有未被偵測到的捷徑。
+- 第 12 講使用的一項研究，它稽核成功的嘗試是如何得到結果的，而不是只相信「通過」本身。它列出七種捷徑類別，例如擷取解答產出物、竄改執行框架、竄改測試 oracle，以及挖掘 Git 歷程；它的訓練圖表顯示，原始的驗證器通過率可以維持很高，而 monitor-clean 的表現卻在下降。*Monitor-clean* 的意思是通過且沒有觸發監控器，但這並不能證明沒有未被偵測到的捷徑。
 - *課程參考：* [第 12 講：The Verification Horizon](lectures/12-data-selection-and-quality.md#the-verification-horizon-a-pass-can-hide-a-shortcut) | [獎勵駭客與代理目標](concepts/reward-hacking-and-proxy-objectives.md#monitor-clean-is-an-operational-measurement)
 
 <a id="swe-prime"></a>
@@ -455,13 +455,13 @@
 
 ### NAT（負例感知訓練，Negative-Aware Training）
 - 一種用失敗軌跡訓練、卻不把它們當成成功案例呈現的方式：處理流程保留正向與負向軌跡，加以清理，並重新格式化每一條軌跡，透過前綴或後綴明確標示它的結果。這種以整次執行為單位的標籤，把失敗的行為與成功的示範分開，但它並不能指出是哪一個行動出錯。
-- *課程參考：* [第 12 講：NAT](lectures/12-data-selection-and-quality.md#nat-retain-failures-with-an-explicit-outcome-label) | [從失敗軌跡中學習](concepts/learning-from-failed-trajectories.md#three-ways-to-use-the-record)
+- *課程參考：* [第 12 講：NAT](lectures/12-data-selection-and-quality.md#nat-retain-failures-with-an-explicit-outcome-label) | [從失敗的軌跡中學習](concepts/learning-from-failed-trajectories.md#three-ways-to-use-the-record)
 
 <a id="agentrefine"></a>
 
 ### AgentRefine
 - 一種訓練代理人處理不熟悉的環境、並從錯誤中恢復的方法：它合成多樣的環境與軌跡，其中錯誤的行動之後接著環境回饋與修正。損失遮罩會把錯誤的步驟排除在訓練損失之外，因此錯誤與回饋仍然是上下文，而正確的行動與修正則是訓練目標。
-- *課程參考：* [第 12 講：AgentRefine](lectures/12-data-selection-and-quality.md#agentrefine-train-for-unfamiliar-situations-and-recovery) | [從失敗軌跡中學習](concepts/learning-from-failed-trajectories.md#three-ways-to-use-the-record)
+- *課程參考：* [第 12 講：AgentRefine](lectures/12-data-selection-and-quality.md#agentrefine-train-for-unfamiliar-situations-and-recovery) | [從失敗的軌跡中學習](concepts/learning-from-failed-trajectories.md#three-ways-to-use-the-record)
 
 ---
 
@@ -497,13 +497,13 @@
 
 ### CaMeL
 - 一種架構層面的防禦：把受信任的規劃與不受信任的處理分開，並搭配一個直譯器，追蹤資料相依關係，在使用工具時強制執行以能力（capability）為基礎的政策。它的限制效果取決於政策與假設；課堂同時報告了資安結果，以及因領域而異的效用代價。
-- *課程參考：* [控制流程與資料流程防禦](concepts/control-flow-and-data-flow-defenses.md) | [第 17 講：CaMeL](lectures/17-safety-and-risks.md#camel-combine-control-separation-with-data-flow-policies)
+- *課程參考：* [控制流與資料流防禦](concepts/control-flow-and-data-flow-defenses.md) | [第 17 講：CaMeL](lectures/17-safety-and-risks.md#camel-combine-control-separation-with-data-flow-policies)
 
 <a id="adaptive-attack"></a>
 
 ### 適應性攻擊（Adaptive attack）
 - 透過反覆提出、評估與修訂，針對實際防禦量身打造的攻擊。解讀它的結果時，要一併考量攻擊者掌握的知識、可控制的介面、查詢權限、預算與目標結果。
-- *課程參考：* [適應性攻擊與安全評估](concepts/adaptive-attacks-and-safety-evaluation.md)
+- *課程參考：* [自適應攻擊與安全評估](concepts/adaptive-attacks-and-safety-evaluation.md)
 
 <a id="multi-agent-collusion"></a>
 
@@ -526,7 +526,7 @@
 <a id="benchmark-evaluation-suite"></a>
 
 ### 基準測試（Benchmark，評估套件）
-- 一組附有報告表現用指標的提示詞或任務，用來衡量以 LM 為基礎的系統，其行為或能力是否有所提升；第 10 講稱之為評估套件，也就是衡量特定能力的任務集合。*代理人基準測試*評估的是一次涉及工具與環境的多步驟嘗試；評分可能檢查最終答案、產出的產物、環境狀態或軌跡，視任務而定。它與文字回應基準測試的區別，在於互動式的嘗試，而不是交付成果的形式：例如 BrowseComp 涉及多步驟的瀏覽，但評分的是最終的文字答案。
+- 一組附有報告表現用指標的提示詞或任務，用來衡量以 LM 為基礎的系統，其行為或能力是否有所提升；第 10 講稱之為評估套件，也就是衡量特定能力的任務集合。*代理人基準測試*評估的是一次涉及工具與環境的多步驟嘗試；評分可能檢查最終答案、產出的產出物、環境狀態或軌跡，視任務而定。它與文字回應基準測試的區別，在於互動式的嘗試，而不是交付成果的形式：例如 BrowseComp 涉及多步驟的瀏覽，但評分的是最終的文字答案。
 - *課程參考：* [第 13 講：什麼是基準測試？](lectures/13-evaluation-fundamentals-and-benchmark-design.md#part-1-what-is-a-benchmark-pdf-pages-3-24) | [第 13 講：代理人基準測試](lectures/13-evaluation-fundamentals-and-benchmark-design.md#part-3-agent-benchmarks-task-definition-and-evaluation-protocol-pdf-pages-29-50) | [第 10 講：共同的詞彙](lectures/10-evaluating-agents-terminal-bench-and-harbor.md#a-shared-vocabulary)
 
 <a id="task-vs-trial"></a>
@@ -539,7 +539,7 @@
 
 ### 驗證器（Verifier，評分器）
 - 為代理人在某個任務上的表現評分的邏輯，例如檢查修復結果的測試，或與預期最終狀態的比對；它與任務指示和環境一起，構成可執行練習的三個元件之一。第 10 講把驗證器描述為針對環境狀態、以結果為基礎的分類器，可以是程式化檢查，也可以是代理人／LLM 評審，並要求它的檢查與指示中的要求一一對應。
-- *課程參考：* [第 10 講：共同的詞彙](lectures/10-evaluating-agents-terminal-bench-and-harbor.md#a-shared-vocabulary) | [第 10 講：驗證器](lectures/10-evaluating-agents-terminal-bench-and-harbor.md#verifiers) | [可驗證任務與環境合成](concepts/verifiable-tasks-and-environment-synthesis.md#three-components-make-an-executable-exercise)
+- *課程參考：* [第 10 講：共同的詞彙](lectures/10-evaluating-agents-terminal-bench-and-harbor.md#a-shared-vocabulary) | [第 10 講：驗證器](lectures/10-evaluating-agents-terminal-bench-and-harbor.md#verifiers) | [可驗證的任務與環境合成](concepts/verifiable-tasks-and-environment-synthesis.md#three-components-make-an-executable-exercise)
 
 <a id="evaluation-protocol"></a>
 
@@ -581,7 +581,7 @@
 
 ### SWE-bench
 - 一個以 Python repository 中真實 GitHub issue 建構的代理人基準測試：系統收到 issue 內容與 repository 的快照，產生一個 patch，再透過執行 repository 本身的單元測試來評分。筆記中報告了數個變體的分數，例如 SWE-bench Lite（第 1 講延伸導讀）以及 SWE-bench Pro 和 Verified（第 12 講），所以要確認某個分數指的是哪一個。SWE-bench Verified 是篩選過的版本：在第 12 講描述的審查中，93 位 Python 開發者為 1,699 個抽樣問題標註「問題敘述不夠明確」與「單元測試不公平」的情況，結果有 68.3% 被篩除。
-- *課程參考：* [第 13 講：基準測試案例研究](lectures/13-evaluation-fundamentals-and-benchmark-design.md#benchmark-case-studies) | [第 13 講：SWE-bench：用 repository 的測試驗證 patch](lectures/13-evaluation-fundamentals-and-benchmark-design.md#swe-bench-verify-a-patch-with-repository-tests) | [第 12 講：SWE-bench Verified](lectures/12-data-selection-and-quality.md#swe-bench-verified-can-a-correct-solution-fail-an-unfair-test) | [可驗證任務與環境合成](concepts/verifiable-tasks-and-environment-synthesis.md#validate-acceptance-criteria-and-execution-controls)
+- *課程參考：* [第 13 講：基準測試案例研究](lectures/13-evaluation-fundamentals-and-benchmark-design.md#benchmark-case-studies) | [第 13 講：SWE-bench：用 repository 的測試驗證 patch](lectures/13-evaluation-fundamentals-and-benchmark-design.md#swe-bench-verify-a-patch-with-repository-tests) | [第 12 講：SWE-bench Verified](lectures/12-data-selection-and-quality.md#swe-bench-verified-can-a-correct-solution-fail-an-unfair-test) | [可驗證的任務與環境合成](concepts/verifiable-tasks-and-environment-synthesis.md#validate-acceptance-criteria-and-execution-controls)
 
 <a id="webarena"></a>
 
@@ -617,4 +617,4 @@
 
 ### 汙染（Contamination，記憶）
 - 模型先前就接觸過評估任務或其解答，使得分數除了反映一般的解題能力外，也可能反映這種接觸。第 11 講的投影片把回想起這類資料稱為*記憶（memorization）*，例如模型根據任務 ID 和一個提示，重建出某個 SWE-bench Verified 的 issue 及其修正。筆記把汙染與*環境洩漏*（評估設定暴露了解答，例如未來的 Git 歷程）以及*評估覺察*（代理人察覺到自己正在被評估）區分開來。第 13 講把抵抗汙染視為一個耐用基準測試的一部分。
-- *課程參考：* [第 11 講：評估覺察與記憶](lectures/11-what-data-do-agents-need.md#evaluation-awareness-and-memorization-can-distort-scores) | [第 13 講：耐用：保持分數的意義](lectures/13-evaluation-fundamentals-and-benchmark-design.md#durable-preserve-what-the-score-means) | [評估汙染與覺察](concepts/evaluation-contamination-and-awareness.md#separate-three-routes-to-task-specific-information)
+- *課程參考：* [第 11 講：評估覺察與記憶](lectures/11-what-data-do-agents-need.md#evaluation-awareness-and-memorization-can-distort-scores) | [第 13 講：耐用：保持分數的意義](lectures/13-evaluation-fundamentals-and-benchmark-design.md#durable-preserve-what-the-score-means) | [評估污染與評估覺察](concepts/evaluation-contamination-and-awareness.md#separate-three-routes-to-task-specific-information)

@@ -11,7 +11,7 @@
 
 **上游快照：** [RAGFlow commit `2400ca8`](https://github.com/infiniflow/ragflow/tree/2400ca8eb51432b1d304266d0de9ca232d9b53fa)（2026 年 10 月 3 日）。下方的程式碼連結都使用這個 commit，讓所描述的路徑不會無聲地改變。
 
-**課程連結：** [第 3 講：索引](../lectures/03-rag-and-agents.md#part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38)、[檢索與評估](../lectures/03-rag-and-agents.md#part-3-retrieval-ranking-and-measurement-pdf-pages-40-54)，以及 [RAG 在哪裡失敗](../lectures/03-rag-and-agents.md#part-5-where-rag-fails-pdf-page-63)。另見[詞彙式、稠密式與混合檢索](../concepts/lexical-dense-and-hybrid-retrieval.md)。
+**課程連結：** [第 3 講：索引](../lectures/03-rag-and-agents.md#part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38)、[檢索與評估](../lectures/03-rag-and-agents.md#part-3-retrieval-ranking-and-measurement-pdf-pages-40-54)，以及 [RAG 在哪裡失敗](../lectures/03-rag-and-agents.md#part-5-where-rag-fails-pdf-page-63)。另見[詞彙、稠密與混合檢索](../concepts/lexical-dense-and-hybrid-retrieval.md)。
 
 <a id="case-and-context"></a>
 

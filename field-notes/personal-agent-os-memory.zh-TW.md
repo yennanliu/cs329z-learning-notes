@@ -9,7 +9,7 @@
 
 **證據基礎：** repo 歷史，以及以腳本掃描仍保留在本機的對話紀錄。這些數據不涵蓋管線實際運作的那幾個月，也不涵蓋內容可能送達模型的每一種途徑；提議的改動並非量測結果。
 
-**課程連結：** [第 7 講：代理人為什麼需要記憶](../lectures/07-agent-memory-architectures.md#part-1-why-agents-need-memory-pdf-pages-8-13)；[第 7 講：時機：由誰發起記憶操作？](../lectures/07-agent-memory-architectures.md#when-who-initiates-a-memory-operation)；[第 7 講：模式 3，反思式整併](../lectures/07-agent-memory-architectures.md#pattern-3-reflective-memory-consolidation-pdf-pages-50-56)；[第 7 講：模式 4，記憶維護](../lectures/07-agent-memory-architectures.md#pattern-4-memory-maintenance-pdf-pages-57-66)；[第 7 講：診斷記憶失效發生在哪裡](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred)；[代理人記憶的類型與表示方式](../concepts/agent-memory-types-and-representations.md)；[記憶的更新與遺忘](../concepts/memory-updates-and-forgetting.md)；[觀察與推論出的記憶](../concepts/observations-and-inferred-memories.md)；[儲存的歷史與模型上下文](../concepts/stored-history-and-model-context.md)；[上下文工程](../concepts/context-engineering.md)
+**課程連結：** [第 7 講：代理人為什麼需要記憶](../lectures/07-agent-memory-architectures.md#part-1-why-agents-need-memory-pdf-pages-8-13)；[第 7 講：時機：由誰發起記憶操作？](../lectures/07-agent-memory-architectures.md#when-who-initiates-a-memory-operation)；[第 7 講：模式 3，反思式整併](../lectures/07-agent-memory-architectures.md#pattern-3-reflective-memory-consolidation-pdf-pages-50-56)；[第 7 講：模式 4，記憶維護](../lectures/07-agent-memory-architectures.md#pattern-4-memory-maintenance-pdf-pages-57-66)；[第 7 講：診斷記憶失效發生在哪裡](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred)；[代理人記憶的類型與表示方式](../concepts/agent-memory-types-and-representations.md)；[記憶更新與遺忘](../concepts/memory-updates-and-forgetting.md)；[觀察與推論出的記憶](../concepts/observations-and-inferred-memories.md)；[儲存的歷史與模型上下文](../concepts/stored-history-and-model-context.md)；[上下文工程](../concepts/context-engineering.md)
 
 <a id="case-and-context"></a>
 
@@ -150,7 +150,7 @@ Claude Code 把工作階段的對話紀錄存在 `~/.claude/projects/<project>/*
 
 **沒有任何檔案包含的內容：** 逐項的進度與逐檔的變更。在 castflow-app 中，2026-10-01 以來的 291 個 commit（47 個修正、34 個測試變更）只產生了 21 次交接檔編輯，大約每次部署一次，而檔案總共只提到九個原始碼路徑；`task.md` 有 979 行、581 個已勾選項目，沒有一項被複製過去。規格與設計理由（各實作計畫合計 556 行，加上提問紀錄）是以連結呈現，而非重述。失敗的嘗試只有在變成陷阱時才會出現。
 
-**模式失靈的地方：** 兩份 photosearch 快照在檔案中記錄了一個展示帳號的帳密，標註「展示後輪替」。交接檔是專案中被讀得最多的產物，這也讓它成為放機密最糟糕的地方。
+**模式失靈的地方：** 兩份 photosearch 快照在檔案中記錄了一個展示帳號的帳密，標註「展示後輪替」。交接檔是專案中被讀得最多的產出物，這也讓它成為放機密最糟糕的地方。
 
 **這些檔案如何送達模型。** 我的習慣是在工作階段開頭輸入像「先讀 HANDOFF.md」這樣的指示。用同樣的對話紀錄掃描、同樣的 9 月到 10 月期間，可以看出這樣做的結果：148 個工作階段在對話紀錄中某處提到交接檔，這個數字高估了我或模型的提及（見下文）；17 個工作階段中，我自己的訊息提到了交接檔（91 則訊息，其中 53 則超過 3,000 個字元，這表示我有時是貼上內容而不是指名檔案；沒有一則使用 `@file` 形式）；9 個工作階段中，模型用 `Read` 或 Bash 讀取開啟了交接檔。本筆記較早的版本把社群媒體產品目錄中的 83 份對話紀錄（沒有一份有開啟紀錄）當作關於開發工作階段的證據。其實不是：這 83 份全都是上面更正中描述的自動化應用程式呼叫，它們不使用工具，本來就不會開啟任何東西。其中 63 份對 `HANDOFF.md` 唯一的提及，是 Claude Code 在工作階段開始時附上的 git status 快照，被修改的檔案會顯示為 `M HANDOFF.md`；以這種方式計入的提及，完全無法說明檔案是否被讀取。那個專案的開發工作階段是從我的家目錄啟動的，所以它們的對話紀錄位於另一個專案資料夾下。那裡的四個工作階段中，有兩個是在做這個專案，兩個的開場訊息都指名了一個交接檔。其中一個，模型接著完整讀取了指名的檔案；另一個，它讀了另一個專案交接檔的前 40 行。這段期間的一份提問紀錄引用 `HANDOFF.md` 作為某個標記為「既有待辦，不再重問」之項目的來源，所以檔案內容至少送達了那個工作階段。
 

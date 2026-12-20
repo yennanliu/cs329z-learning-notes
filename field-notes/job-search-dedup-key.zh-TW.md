@@ -9,7 +9,7 @@
 
 **證據基礎：** 我自己在 2026-10-18 到 2026-11-08 之間使用的求職代理人（agent）：一個蒐集職缺的排程代理人，加上一個我用 Claude Code 維護的本機主控台。證據來自系統的設計變更紀錄、合併紀錄與執行報告；以新舊規則重播過去 14 筆被擋下的資料列；以及重新計算變更後 13 次排程執行的閘門判定。分析、重播與重新計算都是 Claude Code 應我的要求執行的，結果由我檢查。職缺紀錄、公司名稱、應徵紀錄以及排程器的提示詞都是私人資料，因此讀者無法驗證下方的數字。
 
-**課程連結：** [第 7 講：Mem0 的更新階段](../lectures/07-agent-memory-architectures.md#mem0-extract-candidates-then-resolve-updates)；[第 7 講：診斷記憶失效發生在哪裡](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred)；[記憶的更新與遺忘](../concepts/memory-updates-and-forgetting.md)；[持久執行與重試](../concepts/durable-execution-and-retries.md)；[工作流程與代理人](../concepts/workflows-vs-agents.md)；[第 8 講：溝通與協調](../lectures/08-multi-agent-systems.md#communication-exchanges-information-coordination-manages-dependencies)；[共享狀態與任務歸屬](../concepts/shared-state-and-task-ownership.md)
+**課程連結：** [第 7 講：Mem0 的更新階段](../lectures/07-agent-memory-architectures.md#mem0-extract-candidates-then-resolve-updates)；[第 7 講：診斷記憶失效發生在哪裡](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred)；[記憶更新與遺忘](../concepts/memory-updates-and-forgetting.md)；[持久執行與重試](../concepts/durable-execution-and-retries.md)；[工作流程與代理人](../concepts/workflows-vs-agents.md)；[第 8 講：溝通與協調](../lectures/08-multi-agent-systems.md#communication-exchanges-information-coordination-manages-dependencies)；[共享狀態與任務所有權](../concepts/shared-state-and-task-ownership.md)
 
 <a id="case-and-context"></a>
 
@@ -133,13 +133,13 @@ Local console (when I open it)
 
 [第 7 講的 Mem0 段落](../lectures/07-agent-memory-architectures.md#mem0-extract-candidates-then-resolve-updates)把「萃取候選記憶」與「對照相似的已儲存記憶，決定要 ADD、UPDATE、DELETE 或什麼都不做（NOOP）」分開。我的閘門對每個職缺做的是這個決策的窄化版本：新的（ADD）或已處理（NOOP）。第 7 講的課堂導讀以實務延伸的形式補充：更新步驟仰賴正確的檢索，並不保證能找到每一個衝突。我的失效方向相反：比對太寬鬆，於是新職缺變成了 NOOP。Mem0 用嵌入相似度與 LLM 來決定，我的閘門則使用腳本和職缺 ID。這個比較是我自己的詮釋，課程本身並沒有這樣說。
 
-第 7 講課堂導讀的[診斷階段](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred)是建立在投影片中「檢索證據」與「使用證據」之區分上的實務延伸，它把保留、檢索、詮釋與任務成果分開。我的失效發生在保留與比對：紀錄行寫入時缺少能識別職缺的欄位，而規則比對的是無法識別職缺的欄位。查詢本身運作正常。[記憶的更新與遺忘](../concepts/memory-updates-and-forgetting.md#retention-is-a-tradeoff)把保留視為「要保留多少」的選擇；在這裡，問題是每筆紀錄保留了哪些欄位。
+第 7 講課堂導讀的[診斷階段](../lectures/07-agent-memory-architectures.md#practical-extension-diagnose-where-a-memory-failure-occurred)是建立在投影片中「檢索證據」與「使用證據」之區分上的實務延伸，它把保留、檢索、詮釋與任務成果分開。我的失效發生在保留與比對：紀錄行寫入時缺少能識別職缺的欄位，而規則比對的是無法識別職缺的欄位。查詢本身運作正常。[記憶更新與遺忘](../concepts/memory-updates-and-forgetting.md#retention-is-a-tradeoff)把保留視為「要保留多少」的選擇；在這裡，問題是每筆紀錄保留了哪些欄位。
 
 [持久執行與重試](../concepts/durable-execution-and-retries.md#activities-history-and-replay)描述了一種穩定的去重鍵，讓服務能辨認重複的請求；概念頁面的這個說法取自某個工作流程引擎的文件，而非投影片。在這裡，職缺 ID 扮演的就是這個角色。公司加職稱在這個意義上並不穩定。
 
 用[工作流程與代理人](../concepts/workflows-vs-agents.md)的說法，識別規則現在是由腳本執行的固定步驟，而判斷適配度則交給模型。我把識別規則放進程式碼，因為它們每次都必須以相同方式套用。關於只比對到職稱的情況、以及要寫入什麼的規則，仍然是提示詞中的指示，所以每次執行都由模型決定是否遵守。第一週它遵守了每一條我能檢查的規則，但一週的少量數字並不能證明它會一直如此。
 
-第 8 講的例子是多個代理人同時處理同一個任務；我的情況是代理人跨工作階段維護同一個系統的不同部分，所以接下來的比較是我自己的類比。[第 8 講](../lectures/08-multi-agent-systems.md#communication-exchanges-information-coordination-manages-dependencies)把溝通（決定誰收到哪些資訊）與協調（決定誰擁有任務、衝突如何解決）分開。在變更之前，我的兩個代理人在這條規則上兩者皆無：沒有管道把排程器的變更傳到主控台，也沒有人擁有「相同」的定義。[共享狀態與任務歸屬](../concepts/shared-state-and-task-ownership.md#ownership-needs-a-lifecycle)指出，兩個工作者可能依據不同版本的計畫行動，而寫一份 Markdown 檔案本身並不會讓更新變得可見。我的變更紀錄就是這種檔案。
+第 8 講的例子是多個代理人同時處理同一個任務；我的情況是代理人跨工作階段維護同一個系統的不同部分，所以接下來的比較是我自己的類比。[第 8 講](../lectures/08-multi-agent-systems.md#communication-exchanges-information-coordination-manages-dependencies)把溝通（決定誰收到哪些資訊）與協調（決定誰擁有任務、衝突如何解決）分開。在變更之前，我的兩個代理人在這條規則上兩者皆無：沒有管道把排程器的變更傳到主控台，也沒有人擁有「相同」的定義。[共享狀態與任務所有權](../concepts/shared-state-and-task-ownership.md#ownership-needs-a-lifecycle)指出，兩個工作者可能依據不同版本的計畫行動，而寫一份 Markdown 檔案本身並不會讓更新變得可見。我的變更紀錄就是這種檔案。
 
 另外兩篇實務筆記描述了已儲存卻沒有送到模型手上的記憶：[一個個人代理人作業系統的記憶](personal-agent-os-memory.md)與[較近的儲存勝出](nearer-store-wins.md)。在這裡，紀錄有被讀取，只是比對得太寬。[修 bug 管線中的無聲失效](silent-failures-in-a-bug-fixing-pipeline.md)描述了一個看起來像正常運作的空查詢結果，這和本案中錯誤的「已看過」判定看起來的樣子很接近。
 

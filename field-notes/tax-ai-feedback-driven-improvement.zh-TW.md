@@ -11,7 +11,7 @@
 
 **主要來源：** OpenAI 與 Thrive Holdings，[Building self-improving tax agents with Codex][tax-ai]，發表於 2026 年 5 月 27 日；於 2026 年 10 月 21 日閱讀。
 
-**課程連結：** [第 9 講：Meta-Harness](../lectures/09-optimization.md#meta-harness-a-separate-optimizer-edits-the-harness)；[代理人驅動的最佳化迴圈](../concepts/agent-driven-optimization-loops.md)；[LM 程式與指標驅動的最佳化](../concepts/lm-programs-and-optimization.md)；[以回饋為依據的修訂](../concepts/feedback-grounded-revision.md)。
+**課程連結：** [第 9 講：Meta-Harness](../lectures/09-optimization.md#meta-harness-a-separate-optimizer-edits-the-harness)；[由代理人驅動的最佳化迴圈](../concepts/agent-driven-optimization-loops.md)；[LM 程式與以指標驅動的最佳化](../concepts/lm-programs-and-optimization.md)；[以回饋為依據的修正](../concepts/feedback-grounded-revision.md)。
 
 <a id="case-and-context"></a>
 

@@ -22,7 +22,7 @@
 
 因此，長時間執行的任務有三種不同的成功衡量：每個活動是否第一次嘗試就成功、該次執行是否在重試預算內最終成功，以及完整的執行在多次試驗之間是否能重複成功。在任務從頭再執行一次之前，一次執行中的最終成功對第三項衡量毫無說明力。
 
-[第 15 講的重複試驗章節](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#part-5-handling-nondeterminism-pdf-pages-83-88)以彙整前的每個任務計數，形式化地定義了 `pass@k` 與 `pass^k`。[重複試驗的成功與一致性](repeated-trial-success-and-consistency.md)提供了公式，以及有限樣本估計與假設母體機率之間的區別。把失敗回饋到下一次嘗試的適應性修復迴圈，與獨立的完整任務試驗是不同的協定。請報告哪些上下文（context）或狀態會被帶到下一次、環境如何重設，以及整個重試與選擇程序的成本。
+[第 15 講的重複試驗章節](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#part-5-handling-nondeterminism-pdf-pages-83-88)以彙整前的每個任務計數，形式化地定義了 `pass@k` 與 `pass^k`。[重複試驗的成功率與一致性](repeated-trial-success-and-consistency.md)提供了公式，以及有限樣本估計與假設母體機率之間的區別。把失敗回饋到下一次嘗試的適應性修復迴圈，與獨立的完整任務試驗是不同的協定。請報告哪些上下文（context）或狀態會被帶到下一次、環境如何重設，以及整個重試與選擇程序的成本。
 
 重試也會改變一次執行的成本，以及它可能重複做兩次的事。對外部系統的寫入而言，除非寫入具有冪等性，否則重試可能重複產生副作用；請見[持久執行與重試](durable-execution-and-retries.md)。關於失敗的投影片把逾時、重試上限與執行預算，和軌跡（trace）與監控並列（[PDF 第 125 頁](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=125)），而評估的投影片則把準確率、成本與延遲列為要針對自己的任務選擇的指標（[PDF 第 127–128 頁](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=127)）。
 

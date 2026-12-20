@@ -676,7 +676,7 @@ FireAct 使用 CoT、ReAct 與 Reflexion 蒐集老師軌跡，移除不成功的
 
 ![一個元代理人提出執行框架程式碼，在任務上評估執行框架加上 LLM，並將程式碼、軌跡與分數存入檔案系統，供未來的提案使用](../resources/lecture-09/meta-harness-loop.svg)
 
-*根據 [PDF 第 110 頁](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=110)的示意圖重繪。投影片註明出處為 [Meta-Harness 論文](https://arxiv.org/abs/2603.28052)。儲存的成品與回饋路徑依照投影片。*
+*根據 [PDF 第 110 頁](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=110)的示意圖重繪。投影片註明出處為 [Meta-Harness 論文](https://arxiv.org/abs/2603.28052)。儲存的產出物與回饋路徑依照投影片。*
 
 示意圖有三個步驟：
 
@@ -718,7 +718,7 @@ FireAct 使用 CoT、ReAct 與 Reflexion 蒐集老師軌跡，移除不成功的
 
 [PDF 第 116 頁的摘要](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=116)強調，在給予合適的環境與歷史時，代理人可以提出並執行軟體實驗。它也讓評估成為最需要控制的關鍵。如果分數沒有捕捉到預期的結果，自動化迴圈可能會反覆地最佳化錯誤的目標。
 
-這回應了第 1 部分：資料、一個可編輯的系統與一個評估，仍然缺一不可。它也連結到[以回饋為依據的修訂](../concepts/feedback-grounded-revision.md)：一個提出的改進需要來自執行的證據，而不只是一段有說服力的解釋。
+這回應了第 1 部分：資料、一個可編輯的系統與一個評估，仍然缺一不可。它也連結到[以回饋為依據的修正](../concepts/feedback-grounded-revision.md)：一個提出的改進需要來自執行的證據，而不只是一段有說服力的解釋。
 
 <a id="practical-extension-bounds-for-an-improvement-loop"></a>
 

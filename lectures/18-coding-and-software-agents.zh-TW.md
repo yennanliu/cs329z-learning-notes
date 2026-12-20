@@ -13,7 +13,7 @@
 
 相關閱讀：[第 6 講的 ReAct](06-agent-design-patterns-and-scaffolds.md#react-think-act-observe-repeat)、[代理人執行框架設計](../concepts/agent-harness-design.md)，以及[基準測試任務與評估協定](../concepts/benchmark-tasks-and-evaluation-protocols.md)。
 
-概念參考：[以執行為基礎的程式碼評估](../concepts/execution-based-evaluation-of-code.md)與[程式開發用的代理人—電腦介面](../concepts/agent-computer-interfaces-for-coding.md)。
+概念參考：[以執行為基礎的程式碼評估](../concepts/execution-based-evaluation-of-code.md)與[程式開發用的代理人－電腦介面](../concepts/agent-computer-interfaces-for-coding.md)。
 
 <details>
 <summary>本頁如何引用來源</summary>
@@ -316,7 +316,7 @@
 
 *Mike A. Merrill et al.，[Terminal-Bench，圖 2，PDF 第 3 頁](https://arxiv.org/pdf/2601.11868v1#page=3)，出現在第 18 講 PDF 第 78 頁。依 [CC BY 4.0][cc-by-4] 授權重新使用。從原始論文裁切並轉為點陣圖。*
 
-**口頭說明：Terminal-Bench 的任務如何改變。** 講者肯定 Terminal-Bench 引入了版本管理（[錄影，1:15:29](https://youtu.be/kx6314HoVPI?t=4529)），也就是「基準測試是活的，需要補上漏洞」這個想法，例如獎勵駭客（reward hacking）或任務本身的問題。它是人工精選的；講者認為手寫題目在多大程度上仍是未來的方向還有爭議，並說就連 Terminal-Bench 現在也更著重於與 AI 共同設計任務。講者鼓勵大家比較第一版與後來的版本（提到第 2 版與第 4 版），並回憶第一篇論文中有一張表顯示多數是軟體工程題目，而後來的版本則較少是「software for the sake of better software」（為了更好的軟體而做的軟體）（[錄影，1:16:49](https://youtu.be/kx6314HoVPI?t=4609)），更多是關於模型能否處理大型成品。講者提出的論點是：任何以數位形式存在、且能透過程式碼觸及的成品，都是潛在的評估，而程式碼就是行動空間；講者舉的例子是用 Blender 製作的電影、一幅畫，以及從零開始建構的 Mac 應用程式。
+**口頭說明：Terminal-Bench 的任務如何改變。** 講者肯定 Terminal-Bench 引入了版本管理（[錄影，1:15:29](https://youtu.be/kx6314HoVPI?t=4529)），也就是「基準測試是活的，需要補上漏洞」這個想法，例如獎勵駭客（reward hacking）或任務本身的問題。它是人工精選的；講者認為手寫題目在多大程度上仍是未來的方向還有爭議，並說就連 Terminal-Bench 現在也更著重於與 AI 共同設計任務。講者鼓勵大家比較第一版與後來的版本（提到第 2 版與第 4 版），並回憶第一篇論文中有一張表顯示多數是軟體工程題目，而後來的版本則較少是「software for the sake of better software」（為了更好的軟體而做的軟體）（[錄影，1:16:49](https://youtu.be/kx6314HoVPI?t=4609)），更多是關於模型能否處理大型產出物。講者提出的論點是：任何以數位形式存在、且能透過程式碼觸及的產出物，都是潛在的評估，而程式碼就是行動空間；講者舉的例子是用 Blender 製作的電影、一幅畫，以及從零開始建構的 Mac 應用程式。
 
 **[機器學習工程與研究，PDF 第 79 頁](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=79)。** MLE-bench 為離線 Kaggle 任務的提交評分，PaperBench 評估重現研究的嘗試，PostTrainBench 則給代理人一個基礎模型，衡量它在運算預算內透過後訓練能達成什麼。
 
@@ -326,7 +326,7 @@
 
 *John Yang et al.，[ProgramBench，圖 1，PDF 第 1 頁](https://arxiv.org/pdf/2605.03546v1#page=1)，出現在第 18 講 PDF 第 80 頁。依 [CC BY 4.0][cc-by-4] 授權重新使用。從原始論文裁切並轉為點陣圖。*
 
-**口頭說明：從為氛圍程式設計建立基準，到大型成品。** 講者個人很喜歡從零開始寫程式這一系列的研究（2024 年的 Commit0、2025 年的 NL2Repo、2026 年的 ProgramBench）（[錄影，1:19:09](https://youtu.be/kx6314HoVPI?t=4749)），它們以逐步提高的難度探問模型能否從零開始寫出一個程式碼庫。原本的動機是想知道氛圍程式設計（vibe coding）能否被基準化。講者現在把 ProgramBench 解讀為一個暗示：只要能用程式碼表示，模型或許就能創造出一般性的大型成品。
+**口頭說明：從為氛圍程式設計建立基準，到大型產出物。** 講者個人很喜歡從零開始寫程式這一系列的研究（2024 年的 Commit0、2025 年的 NL2Repo、2026 年的 ProgramBench）（[錄影，1:19:09](https://youtu.be/kx6314HoVPI?t=4749)），它們以逐步提高的難度探問模型能否從零開始寫出一個程式碼庫。原本的動機是想知道氛圍程式設計（vibe coding）能否被基準化。講者現在把 ProgramBench 解讀為一個暗示：只要能用程式碼表示，模型或許就能創造出一般性的大型產出物。
 
 **[安全性評估，PDF 第 81 頁](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=81)。** CyBench 與 CyberGym 在基準測試環境中衡量資安任務上的能力。它們的分數回答的問題，與一般儲存庫修復的分數不同。
 
@@ -361,7 +361,7 @@
 | 課程概念 | 案例與證據 | 帶回你自己系統的問題 |
 | --- | --- | --- |
 | 把實作嘗試與它的驗收檢查分開。 | [程式開發代理人的驗證關卡](../field-notes/agent-pipeline-verification-gates.md)：親身經營一條分階段開發流程、並進行獨立重新驗證的經驗。這篇筆記回報了事件與設計選擇，但沒有對這些關卡進行對照比較。 | 當撰寫程式的代理人說修補程式已經準備好時，執行框架或另一個獨立的驗證器應該直接檢查什麼？ |
-| 用已知的結果來評估執行框架的變更。 | [用植入的缺陷測試程式碼審查規則](../field-notes/code-review-rules-planted-defects.md)：一個小型測試案例用七個已知問題比較了一條審查規則的不同版本。它呈現了發現事項在分派與重複方式上的變化，但關於召回率的證據有限。 | 哪些結果能區分「更好的缺陷偵測」與「對同樣的缺陷有更好的回報」？ |
+| 用已知的結果來評估執行框架的變更。 | [用預先埋入的缺陷測試程式碼審查規則](../field-notes/code-review-rules-planted-defects.md)：一個小型測試案例用七個已知問題比較了一條審查規則的不同版本。它呈現了發現事項在分派與重複方式上的變化，但關於召回率的證據有限。 | 哪些結果能區分「更好的缺陷偵測」與「對同樣的缺陷有更好的回報」？ |
 | 用觀察到的行為作為改寫的參照。 | [黑箱合約測試](../field-notes/black-box-contract-tests-as-an-oracle.md)描述了一次親身經歷的服務改寫。團隊對舊服務與改寫後的服務執行同一套合約測試。這套測試涵蓋選定的行為，而底層的紀錄並未公開。 | 在代理人開始實作替代服務之前，你會從原始服務擷取哪些回應與副作用？ |
 
 接著閱讀[檢查一項改進](../STUDY_GUIDE.md#checking-an-improvement)，做一個相關的評估練習。

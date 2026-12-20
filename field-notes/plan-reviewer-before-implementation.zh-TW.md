@@ -125,7 +125,7 @@
 
 [第 15 講](../lectures/15-llm-as-judge-and-evaluation-infrastructure.md#a-grader-can-make-two-different-mistakes)區分了接受錯誤的解法和拒絕正確的解法。我的資料只能微弱地呈現第二個方向。一個 REVISE 是修改的請求，而我沒有逐一檢查每個阻礙項的請求是否必要。它完全無法呈現第一個方向，因為我沒有追蹤得到 READY 的計畫，看它們後來是否出錯。
 
-關於實作之後的關卡，請見[一個獨立的驗證器代理人退回了什麼，又漏掉了什麼](verifier-agent-rejections-and-misses.md)。[讓程式開發代理人不給自己的工作打分的關卡](agent-pipeline-verification-gates.md)描述了流水線設計中的關卡。[在正式上線的客服中選擇固定工作流程而非先規劃的代理人](choosing-fixed-workflow-over-plan-first-agent.md)描述了選擇以程式碼定義的工作流程，而不是實作一個執行期規劃者。這篇筆記探討的是在執行之前審查一份實作計畫文件。
+關於實作之後的關卡，請見[一個獨立的驗證器代理人退回了什麼，又漏掉了什麼](verifier-agent-rejections-and-misses.md)。[讓程式開發代理人不能為自己的工作打分數的關卡](agent-pipeline-verification-gates.md)描述了流水線設計中的關卡。[在正式環境的客服系統中，選擇固定工作流程而非先規劃的代理人](choosing-fixed-workflow-over-plan-first-agent.md)描述了選擇以程式碼定義的工作流程，而不是實作一個執行期規劃者。這篇筆記探討的是在執行之前審查一份實作計畫文件。
 
 <a id="limits-and-open-questions"></a>
 

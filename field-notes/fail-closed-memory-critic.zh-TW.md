@@ -9,7 +9,7 @@
 
 **證據基礎：** 貢獻者自己的代理人（agent）專案中的一次正式環境事故（個人經驗，未經獨立驗證），以及一個小型補充實驗：一個本機 7B 模型（透過 Ollama 執行的 `qwen2.5-coder:7b`），16 個項目共 48 次評論者呼叫，並以固定種子的擲硬幣把 25% 的呼叫標記為模擬失敗。[程式碼與原始結果](../examples/fail-closed-critic/README.md)放在這個 repo 中；下面每個計數都已逐列與它們核對。這個實驗不是正式環境的資料。
 
-**課程連結：** [第 6 講：評估者－最佳化者](../lectures/06-agent-design-patterns-and-scaffolds.md#five-ways-to-organize-model-calls)；[工作流程組合模式](../concepts/workflow-composition-patterns.md)；[結構化輸出與驗證](../concepts/structured-output-and-validation.md)；[個人記憶的適當使用](../concepts/appropriate-use-of-personal-memory.md)；[第 7 講：模式 4，記憶維護](../lectures/07-agent-memory-architectures.md#pattern-4-memory-maintenance-pdf-pages-57-66)
+**課程連結：** [第 6 講：評估者－最佳化者](../lectures/06-agent-design-patterns-and-scaffolds.md#five-ways-to-organize-model-calls)；[工作流程組合模式](../concepts/workflow-composition-patterns.md)；[結構化輸出與驗證](../concepts/structured-output-and-validation.md)；[適當使用個人記憶](../concepts/appropriate-use-of-personal-memory.md)；[第 7 講：模式 4，記憶維護](../lectures/07-agent-memory-architectures.md#pattern-4-memory-maintenance-pdf-pages-57-66)
 
 <a id="case-and-context"></a>
 
@@ -75,7 +75,7 @@ return verdict == "pass" or score >= 6
 
 - **評論者失敗是未知狀態，不是判定。** 把它當作通過，會把基礎設施錯誤變成核准，而儲存下來的記憶看起來和評論者真正核准的一模一樣。[驗證關卡實務筆記](agent-pipeline-verification-gates.md)對代理人回報自己的工作時做了相關的區分：`done-unverified` 是與 `verified` 不同的狀態。
 - **停止迴圈，但不要以核准來停止。** 這個預設值原本的理由是避免無限迴圈，而以拒絕或升級給人處理作結的重試（retry）上限，更能達到這個目的。
-- **對記憶寫入而言，代價是不對稱的。** 被拒絕的正確答案可以重新產生並再檢查一次。被寫入的錯誤答案會留下來，並可能被檢索進之後的上下文（context）。我把這解讀為[個人記憶的適當使用](../concepts/appropriate-use-of-personal-memory.md)中污染風險的一種非惡意形式。這讓這個關卡偏向失敗即關閉；若在某個關卡中漏掉一個行動的代價更高，可能就有理由採用不同的預設值，所以我會逐個關卡做選擇。
+- **對記憶寫入而言，代價是不對稱的。** 被拒絕的正確答案可以重新產生並再檢查一次。被寫入的錯誤答案會留下來，並可能被檢索進之後的上下文（context）。我把這解讀為[適當使用個人記憶](../concepts/appropriate-use-of-personal-memory.md)中污染風險的一種非惡意形式。這讓這個關卡偏向失敗即關閉；若在某個關卡中漏掉一個行動的代價更高，可能就有理由採用不同的預設值，所以我會逐個關卡做選擇。
 - **失敗即關閉並不會修好評論者。** 用 `or` 結合兩個訊號的核准規則，在同一個方向上是寬鬆的：任一訊號都能核准。
 - [結構化輸出與驗證](../concepts/structured-output-and-validation.md)區分了形式、意義與權限。評論者是一種意義檢查；我的解讀是，失敗的檢查是第四種狀態，而決定它允許什麼是一個權限問題。
 
@@ -85,7 +85,7 @@ return verdict == "pass" or score >= 6
 
 ## 課程連結
 
-這次正式環境事故是第 6 講評估者－最佳化者模式的一個具體失敗：迴圈的「停止規則」被實作成一個預設判定，讓迴圈以核准結束，而不是以拒絕或升級給人處理結束。它繞過的關卡，正是第 7 講記憶維護模式放在 ADD 操作之前的那一個，所以評論者在那裡失敗，不是少了一個錦上添花的功能，而是繞過了課程所述的模式。[結構化輸出與驗證](../concepts/structured-output-and-validation.md)說明了為什麼「評論者沒有回傳可用的輸出」需要成為一個獨立的狀態，而不是被併入通過或失敗。[個人記憶的適當使用](../concepts/appropriate-use-of-personal-memory.md)則說明了為什麼這種不對稱在這裡特別重要：寫入會留存下來，並被檢索進之後的上下文，不像單一被拒絕的回合。這些是我對這個案例如何連結到課程與概念的解讀，不是在課程所述內容之外對課程主張的宣稱。
+這次正式環境事故是第 6 講評估者－最佳化者模式的一個具體失敗：迴圈的「停止規則」被實作成一個預設判定，讓迴圈以核准結束，而不是以拒絕或升級給人處理結束。它繞過的關卡，正是第 7 講記憶維護模式放在 ADD 操作之前的那一個，所以評論者在那裡失敗，不是少了一個錦上添花的功能，而是繞過了課程所述的模式。[結構化輸出與驗證](../concepts/structured-output-and-validation.md)說明了為什麼「評論者沒有回傳可用的輸出」需要成為一個獨立的狀態，而不是被併入通過或失敗。[適當使用個人記憶](../concepts/appropriate-use-of-personal-memory.md)則說明了為什麼這種不對稱在這裡特別重要：寫入會留存下來，並被檢索進之後的上下文，不像單一被拒絕的回合。這些是我對這個案例如何連結到課程與概念的解讀，不是在課程所述內容之外對課程主張的宣稱。
 
 <a id="limits-and-open-questions"></a>
 

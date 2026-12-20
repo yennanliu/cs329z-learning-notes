@@ -233,6 +233,69 @@ class StaleTranslations(unittest.TestCase):
         self.assertTrue(i18n.check_translation(Path("a.zh-TW.md"), root))
 
 
+class LinkTitles(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        (self.root / "concepts").mkdir()
+        (self.root / "lectures").mkdir()
+        pages = {
+            "concepts/memory.md": "# Agent memory\n",
+            "concepts/memory.zh-TW.md": "<!-- translated-from: concepts/memory.md @ unknown -->\n# 代理人記憶\n",
+            "lectures/07.md": ("# Lecture 7\n\nSee [Agent memory](../concepts/memory.md#types), "
+                               "or [what memory is](../concepts/memory.md). `[Agent memory](x.md)`\n"),
+            "lectures/07.zh-TW.md": ("<!-- translated-from: lectures/07.md @ unknown -->\n# 第 7 講\n\n"
+                                     "見[代理的記憶](../concepts/memory.md#types)，"
+                                     "或[記憶是什麼](../concepts/memory.md)。`[Agent memory](x.md)`\n"),
+        }
+        for name, text in pages.items():
+            (self.root / name).write_text(text, encoding="utf-8")
+        self.rel = Path("lectures/07.zh-TW.md")
+
+    def test_finds_a_link_by_title_with_another_title(self):
+        fixes = i18n.title_link_fixes(self.rel, self.root)
+        self.assertEqual([(f.text, f.target, title) for f, title in fixes],
+                         [("代理的記憶", "concepts/memory.md", "代理人記憶")])
+        self.assertIn("run link-titles", " ".join(i18n.check_translation(self.rel, self.root)))
+
+    def test_fix_uses_the_linked_page_title_and_keeps_the_rest(self):
+        self.assertEqual(i18n.fix_title_links(self.rel, self.root), 1)
+        text = (self.root / self.rel).read_text(encoding="utf-8")
+        self.assertIn("見[代理人記憶](../concepts/memory.md#types)，或[記憶是什麼](../concepts/memory.md)", text)
+        self.assertEqual(i18n.title_link_fixes(self.rel, self.root), [])
+
+    def test_leaves_links_alone_when_the_pages_link_a_different_number_of_times(self):
+        path = self.root / self.rel
+        path.write_text(path.read_text(encoding="utf-8").replace("，或[記憶是什麼](../concepts/memory.md)", ""),
+                        encoding="utf-8")
+        self.assertEqual(i18n.title_link_fixes(self.rel, self.root), [])
+
+
+class Terms(unittest.TestCase):
+    TERMS = [i18n.Term("artifact", "產出物", ["成品", "產物"], allow=["副產物"]),
+             i18n.Term("workflow", "工作流程", ["工作流"], allow=["工作流程"])]
+
+    def variants(self, english, chinese):
+        return [(line, variant) for line, variant, _ in i18n.term_variants(english, chinese, self.TERMS)]
+
+    def test_reports_variants_where_the_english_page_uses_the_term(self):
+        self.assertEqual(self.variants("Save the artifacts.", "# 標題\n存下成品與產物。"),
+                         [(2, "成品"), (2, "產物")])
+
+    def test_ignores_pages_without_the_term(self):
+        self.assertEqual(self.variants("Save the file.", "存下成品。"), [])
+        self.assertEqual(self.variants("artifactual", "成品"), [])
+
+    def test_ignores_allowed_words_and_code(self):
+        self.assertEqual(self.variants("An artifact and a workflow.", "副產物，工作流程，`成品`"), [])
+        self.assertEqual(self.variants("A workflow.", "工作流與工作流程"), [(1, "工作流")])
+
+    def test_the_term_list_loads(self):
+        terms = {t.en: t for t in i18n.load_terms()}
+        self.assertEqual(terms["artifact"].zh, "產出物")
+        for term in terms.values():
+            self.assertNotIn(term.zh, term.variants)
+
+
 class Repository(unittest.TestCase):
     """The repository's own translations."""
 

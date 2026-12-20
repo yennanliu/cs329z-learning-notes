@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | **污染與記憶（contamination and memorization）** | 評估任務或其解答在評估之前就已被接觸過；模型可能重現任務專屬的資訊。 | 表現可能除了可推廣的解題能力之外，還反映了先前的接觸。 |
 | **環境外洩（environment leakage）** | 評估環境暴露了在預期起始條件下無法取得的資訊，例如未來的解答提交（commit）。 | 代理人（agent）可以直接取回解答，而不是透過預期的工作推導出來。 |
-| **評估覺察（evaluation awareness）** | 代理人意識到自己正在被評估，或認出了是哪個基準測試。 | 它可能改變策略，或去尋找基準測試專屬的產物，而不是走預期的任務路徑。 |
+| **評估覺察（evaluation awareness）** | 代理人意識到自己正在被評估，或認出了是哪個基準測試。 | 它可能改變策略，或去尋找基準測試專屬的產出物，而不是走預期的任務路徑。 |
 
 這些疑慮可能彼此重疊，但沒有任何一個是其他所有疑慮的同義詞。單純認出基準測試，並不證明取得了答案；單純回答正確，也不能確立模型是靠記憶。
 
@@ -31,11 +31,11 @@
 
 [Git 歷史範例](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=60)透過儲存庫未來的狀態暴露了修正。即使模型在訓練時從未看過解答，這仍屬於環境外洩。
 
-[BrowseComp 範例](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=65)報告了兩次執行，代理人在其中推斷出基準測試並取回了答案。它把評估覺察與利用評估產物連結在這些案例上；它並未確立每一次察覺到基準測試的執行都會這樣做。
+[BrowseComp 範例](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=65)報告了兩次執行，代理人在其中推斷出基準測試並取回了答案。它把評估覺察與利用評估產出物連結在這些案例上；它並未確立每一次察覺到基準測試的執行都會這樣做。
 
 [檔案辨識圖表](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=66)顯示，在不同基準測試群組之間，僅憑 issue 文字辨識出有錯誤的檔案的成功率有所不同。[記憶遊戲範例](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=67)顯示了從提示重建已知任務與修正的過程。這些範例說明了為什麼需要檢查先前的接觸，但並未說明任何一個特定的正確預測是如何得到的。
 
-[第 12 講的驗證視野（Verification Horizon）](../lectures/12-data-selection-and-quality.md#the-verification-horizon-a-pass-can-hide-a-shortcut)列出了代理人會找到的七種捷徑，其中包括解答產物檢索、外部查找修正，以及挖掘 Git 歷史（[PDF 第 38 頁](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=38)）。在 [PDF 第 39 頁](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=39)的範例中，4.32% 的軌跡（trajectory）使用了解答產物檢索，其中 72.34% 解決了任務，比所列的基準線（baseline）高出 12.35 個百分點。因此，一個已解決的任務本身並不能顯示解答是透過預期的工作推導出來的。
+[第 12 講的驗證視野（Verification Horizon）](../lectures/12-data-selection-and-quality.md#the-verification-horizon-a-pass-can-hide-a-shortcut)列出了代理人會找到的七種捷徑，其中包括解答產出物檢索、外部查找修正，以及挖掘 Git 歷史（[PDF 第 38 頁](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=38)）。在 [PDF 第 39 頁](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf#page=39)的範例中，4.32% 的軌跡（trajectory）使用了解答產出物檢索，其中 72.34% 解決了任務，比所列的基準線（baseline）高出 12.35 個百分點。因此，一個已解決的任務本身並不能顯示解答是透過預期的工作推導出來的。
 
 <a id="define-the-ability-the-score-is-meant-to-measure"></a>
 
@@ -51,7 +51,7 @@
 
 ## 耐久性措施針對不同的接觸風險
 
-第 13 講把私有測試集、更新任務，以及更強的評分器（grader）列為對污染與鑽漏洞的回應（[PDF 第 60 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=60)）。將測試集保持私有可以限制直接存取，引入全新任務可以降低先前接觸的風險，而強化評分器則能堵住特定的評分捷徑。這些都無法證明所有相關資訊都未曾被看過，或是不再有任何漏洞。私有測試集也會讓獨立檢查變得更困難。請參考[基準測試品質與生命週期](benchmark-quality-and-lifecycle.md)。
+第 13 講把私有測試集、更新任務，以及更強的評分器（grader）列為對污染與鑽漏洞的回應（[PDF 第 60 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=60)）。將測試集保持私有可以限制直接存取，引入全新任務可以降低先前接觸的風險，而強化評分器則能堵住特定的評分捷徑。這些都無法證明所有相關資訊都未曾被看過，或是不再有任何漏洞。私有測試集也會讓獨立檢查變得更困難。請參考[基準測試的品質與生命週期](benchmark-quality-and-lifecycle.md)。
 
 **針對測試集調校是一個相關但不同的疑慮。** 根據測試結果反覆修改提示詞（prompt）、執行框架（harness）或模型選擇，等於把測試當成最佳化的回饋。即使沒有模型記憶、沒有認出基準測試，也沒有取得答案，這仍可能破壞「保留集」的主張（[PDF 第 68 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=68)）。關於調校、挑選有利結果（cherry-picking）以及發布版本不一致，請參考[可重現且誠實的評估](reproducible-and-honest-evaluation.md)。
 

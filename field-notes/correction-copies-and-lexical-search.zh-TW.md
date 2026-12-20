@@ -9,7 +9,7 @@
 
 **證據基礎：** 我用自己一個月的發布前審查編輯重新測試了這個工具。工具由 AI 建立，測試由 AI 執行，逐項判斷也由 AI 完成，這是我委託的一輪研究的一部分。我決定哪些內容可以發布，也核准把這個工具加入流程。我沒有親自檢查那些判斷；另一個 AI 抽查了其中 11 項。數字來自一份不公開的測試報告。由 AI 協助撰寫草稿。
 
-**課程連結：** [詞彙、稠密與混合檢索](../concepts/lexical-dense-and-hybrid-retrieval.md)；[檢索評估與答案根據](../concepts/retrieval-evaluation-and-grounding.md)；[記憶更新與遺忘](../concepts/memory-updates-and-forgetting.md)。
+**課程連結：** [詞彙、稠密與混合檢索](../concepts/lexical-dense-and-hybrid-retrieval.md)；[檢索評估與答案依據](../concepts/retrieval-evaluation-and-grounding.md)；[記憶更新與遺忘](../concepts/memory-updates-and-forgetting.md)。
 
 <a id="case-and-context"></a>
 
@@ -84,7 +84,7 @@ AI 取了一個月內的 30 次編輯，總共改動了 661 行已發布的內�
 
 [詞彙、稠密與混合檢索](../concepts/lexical-dense-and-hybrid-retrieval.md)指出，像 BM25 這樣比對字詞的搜尋可能漏掉改寫過的句子：「當改寫的用詞與來源不同時，就可能漏掉」（"A paraphrase can miss when its words differ from the source."）。這次測試量的正是這件事：漏掉的 187 個副本中有 153 個是改寫。同一頁也警告，以語意為基礎的搜尋可能回傳一段「也許相關，卻無法回答問題」（"may be related but unable to answer the question."）的文字。在這裡，字詞比對也有同樣的問題：檢查過的 91 個額外結果中，有 52 個相關但不需要修改。我沒有測試以語意為基礎的搜尋，所以無法說它能找回多少遺漏。
 
-[檢索評估與答案根據](../concepts/retrieval-evaluation-and-grounding.md)指出，搜尋測試需要為每個問題標出正確的來源，包括改寫過的版本。在這裡，用兩種方式標記同一份資料，讓結果差了超過 20 個百分點。
+[檢索評估與答案依據](../concepts/retrieval-evaluation-and-grounding.md)指出，搜尋測試需要為每個問題標出正確的來源，包括改寫過的版本。在這裡，用兩種方式標記同一份資料，讓結果差了超過 20 個百分點。
 
 [記憶更新與遺忘](../concepts/memory-updates-and-forgetting.md)提到，維護「除了影響事實文字，也可能影響關係與檢索表示」（"can affect relationships and retrieval representations as well as fact text."）。在我的知識庫中，修改一句話改變了一份筆記，但同一項事實也存在於摘要、關鍵字行和變更紀錄中，而那次編輯沒有觸及它們。這些是我把課程筆記套用到自己案例上的詮釋。
 

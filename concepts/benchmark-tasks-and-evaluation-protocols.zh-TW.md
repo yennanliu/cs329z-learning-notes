@@ -24,7 +24,7 @@
 | **驗證** | 什麼算是成功，或可以得到部分分數。 | 針對修復內容與既有行為的測試。 |
 | **評估協定** | 系統如何嘗試任務，以及結果如何彙總。 | 每個 issue 的嘗試次數、時間限制、模型設定、工具存取與報告規則。 |
 
-前三項定義了任務設定（[PDF 第 32-36 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=32)）。協定則提供實驗的條件（[PDF 第 37 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=37)）。關於建構可執行的練習，請見[可驗證任務與環境合成](verifiable-tasks-and-environment-synthesis.md)。
+前三項定義了任務設定（[PDF 第 32-36 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=32)）。協定則提供實驗的條件（[PDF 第 37 頁](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=37)）。關於建構可執行的練習，請見[可驗證的任務與環境合成](verifiable-tasks-and-environment-synthesis.md)。
 
 [第 18 講對程式開發基準測試的比較](../lectures/18-coding-and-software-agents.md#compare-benchmarks-by-the-work-they-ask-agents-to-do)說明了問題陳述如何改變分數的意義。SWE-bench 給代理人一個已回報的 issue。SWE-sweep 則給它一個 repository，要求它找出並修復未指明的錯誤。第二種設定除了修復，也測量發現錯誤的能力。比較分數時，要考慮任務提供了哪些線索，以及驗證器把什麼算作成功的修復。[PDF 第 46 頁](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=46) · [PDF 第 82 頁](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=82)
 

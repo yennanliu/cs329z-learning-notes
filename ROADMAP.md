@@ -15,10 +15,6 @@ A working list for maintainers and contributors. It was put together on 2026-12-
 | Item | Evidence | Size | Suggested approach |
 | --- | --- | --- | --- |
 | **Native-speaker review** | The 181 zh-TW pages are machine translations, checked for structure and completeness, not for wording. | M–L | Start with the most-read pages: README, the study guide, the index and lectures 1–4. Send fixes as small pull requests. |
-| **One word for each term** | Translators coined some terms differently on different pages, for example *artifact*, *oracle*, *provenance* and *session*. | M | Add a zh-TW term list to the repository and have `site/i18n.py check` report a known variant. |
-| **Link text that matches the page it names** | A link to another page carries its own translation of that page's title, which can differ from the title the page itself uses. | M | Have `site/i18n.py` compare link text with the target page's zh-TW title and report or rewrite it. |
-| **Keeping translations current** | When an English page changes, CI lists its translation as stale but nothing updates it. | M | A scheduled job that drafts updated translations of stale pages as a pull request for review, in the way [SnowInfo's evals workflow](https://github.com/yennanliu/SnowInfo/blob/main/.github/workflows/evals.yml) runs Claude Code in CI. It needs an API key secret. |
-| **Bringing in upstream changes** | This repository is a fork of [bohr109/cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes). Each merge from upstream makes changed pages stale and adds untranslated ones. | S | Write down the routine: merge upstream, run `python3 site/i18n.py status`, translate or update what it lists, then `anchors` and `stamp`. |
 
 ## Add: new
 

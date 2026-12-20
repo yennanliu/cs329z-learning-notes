@@ -66,7 +66,7 @@ advantage = (response reward - group mean reward) / group standard deviation
 
 [第 11 講的獎勵駭客例子](../lectures/11-what-data-do-agents-need.md#reward-hacking-finding-a-shortcut-to-the-score)展示了透過洩漏的修正或操控執行過程，而不是預期的修復，來取得有利分數的方式（[PDF 第 60-64 頁](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf#page=60)）。相對優勢是拿嘗試與所選定的訊號做比較；它們不會獨立驗證那個訊號。因此，即使優勢計算完全依設計運作，一個被鑽了漏洞的檢查器仍可能偏好錯誤的行為。
 
-關於改善任務與改善其被量測之代理指標的區別，包括為什麼針對監測器最佳化可能讓失敗更難被偵測，見[獎勵駭客（reward hacking）與代理目標](reward-hacking-and-proxy-objectives.md)。
+關於改善任務與改善其被量測之代理指標的區別，包括為什麼針對監測器最佳化可能讓失敗更難被偵測，見[獎勵駭客與代理目標](reward-hacking-and-proxy-objectives.md)。
 
 <a id="relative-advantages-make-task-selection-policy-dependent"></a>
 

@@ -9,7 +9,7 @@
 
 **證據基礎：** 2026 年 12 月 7 日，在開發一個更快的代理人（agent）執行工作流程（workflow）時與 ChatGPT 的一次互動。證據包括不公開的對話紀錄、面向使用者的進度訊息、螢幕截圖、一次使用者修正，以及之後回報的實作方向。螢幕截圖與不公開的執行時紀錄沒有發布。提議的評估指標尚未經過測試。
 
-**課程連結：** [第 1 講：課程預告的挑戰](../lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course)；[第 17 講：人的能動性與技能退化](../lectures/17-safety-and-risks.md#human-agency-and-skill-atrophy)；[執行時監控與監督](../concepts/runtime-monitoring-and-oversight.md)。
+**課程連結：** [第 1 講：課程預告的挑戰](../lectures/01-introduction-to-agentic-systems.md#challenges-previewed-by-the-course)；[第 17 講：人的能動性與技能退化](../lectures/17-safety-and-risks.md#human-agency-and-skill-atrophy)；[執行期監控與監督](../concepts/runtime-monitoring-and-oversight.md)。
 
 <a id="case-and-context"></a>
 
@@ -75,7 +75,7 @@
 
 ### 人為引導不同於最終輸出的評估
 
-人有時可以在代理人交付成品之前，就辨識出一個重要的不一致。
+人有時可以在代理人交付產出物之前，就辨識出一個重要的不一致。
 
 在這個案例中，我不需要檢視實作的原始碼就能看出問題。助理對它預定工作的描述，就足以揭露測試案例與產品目標之間的不一致。
 
@@ -111,11 +111,11 @@
 
 實務筆記[在代理人開始建構前先就問題達成共識](first-principles-document-against-drift.md)描述了一個相關的經驗：一個可運作的概念驗證，長成了一個不同的產品。它的做法強調保留第一原理，並反覆檢查目標。
 
-這裡的互補觀察是：面向使用者的進度訊息，可以提供在最終成品交付之前辨識漂移的機會。
+這裡的互補觀察是：面向使用者的進度訊息，可以提供在最終產出物交付之前辨識漂移的機會。
 
 [第 17 講](../lectures/17-safety-and-risks.md#human-agency-and-skill-atrophy)把人的能動性與技能退化列為開放問題。我把辨識並修正代理人方向改變的能力，解讀為人的能動性的一個實務面向。
 
-[執行時監控與監督](../concepts/runtime-monitoring-and-oversight.md)中偵測、介入與監督的區分也適用於此：只有當人能傳達修正、而代理人能適當回應時，注意到不一致才有用。
+[執行期監控與監督](../concepts/runtime-monitoring-and-oversight.md)中偵測、介入與監督的區分也適用於此：只有當人能傳達修正、而代理人能適當回應時，注意到不一致才有用。
 
 這些是從我的經驗得出的連結，不是課程所確立的主張。
 

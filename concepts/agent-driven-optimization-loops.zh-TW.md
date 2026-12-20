@@ -33,7 +33,7 @@
 
 一份程式碼差異、一個完成的實驗，或一段令人信服的解釋，都不能確立有所改進。結果必須滿足事先定義的評估。缺少指標的當機，不是通過的結果。課堂的總結把評估當成核心的控制機制（[PDF 第 116 頁](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=116)）。
 
-[第 10 講](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#agents-continue-the-progression)把同樣的標準套用到一般的代理式程式開發上。它引用了 François Chollet 的觀點：生成的程式碼「最好被當成一個黑箱產物，它的行為與推廣能力應該透過實證評估來管理，就像任何 ML 模型一樣」（"is best treated as a blackbox artifact whose behavior and generalization should be managed via empirical evaluation, like with any ML model"）（[PDF 第 21 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=21)）。在它描繪模型、代理人與軟體開發生命週期的圖中，評估出現在任何實驗之前，而一個「迭代」箭頭從最佳化指回評估（[PDF 第 22 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=22)）。
+[第 10 講](../lectures/10-evaluating-agents-terminal-bench-and-harbor.md#agents-continue-the-progression)把同樣的標準套用到一般的代理式程式開發上。它引用了 François Chollet 的觀點：生成的程式碼「最好被當成一個黑箱產出物，它的行為與推廣能力應該透過實證評估來管理，就像任何 ML 模型一樣」（"is best treated as a blackbox artifact whose behavior and generalization should be managed via empirical evaluation, like with any ML model"）（[PDF 第 21 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=21)）。在它描繪模型、代理人與軟體開發生命週期的圖中，評估出現在任何實驗之前，而一個「迭代」箭頭從最佳化指回評估（[PDF 第 22 頁](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf#page=22)）。
 
 保留舊的候選版本與失敗實驗的日誌，有不同的用途：舊的候選版本可以作為分支點；失敗的結果可以避免重複一個壞主意，或揭露某項變更在什麼條件下會失敗。兩者都不代表要部署每一個候選版本。
 
@@ -43,7 +43,7 @@
 
 以下是從評估上的疑慮推導出的工程預防措施，不是宣稱每個被引用的系統都實作了它們：
 
-- 限制可以修改的產物，並保護用來接受變更的檢查。刪掉一個失敗的測試可以提高分數，同時削弱系統。
+- 限制可以修改的產出物，並保護用來接受變更的檢查。刪掉一個失敗的測試可以提高分數，同時削弱系統。
 - 保留獨立的最終評估案例；被反覆使用的搜尋案例是回饋，不是推廣能力的全新證據。
 - 限制運算量、時間、工具存取與停止條件。
 - 在隔離的工作區中保留候選版本、設定與日誌，這樣否決一個實驗時，不會毀掉不相關的工作。

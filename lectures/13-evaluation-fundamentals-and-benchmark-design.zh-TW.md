@@ -9,9 +9,9 @@
 
 以下五個學習部分依照 [PDF 第 2 頁的課程路線圖](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=2)：什麼是基準測試（benchmark）、基準測試為何重要、代理人基準測試、什麼讓基準測試成為好的基準測試，以及什麼讓分數值得信任。五個部分都已在下方撰寫初稿。
 
-相關閱讀：[第 2 講：給建構者的 LLM](02-llms-for-builders.md)；[第 12 講：資料選擇與品質](12-data-selection-and-quality.md)；[評估工具使用](../concepts/evaluating-tool-use.md)；[可驗證任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md)。
+相關閱讀：[第 2 講：給建構者的 LLM 入門](02-llms-for-builders.md)；[第 12 講：資料挑選與品質](12-data-selection-and-quality.md)；[評估工具使用](../concepts/evaluating-tool-use.md)；[可驗證的任務與環境合成](../concepts/verifiable-tasks-and-environment-synthesis.md)。
 
-概念參考：[基準測試任務與評估協定](../concepts/benchmark-tasks-and-evaluation-protocols.md)；[基準測試品質與生命週期](../concepts/benchmark-quality-and-lifecycle.md)；[可重現且誠實的評估](../concepts/reproducible-and-honest-evaluation.md)；[評估的不確定性與成本](../concepts/evaluation-uncertainty-and-cost.md)。
+概念參考：[基準測試任務與評估協定](../concepts/benchmark-tasks-and-evaluation-protocols.md)；[基準測試的品質與生命週期](../concepts/benchmark-quality-and-lifecycle.md)；[可重現且誠實的評估](../concepts/reproducible-and-honest-evaluation.md)；[評估的不確定性與成本](../concepts/evaluation-uncertainty-and-cost.md)。
 
 <details>
 <summary>本頁如何引用來源</summary>
@@ -450,7 +450,7 @@ T5 說明了共用的「文字輸入／文字輸出」介面可以涵蓋多種�
 - **更新任務：** 在訓練截止日之後加入新任務，例子有 SWE-bench-Live 與 LiveCodeBench。
 - **穩健的評分器：** 堵住捷徑並強化檢查，例子是 SWE-bench Verified。
 
-這些對策處理的是不同的風險；沒有一種能自動證明基準測試沒有污染或無法被鑽漏洞。把任務保持私有，也可能與獨立檢視和重現產生衝突。目標是維持測得分數與所宣稱能力之間有意義的關係。請見[評估污染與評估意識](../concepts/evaluation-contamination-and-awareness.md)。
+這些對策處理的是不同的風險；沒有一種能自動證明基準測試沒有污染或無法被鑽漏洞。把任務保持私有，也可能與獨立檢視和重現產生衝突。目標是維持測得分數與所宣稱能力之間有意義的關係。請見[評估污染與評估覺察](../concepts/evaluation-contamination-and-awareness.md)。
 
 **口頭說明。** DeepSWE 說明了另一種做法。講者描述了委託專家撰寫新的 issue，而不是蒐集既有的公開 issue 與修復。這降低了確切任務在發布前就已被看過的機率。一旦任務公開，未來的訓練與調校仍可能把它們帶進模型的資料中。[錄影，1:19:27](https://youtu.be/_iVIugwpiUI?t=4767)
 
@@ -474,7 +474,7 @@ T5 說明了共用的「文字輸入／文字輸出」介面可以涵蓋多種�
 
 [PDF 第 62 頁的檢核清單](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=62)把七種特質轉成審查問題：還有進步空間嗎？這項工作重要嗎？它能區分系統嗎？別人能執行並驗證它嗎？失敗能被診斷嗎？分數能抵抗捷徑嗎？
 
-若想要可重複使用的檢核清單，以及基準測試鑑別力與訓練任務難度之間的區別，請見[基準測試品質與生命週期](../concepts/benchmark-quality-and-lifecycle.md)。
+若想要可重複使用的檢核清單，以及基準測試鑑別力與訓練任務難度之間的區別，請見[基準測試的品質與生命週期](../concepts/benchmark-quality-and-lifecycle.md)。
 
 **要帶走的重點：** 好的基準測試需要有用的任務、有意義的評分，以及讓他人能實際執行與檢視的途徑。光有難度是不夠的。隨著系統進步要重新檢視這些特質，同時讓基準測試的預期用途保持明確。
 
@@ -545,7 +545,7 @@ T5 說明了共用的「文字輸入／文字輸出」介面可以涵蓋多種�
 2. **不要挑選執行結果。** 在多次嘗試後挑出最幸運的結果，並把它當作單次嘗試的表現來回報，會誤導讀者對程序的理解。
 3. **發布你評估過的系統。** 一個專為排行榜打造的變體，和另一個實際發布的實作，除非明確說明兩者的區別，否則無法支持同一個表現主張。
 
-前兩項是不同的問題：調校是讓系統適應測試回饋；挑選結果則是選出有利的結果，卻沒有如實回報取樣或彙整程序。兩者都會削弱保留測試（held-out）結果的解讀。請見[評估污染與評估意識](../concepts/evaluation-contamination-and-awareness.md)。
+前兩項是不同的問題：調校是讓系統適應測試回饋；挑選結果則是選出有利的結果，卻沒有如實回報取樣或彙整程序。兩者都會削弱保留測試（held-out）結果的解讀。請見[評估污染與評估覺察](../concepts/evaluation-contamination-and-awareness.md)。
 
 **實務延伸：重複執行本身並不是挑選結果。** 重複執行一個任務可以估計單次嘗試的成功率及其不確定性，就像投影片中每個任務執行四次的例子。問題在於只保留最好的結果，卻把它標示為 pass@1。請說明結果是彙整獨立的嘗試，還是只要多次嘗試中任一次成功就算成功。這是不同的測量。
 
