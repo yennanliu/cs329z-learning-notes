@@ -1,0 +1,28 @@
+{#- Breadcrumbs above each page's title: Home › section › this page.
+    Replaces Material's partials/path.html (feature navigation.path in
+    mkdocs.yml), which stops at the section and leaves the current page out.
+    A section links to its first page, its README. -#}
+{%- set home = "首頁" if i18n_page_locale == "zh-TW" else "Home" %}
+{%- if page and not page.is_homepage and not (page.meta and page.meta.hide and "path" in page.meta.hide) %}
+  <nav class="md-path" aria-label="{{ '頁面位置' if i18n_page_locale == 'zh-TW' else 'Breadcrumb' }}">
+    <ol class="md-path__list">
+      {%- if nav.homepage %}
+      <li class="md-path__item">
+        <a href="{{ nav.homepage.url | url }}" class="md-path__link">{{ home }}</a>
+      </li>
+      {%- endif %}
+      {%- for section in page.ancestors | reverse %}
+        {%- set first = section.children | selectattr("url", "defined") | first %}
+        {#- A section's README is the section itself: listed once, as the page. -#}
+        {%- if first and first.url != page.url %}
+      <li class="md-path__item">
+        <a href="{{ first.url | url }}" class="md-path__link">{{ section.title }}</a>
+      </li>
+        {%- endif %}
+      {%- endfor %}
+      <li class="md-path__item">
+        <span class="md-path__link md-path__current" aria-current="page">{{ page.title }}</span>
+      </li>
+    </ol>
+  </nav>
+{%- endif %}
