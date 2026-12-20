@@ -198,6 +198,52 @@ class RelatedFieldNotes(unittest.TestCase):
         self.assertEqual(hooks.related_section("lectures/05.md", "", self.root), "")
 
 
+class PageMeta(unittest.TestCase):
+    def test_groups_the_labeled_lines_under_the_title(self):
+        html = ('<h1 id="t">Title</h1>\n<p><strong>Course material:</strong> <a href="x">slides</a></p>\n'
+                '<p><strong>閱讀時間：</strong> 約 30 分鐘</p>\n<p>Body text.</p>')
+        out = hooks.group_page_meta(html)
+        self.assertIn('</h1>\n<div class="page-meta">\n<p><strong>Course material:</strong>', out)
+        self.assertIn('約 30 分鐘</p>\n</div>\n<p>Body text.</p>', out)
+
+    def test_leaves_pages_without_details_alone(self):
+        html = "<h1>Title</h1>\n<p><strong>Bold start</strong> of a sentence.</p>"
+        self.assertEqual(hooks.group_page_meta(html), html)
+
+
+class SectionCatalog(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.root = Path(tempfile.mkdtemp())
+        (self.root / "lectures").mkdir()
+        pages = {
+            "04-tool-use.md": "# Lecture 4: Tool Use\n\n**Reading time:** about 30 minutes.\n\n"
+                              "This note covers five parts: why tools help and how models call them.\n",
+            "04-tool-use.zh-TW.md": "# 第 4 講：工具使用\n\n**閱讀時間：** 約 30 分鐘。\n\n"
+                                    "這份筆記涵蓋五個部分：工具為什麼有幫助，以及模型如何呼叫工具。\n",
+            "04a-tau2-bench.md": "# τ²-Bench\n\nA companion page about dual control in the benchmark.\n",
+            "README.md": "# Lecture notes\n\nHow to write a lecture note.\n",
+        }
+        for name, text in pages.items():
+            (self.root / "lectures" / name).write_text(text, encoding="utf-8")
+
+    def test_lectures_get_cards_with_reading_time_and_companions(self):
+        md = hooks.add_section_catalog((self.root / "lectures/README.md").read_text(), "lectures/README.md", self.root)
+        self.assertTrue(md.startswith("# Lecture notes\n\n## All lecture guides {#all-pages}"))
+        self.assertIn("-   [Lecture 4: Tool Use](04-tool-use.md)", md)
+        self.assertIn('<span class="card-meta">about 30 minutes</span>', md)
+        self.assertIn("Companion pages:</span> [τ²-Bench](04a-tau2-bench.md)", md)
+        self.assertNotIn("-   [τ²-Bench]", md)
+        self.assertIn("## About this section {#about-this-section}\n\nHow to write", md)
+
+    def test_chinese_catalog_uses_translated_titles(self):
+        md = hooks.add_section_catalog("# 課堂筆記\n\n說明。\n", "lectures/README.zh-TW.md", self.root)
+        self.assertIn("## 全部課堂導讀 {#all-pages}", md)
+        self.assertIn("[第 4 講：工具使用](04-tool-use.md)", md)
+        self.assertIn('<span class="card-meta">約 30 分鐘</span>', md)
+        self.assertIn("延伸導讀：</span> [τ²-Bench](04a-tau2-bench.md)", md)
+
+
 class Counts(unittest.TestCase):
     def count(self, uris):
         files = SimpleNamespace(documentation_pages=lambda: [SimpleNamespace(src_uri=u) for u in uris])

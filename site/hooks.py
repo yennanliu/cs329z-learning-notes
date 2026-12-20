@@ -295,9 +295,88 @@ def on_config(config, **kwargs):
     return config
 
 
+# The labeled lines under a page's title (**Course material:**, **Reading
+# time:**, **Contributor:** ...) are the page's details, not its text: group
+# them in one box.
+PAGE_META = re.compile(
+    r"(</h1>\s*)((?:<p><strong>[^<]{1,40}?[:：]\s*</strong>(?:(?!</p>).)*</p>\s*)+)", re.S
+)
+
+
+def group_page_meta(html: str) -> str:
+    return PAGE_META.sub(lambda m: f'{m.group(1)}<div class="page-meta">\n{m.group(2).rstrip()}\n</div>\n',
+                         html, count=1)
+
+
 def on_page_content(html: str, **kwargs) -> str:
     # Load images when they scroll into view.
-    return re.sub(r"<img (?![^>]*\bloading=)", '<img loading="lazy" decoding="async" ', html)
+    html = re.sub(r"<img (?![^>]*\bloading=)", '<img loading="lazy" decoding="async" ', html)
+    return group_page_meta(html)
+
+
+# ---------- Section catalogs ----------
+#
+# The README of lectures/, concepts/ and field-notes/ explains how to write
+# for the section. On the site it is also where a reader lands from the tabs,
+# so it opens with cards for the section's pages; the README follows.
+
+SECTION_TITLES = {
+    "lectures": {False: ("All lecture guides", "About this section"), True: ("全部課堂導讀", "關於本區")},
+    "concepts": {False: ("All concepts", "About this section"), True: ("全部概念", "關於本區")},
+    "field-notes": {False: ("All field notes", "About this section"), True: ("全部實務筆記", "關於本區")},
+}
+COMPANION_LABEL = {False: "Companion pages", True: "延伸導讀"}
+READING_TIME = re.compile(r"\*\*(?:Reading time|閱讀時間)\s*[:：]\s*\*\*\s*([^.。*\n]+)")
+LECTURE_FILE = re.compile(r"(\d\d)([a-z]?)-.+\.md$")
+
+
+def _card(text: str, link: str, zh: bool, extra: str = "") -> str:
+    title = page_title(text) or link
+    card = f"-   [{title}]({link})"
+    reading = READING_TIME.search(text)
+    if reading:
+        card += f"\n\n    <span class=\"card-meta\">{reading.group(1).strip().rstrip('，,；;')}</span>"
+    description = page_description(text, limit=70 if zh else 140)
+    if description:
+        card += f"\n\n    {description}"
+    return card + extra
+
+
+def section_catalog(section: str, zh: bool, root: Path = ROOT) -> str:
+    """Markdown cards for the pages of a section, in the page's language."""
+    def read(name: str) -> str:
+        translated = root / section / (name[: -len(".md")] + SUFFIX)
+        return (translated if zh and translated.exists() else root / section / name).read_text(encoding="utf-8")
+
+    names = sorted(p.name for p in (root / section).glob("*.md")
+                   if p.name != "README.md" and not p.name.endswith(SUFFIX))
+    cards = []
+    if section == "lectures":
+        main = [n for n in names if LECTURE_FILE.match(n) and not LECTURE_FILE.match(n).group(2)]
+        for name in main:
+            number = LECTURE_FILE.match(name).group(1)
+            companions = [n for n in names if n.startswith(number) and n != name]
+            extra = ""
+            if companions:
+                links = "、".join if zh else "; ".join
+                extra = (f"\n\n    <span class=\"card-companions\">{COMPANION_LABEL[zh]}{'：' if zh else ':'}</span> "
+                         + links(f"[{page_title(read(n)) or n}]({n})" for n in companions))
+            cards.append(_card(read(name), name, zh, extra))
+    else:
+        cards = [_card(read(name), name, zh) for name in names]
+    catalog, about = SECTION_TITLES[section][zh]
+    return (f"## {catalog} {{#all-pages}}\n\n"
+            '<div class="grid cards section-catalog" markdown>\n\n' + "\n\n".join(cards) + "\n\n</div>\n\n"
+            f"## {about} {{#about-this-section}}\n\n")
+
+
+def add_section_catalog(markdown: str, src_uri: str, root: Path = ROOT) -> str:
+    section = src_uri.split("/", 1)[0]
+    zh = src_uri.endswith(SUFFIX)
+    m = re.search(r"^# .+\n+", markdown, re.M)
+    if section not in SECTION_TITLES or not m:
+        return markdown
+    return markdown[: m.end()] + section_catalog(section, zh, root) + markdown[m.end():]
 
 
 def on_page_markdown(markdown: str, page, config=None, files=None, **kwargs) -> str:
@@ -317,8 +396,10 @@ def on_page_markdown(markdown: str, page, config=None, files=None, **kwargs) -> 
         if site_url and src_uri in ("README.md", "README.zh-TW.md"):
             # The README's link to the website leads back to this page on the site.
             markdown = re.sub(r" · \[[^\]]+\]\(" + re.escape(site_url) + r"\)", "", markdown, count=1)
-    if src_uri.startswith(("lectures/", "concepts/")):
+    if src_uri.startswith(("lectures/", "concepts/")) and posixpath.basename(src_uri) not in ("README.md", "README" + SUFFIX):
         markdown = markdown.rstrip("\n") + related_section(src_uri, markdown)
+    if posixpath.basename(src_uri) in ("README.md", "README" + SUFFIX) and src_uri.count("/") == 1:
+        markdown = add_section_catalog(markdown, src_uri)
     if page.file.src_uri in ("README.md", "README.zh-TW.md"):
         page.meta["template"] = "home.html"
         return markdown  # the home page's title is the site name

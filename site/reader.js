@@ -4,6 +4,7 @@
 //   pages get a check mark in the navigation. The marks stay in this browser
 //   (localStorage), with no account, and a page read in one language counts
 //   in the other too.
+// - A reading progress bar at the top of the window.
 // - Printing: collapsed sections (<details>) open before printing.
 (function () {
   var KEY = "cs329z-read";
@@ -72,10 +73,36 @@
     article.appendChild(footer);
   }
 
+  // A thin bar at the top of the window shows how far down the page the
+  // reader is.
+  function addProgressBar() {
+    if (!document.querySelector("article.md-content__inner h1") || !pageKey(location.href)) return;
+    var bar = document.createElement("div");
+    bar.className = "reading-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    var pending = false;
+    function update() {
+      pending = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+    }
+    function schedule() {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+  }
+
   function init() {
     var read = load();
     addButton(read);
     markNavigation(read);
+    addProgressBar();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
