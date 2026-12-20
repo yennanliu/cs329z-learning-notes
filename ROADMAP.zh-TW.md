@@ -1,4 +1,4 @@
-<!-- translated-from: ROADMAP.md @ 2021aa8c4dcbe8c276239b73d226e20a729bfcd8 -->
+<!-- translated-from: ROADMAP.md @ 08517c51e08a4610c7c94bb76fb2c6cb203fa33b -->
 <a id="roadmap-what-to-fix-improve-and-add"></a>
 
 # 路線圖：待修正、待改善與待新增
@@ -28,23 +28,6 @@
 | **連結文字與所連頁面一致** | 連到其他頁面的連結，帶著自己對該頁標題的翻譯，可能和該頁本身使用的標題不同。 | M | 讓 `site/i18n.py` 比對連結文字與目標頁面的 zh-TW 標題，並回報或改寫。 |
 | **讓翻譯保持最新** | 英文頁面改動後，CI 會把它的翻譯列為過時（stale），但沒有任何東西會更新它。 | M | 一個排程工作：為過時的頁面草擬更新後的翻譯，以 PR 的形式送交審閱，做法類似 [SnowInfo 的 evals workflow](https://github.com/yennanliu/SnowInfo/blob/main/.github/workflows/evals.yml) 在 CI 裡執行 Claude Code。需要一個 API 金鑰 secret。 |
 | **併入上游的更新** | 這個 repo 是 [bohr109/cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes) 的 fork。每次從上游合併，都會讓改動過的頁面變成過時，並加入尚未翻譯的頁面。 | S | 把流程寫下來：合併上游、執行 `python3 site/i18n.py status`、翻譯或更新它列出的頁面，然後執行 `anchors` 與 `stamp`。 |
-
-<a id="website"></a>
-
-### 網站
-
-| 項目 | 證據 | 規模 | 建議做法 |
-| --- | --- | --- | --- |
-| **無障礙檢查** | 沒有任何測試檢查對比度、鍵盤操作或螢幕閱讀器標籤。 | M | 加入 Playwright 冒煙測試與無障礙（axe）測試，涵蓋淺色與深色模式、桌面與手機尺寸，做法同 [SnowInfo 的 CI](https://github.com/yennanliu/SnowInfo/blob/main/.github/workflows/ci.yml)。 |
-
-<a id="checks-and-ci"></a>
-
-### 檢查與 CI
-
-| 項目 | 證據 | 規模 | 建議做法 |
-| --- | --- | --- | --- |
-| **外部連結** | 沒有任何東西檢查大量指向課程投影片、論文與 repo 的連結；學期結束後，課程連結可能會搬家。 | S–M | 每週一次的連結檢查（例如 lychee），開立或更新同一個 issue，做法同 [SnowInfo 的 check-links workflow](https://github.com/yennanliu/SnowInfo/blob/main/.github/workflows/check-links.yml)。 |
-| **可重現的建置** | `site/requirements.txt` 固定了 MkDocs 與 i18n 外掛的版本，但允許任何 Material 9.x 版本。 | S | 固定所有版本，並讓 Dependabot 提出更新。 |
 
 <a id="add-new"></a>
 

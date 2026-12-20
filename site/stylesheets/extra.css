@@ -103,6 +103,15 @@
 .md-typeset a {
   text-underline-offset: 0.2em;
 }
+/* Links in running text are underlined, not told apart by color alone. */
+.md-typeset :is(p, li, td, dd) a:not(.md-button, .headerlink) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.md-typeset :is(p, li, td, dd) a:not(.md-button, .headerlink):hover {
+  text-decoration-color: currentColor;
+}
 .md-typeset a:hover {
   text-decoration: underline;
 }
@@ -200,7 +209,8 @@
 .md-footer-meta__inner a {
   color: var(--md-default-fg-color--light);
 }
-.md-footer__title {
+.md-footer__title,
+.md-copyright {
   color: var(--md-default-fg-color);
 }
 

@@ -1,4 +1,4 @@
-<!-- translated-from: CONTRIBUTING.md @ 2e1eba30fbdd8519a62f709a9291a14e9f2a081e -->
+<!-- translated-from: CONTRIBUTING.md @ b5192e5aadfee09aefc9fb8921fbc9eef9882047 -->
 <a id="contributing"></a>
 
 # 貢獻指南
@@ -61,6 +61,14 @@ node --test scripts/check-field-notes.test.mjs
 node scripts/check-field-notes.mjs
 python3 examples/react-trace/test_react_trace.py
 python3 examples/first-agent/test_agent.py
+```
+
+如果你改動了網站（`site/`、`mkdocs.yml`），CI 也會建置網站並在瀏覽器裡測試，包括淺色與深色模式下的無障礙檢查。要在本機執行這些測試：
+
+```bash
+pip install -r site/requirements.txt && site/build.sh
+SITE_DIR=_site python3 -m unittest discover -s site/tests
+cd site/e2e && npm ci && npx playwright install chromium && npm test
 ```
 
 接著填寫 PR 範本。範本會詢問改了什麼、與哪一講或哪個概念相關，以及有哪些證據與檢查支持它。PR 需要一個核准的審查才能合併。

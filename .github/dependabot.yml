@@ -1,0 +1,25 @@
+# Weekly update proposals for the pinned versions: the website's Python
+# packages, the browser tests' npm packages and the workflows' actions.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /site
+    schedule:
+      interval: weekly
+    groups:
+      site:
+        patterns: ['*']
+  - package-ecosystem: npm
+    directory: /site/e2e
+    schedule:
+      interval: weekly
+    groups:
+      browser-tests:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

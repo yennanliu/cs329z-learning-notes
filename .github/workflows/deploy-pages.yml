@@ -43,6 +43,25 @@ jobs:
         run: python -m unittest discover -s site/tests -v
         env:
           SITE_DIR: _site
+      # Browser tests: smoke and accessibility (axe) checks in light and dark
+      # mode, on desktop and phone sizes (site/e2e).
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/e2e/package-lock.json
+      - name: Install the browser tests
+        working-directory: site/e2e
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Browser tests
+        working-directory: site/e2e
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: site/e2e/test-results/
+          retention-days: 7
       - name: Translation status (a report; never fails the build)
         run: python site/i18n.py status --markdown >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v4

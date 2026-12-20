@@ -1,0 +1,13 @@
+{
+  "name": "cs329z-site-e2e",
+  "private": true,
+  "description": "Browser smoke and accessibility tests of the built website (_site).",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1"
+  }
+}

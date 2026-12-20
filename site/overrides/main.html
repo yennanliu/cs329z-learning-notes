@@ -38,3 +38,33 @@
     </script>
   {%- endif %}
 {% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  {#- Tables and code blocks that scroll sideways take keyboard focus, so a
+      keyboard user can scroll them (WCAG 2.1.1); the others stay out of the
+      tab order. Checked again whenever their size changes. -#}
+  <script>
+    (function () {
+      var observer = new ResizeObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var el = entry.target;
+          if (el.scrollWidth > el.clientWidth + 1) {
+            if (!el.hasAttribute("tabindex")) {
+              el.setAttribute("tabindex", "0");
+              el.dataset.scrollFocus = "";
+            }
+          } else if ("scrollFocus" in el.dataset) {
+            el.removeAttribute("tabindex");
+            delete el.dataset.scrollFocus;
+          }
+        });
+      });
+      document$.subscribe(function () {
+        observer.disconnect();
+        document.querySelectorAll(".md-typeset__scrollwrap, .md-typeset pre > code")
+          .forEach(function (el) { observer.observe(el); });
+      });
+    })();
+  </script>
+{% endblock %}
