@@ -114,6 +114,41 @@ class BuiltSite(unittest.TestCase):
         self.assertRegex(page("."), r'href="https://[^"]+/zh-TW/"[^>]*>繁體中文')
         self.assertRegex(page("zh-TW"), r'href="https://[^"]+/cs329z-learning-notes/"[^>]*>English')
 
+    def test_each_language_has_its_own_search_index(self):
+        import json
+        en = json.loads((SITE / "search/search_index.json").read_text(encoding="utf-8"))["docs"]
+        zh = json.loads((SITE / "zh-TW/search/search_index.json").read_text(encoding="utf-8"))["docs"]
+        self.assertTrue(en and zh)
+        self.assertFalse([d for d in en if d["location"].startswith("zh-TW/")])
+        self.assertTrue(all(CJK.search(d["title"] + d["text"]) for d in zh[:50]))
+        # Chinese pages load the Chinese index, through their base.
+        self.assertIn('"/zh-TW/"', page("zh-TW/lectures/04-tool-use"))
+        self.assertNotIn('"/zh-TW/"', page("lectures/04-tool-use"))
+        # Chinese words are split with zero-width spaces; search splits on them.
+        self.assertIn("\\u200b", (SITE / "zh-TW/search/search_index.json").read_text(encoding="utf-8")[:300])
+
+    def test_link_previews(self):
+        html = page("zh-TW/lectures/04-tool-use")
+        self.assertIn('<meta property="og:title" content="第 4 講', html)
+        self.assertRegex(html, r'<meta property="og:url" content="https://[^"]+/zh-TW/lectures/04-tool-use/"')
+        self.assertIn('<meta property="og:locale" content="zh_TW"', html)
+        self.assertTrue((SITE / "assets/social.png").exists())
+        self.assertRegex(page("lectures/04-tool-use"), r'<meta name="description" content="This note covers')
+
+    def test_pages_show_when_they_last_changed(self):
+        self.assertRegex(page("lectures/04-tool-use"), r'class="md-source-file"')
+        self.assertRegex(page("zh-TW/lectures/04-tool-use"), r"\d{4} 年 \d{1,2} 月 \d{1,2} 日")
+
+    def test_images_load_lazily(self):
+        html = page("lectures/18-coding-and-software-agents")
+        figures = re.findall(r"<img [^>]*>", html.split('class="md-content"', 1)[1])
+        self.assertTrue(figures)
+        self.assertTrue(all('loading="lazy"' in img for img in figures))
+
+    def test_home_page_has_no_link_to_itself(self):
+        self.assertNotIn("Read on the website", page("."))
+        self.assertNotIn("網站版", page("zh-TW"))
+
     def test_agent_instructions_are_not_published(self):
         for name in ["AGENTS", "CLAUDE"]:
             self.assertFalse((SITE / name).exists())

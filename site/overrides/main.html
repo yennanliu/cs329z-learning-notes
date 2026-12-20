@@ -1,0 +1,40 @@
+{#- Material's base template, with changes for the Chinese pages. -#}
+{% extends "base.html" %}
+
+{#- Link previews (Open Graph): title, description, address and image. The
+    description is the page's first paragraph (site/hooks.py). -#}
+{% block extrahead %}
+  {{ super() }}
+  {%- set description = (page.meta.description if page and page.meta and page.meta.description) or config.site_description %}
+  {%- set title = page.title ~ " - " ~ config.site_name if page and page.title and not page.is_homepage else config.site_name %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  {%- if page and page.canonical_url %}
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  {%- endif %}
+  <meta property="og:image" content="{{ config.site_url }}assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CS 329Z Learning Wiki · CS 329Z 學習 Wiki">
+  <meta property="og:locale" content="{{ 'zh_TW' if i18n_page_locale == 'zh-TW' else 'en_US' }}">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
+{% block config %}
+  {{ super() }}
+  {%- if i18n_page_locale == "zh-TW" %}
+    {#- Each language has its own search index (site/hooks.py, on_post_build):
+        the Chinese one is at zh-TW/search/. Material loads the index from
+        the configured base, so point the Chinese pages' base at zh-TW/. -#}
+    <script>
+      (function () {
+        var el = document.getElementById("__config");
+        var config = JSON.parse(el.textContent);
+        config.base = config.base.replace(/\/$/, "") + "/zh-TW/";
+        el.textContent = JSON.stringify(config);
+      })();
+    </script>
+  {%- endif %}
+{% endblock %}

@@ -24,11 +24,7 @@ A working list for maintainers and contributors. It was put together on 2026-12-
 
 | Item | Evidence | Size | Suggested approach |
 | --- | --- | --- | --- |
-| **Page weight** | The search index is about 10 MB, because it covers both languages, and loads on the first search. Images are not lazy-loaded: none of the 9 figures in Lecture 18 does. The largest PNGs are 500–835 KB. | M | Add `loading="lazy"` to images in a hook, compress or convert the largest images, and measure whether a separate search index per language is smaller. |
 | **Accessibility checks** | Nothing tests contrast, keyboard use or screen-reader labels. | M | Add Playwright smoke and accessibility (axe) tests in light and dark mode, on desktop and phone sizes, as [SnowInfo's CI](https://github.com/yennanliu/SnowInfo/blob/main/.github/workflows/ci.yml) does. |
-| **Link previews** | Pages have no Open Graph tags, so a shared link shows no title card or image. | S | Enable Material's social cards, or add the tags in a template override. |
-| **A link to the website on the website** | The README's "Read on the website" link also appears on the site's own home page, where it leads back to the same page. | S | Hide it on the site in the home template or the hook. |
-| **Page freshness** | Pages do not show when they last changed. | S | Show the last git change date on each page with `mkdocs-git-revision-date-localized-plugin`. |
 
 ### Checks and CI
 

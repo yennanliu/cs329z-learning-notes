@@ -1,4 +1,4 @@
-<!-- translated-from: ROADMAP.md @ 489dee031e56053c5fac845d26bbbd225753844d -->
+<!-- translated-from: ROADMAP.md @ 2021aa8c4dcbe8c276239b73d226e20a729bfcd8 -->
 <a id="roadmap-what-to-fix-improve-and-add"></a>
 
 # 路線圖：待修正、待改善與待新增
@@ -35,11 +35,7 @@
 
 | 項目 | 證據 | 規模 | 建議做法 |
 | --- | --- | --- | --- |
-| **頁面大小** | 搜尋索引約 10 MB，因為涵蓋兩種語言，並在第一次搜尋時載入。圖片沒有延遲載入：第 18 講的 9 張圖都沒有。最大的 PNG 有 500–835 KB。 | M | 用 hook 為圖片加上 `loading="lazy"`、壓縮或轉檔最大的圖片，並衡量每種語言分開的搜尋索引是否比較小。 |
 | **無障礙檢查** | 沒有任何測試檢查對比度、鍵盤操作或螢幕閱讀器標籤。 | M | 加入 Playwright 冒煙測試與無障礙（axe）測試，涵蓋淺色與深色模式、桌面與手機尺寸，做法同 [SnowInfo 的 CI](https://github.com/yennanliu/SnowInfo/blob/main/.github/workflows/ci.yml)。 |
-| **連結預覽** | 頁面沒有 Open Graph 標籤，所以分享連結時不會出現標題卡片或圖片。 | S | 啟用 Material 的社群卡片（social cards），或在範本覆寫裡加上這些標籤。 |
-| **網站上指向網站的連結** | README 的「網站版」連結也出現在網站自己的首頁上，點了只會回到同一頁。 | S | 在首頁範本或 hook 裡，於網站上隱藏它。 |
-| **頁面更新時間** | 頁面沒有顯示最後修改的時間。 | S | 用 `mkdocs-git-revision-date-localized-plugin` 在每頁顯示最後一次 git 修改日期。 |
 
 <a id="checks-and-ci"></a>
 
