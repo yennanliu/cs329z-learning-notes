@@ -50,6 +50,14 @@ python3 examples/react-trace/test_react_trace.py
 python3 examples/first-agent/test_agent.py
 ```
 
+If you change the website (`site/`, `mkdocs.yml`), CI also builds it and tests it in a browser, including accessibility checks in light and dark mode. To run these locally:
+
+```bash
+pip install -r site/requirements.txt && site/build.sh
+SITE_DIR=_site python3 -m unittest discover -s site/tests
+cd site/e2e && npm ci && npx playwright install chromium && npm test
+```
+
 Then fill in the pull request template. It asks what changed, which lecture or concept it connects to, and what evidence and checks support it. A pull request needs one approving review before it can be merged.
 
 If you change `README.md`, update [`README.zh-TW.md`](README.zh-TW.md) to match, or say in the pull request that the translation needs an update.

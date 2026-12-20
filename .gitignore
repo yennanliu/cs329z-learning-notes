@@ -20,3 +20,9 @@ local-notes/
 .site-docs/
 _site/
 .site-mkdocs.yml
+
+# Browser tests (site/e2e) and the link check
+node_modules/
+site/e2e/test-results/
+site/e2e/playwright-report/
+.lycheecache

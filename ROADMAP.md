@@ -20,19 +20,6 @@ A working list for maintainers and contributors. It was put together on 2026-12-
 | **Keeping translations current** | When an English page changes, CI lists its translation as stale but nothing updates it. | M | A scheduled job that drafts updated translations of stale pages as a pull request for review, in the way [SnowInfo's evals workflow](https://github.com/yennanliu/SnowInfo/blob/main/.github/workflows/evals.yml) runs Claude Code in CI. It needs an API key secret. |
 | **Bringing in upstream changes** | This repository is a fork of [bohr109/cs329z-learning-notes](https://github.com/bohr109/cs329z-learning-notes). Each merge from upstream makes changed pages stale and adds untranslated ones. | S | Write down the routine: merge upstream, run `python3 site/i18n.py status`, translate or update what it lists, then `anchors` and `stamp`. |
 
-### Website
-
-| Item | Evidence | Size | Suggested approach |
-| --- | --- | --- | --- |
-| **Accessibility checks** | Nothing tests contrast, keyboard use or screen-reader labels. | M | Add Playwright smoke and accessibility (axe) tests in light and dark mode, on desktop and phone sizes, as [SnowInfo's CI](https://github.com/yennanliu/SnowInfo/blob/main/.github/workflows/ci.yml) does. |
-
-### Checks and CI
-
-| Item | Evidence | Size | Suggested approach |
-| --- | --- | --- | --- |
-| **External links** | Nothing checks the many links to course slides, papers and repositories; course links can move after the term ends. | S–M | A weekly link check (for example lychee) that files or updates one issue, as [SnowInfo's check-links workflow](https://github.com/yennanliu/SnowInfo/blob/main/.github/workflows/check-links.yml) does. |
-| **Reproducible builds** | `site/requirements.txt` pins MkDocs and the i18n plugin, but allows any Material 9.x release. | S | Pin every version, and let Dependabot propose updates. |
-
 ## Add: new
 
 | Item | Evidence | Size | Suggested approach |

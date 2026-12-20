@@ -1,0 +1,19 @@
+# External link check (.github/workflows/check-links.yml). Links between the
+# notes are checked by the site tests; this covers the web: course slides,
+# papers, repositories and videos.
+scheme = ["https", "http"]
+max_concurrency = 8
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+cache = true
+max_cache_age = "1d"
+# 429: rate limited, not gone. 403: many sites refuse automated clients.
+accept = ["100..=103", "200..=299", "403", "429"]
+user_agent = "Mozilla/5.0 (compatible; link-check; +https://github.com/lycheeverse/lychee)"
+exclude = [
+  '^https?://(localhost|127\.0\.0\.1|example\.(com|org))',
+  # Sites that answer automated clients with errors whatever the link.
+  '^https://(www\.)?(linkedin|x|twitter)\.com/',
+]
+exclude_path = ["node_modules", "_site", ".site-docs"]
