@@ -1,4 +1,4 @@
-<!-- translated-from: lectures/README.md @ 22a7515bcaaa0e50d08205afe63dea34b726d806 -->
+<!-- translated-from: lectures/README.md @ 650176104e5f9a6393deb346a59eb205eb6e8722 -->
 <a id="lecture-notes"></a>
 
 # 課堂筆記
@@ -11,6 +11,8 @@
 - 從 [INDEX.md](../INDEX.md) 連結新頁面。跨越多講、可重複運用的概念，請見[概念](../concepts/README.md)；真實世界的案例，請見[實務筆記](../field-notes/README.md)。
 
 關於含有實務延伸的課堂筆記範例，請見[第 3 講](03-rag-and-agents.md)。
+
+wiki 沒有第 14 講與第 16 講的導讀。依課程投影片的編號，這兩講是[課程網站](https://cs329z.stanford.edu/)上沒有投影片的兩堂課：第 14 講（11 月 9 日）是與 Andrew Ng 的爐邊對談，第 16 講（11 月 16 日）是 Carlos Jimenez 與 Alexander Wettig 主講 SWE-bench 的客座演講。網站上只有錄影：[第 14 講](https://youtu.be/aDHf1r6ZZRA)與[第 16 講](https://youtu.be/heiGKFgvJvk)。歡迎根據錄影撰寫導讀；請像[第 17 講](17-safety-and-risks.md)的導讀一樣標註時間戳記。
 
 <a id="practice-connections"></a>
 

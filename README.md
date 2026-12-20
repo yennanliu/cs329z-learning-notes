@@ -1,6 +1,6 @@
 # CS 329Z Learning Wiki
 
-**English** · [繁體中文](README.zh-TW.md) · [Read on the website](https://yennanliu.github.io/cs329z-learning-notes/)
+**English** · [繁體中文](README.zh-TW.md) · [Read on the website](https://yennj12.js.org/cs329z-learning-notes/)
 
 [![Content license: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
 

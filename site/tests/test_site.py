@@ -15,6 +15,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import i18n  # noqa: E402
 
+# The site's address and its path (/cs329z-learning-notes/), from mkdocs.yml.
+SITE_URL = re.search(r"^site_url:\s*(\S+)", (i18n.ROOT / "mkdocs.yml").read_text(), re.M).group(1)
+SITE_PATH = "/" + SITE_URL.split("://", 1)[1].split("/", 1)[1]
+
 SITE = Path(os.environ["SITE_DIR"]) if os.environ.get("SITE_DIR") else None
 CJK = re.compile(r"[\u4e00-\u9fff]")
 
@@ -76,6 +80,39 @@ class BuiltSite(unittest.TestCase):
         self.assertIn("Unofficial community notes", page("."))
         self.assertIn("非官方社群筆記", page("zh-TW"))
         self.assertIn("份課堂導讀", page("zh-TW"))
+
+    def test_internal_links_lead_to_built_pages(self):
+        broken = []
+        for html_file in SITE.rglob("*.html"):
+            html = html_file.read_text(encoding="utf-8")
+            for href in re.findall(r'href="([^"#?]+)[^"]*"', html):
+                if re.match(r"^[a-z][a-z0-9+.-]*:|^//", href, re.I) and not href.startswith(SITE_URL):
+                    continue
+                if href.startswith(SITE_URL):
+                    href = SITE_PATH + href[len(SITE_URL):]
+                if href.startswith("/"):
+                    if not href.startswith(SITE_PATH):
+                        continue
+                    target = SITE / href[len(SITE_PATH):]
+                else:
+                    target = (html_file.parent / href).resolve()
+                if not (target.is_file() or (target / "index.html").is_file()):
+                    broken.append(f"{html_file.relative_to(SITE)} -> {href}")
+        self.assertEqual(broken[:20], [], f"{len(broken)} broken internal links")
+
+    def test_mermaid_diagrams_are_drawn(self):
+        html = page("field-notes/pdf-document-extraction")
+        self.assertIn('<pre class="mermaid">', html)
+        self.assertNotIn("language-mermaid", html)
+
+    def test_not_found_page_speaks_both_languages(self):
+        html = (SITE / "404.html").read_text(encoding="utf-8")
+        self.assertIn("Page not found", html)
+        self.assertIn("找不到頁面", html)
+
+    def test_language_links_in_readme_go_to_the_other_site(self):
+        self.assertRegex(page("."), r'href="https://[^"]+/zh-TW/"[^>]*>繁體中文')
+        self.assertRegex(page("zh-TW"), r'href="https://[^"]+/cs329z-learning-notes/"[^>]*>English')
 
     def test_agent_instructions_are_not_published(self):
         for name in ["AGENTS", "CLAUDE"]:

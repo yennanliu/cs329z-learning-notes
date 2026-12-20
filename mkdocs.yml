@@ -5,7 +5,7 @@
 # writes the navigation.
 site_name: CS 329Z Learning Wiki
 site_description: Unofficial community notes for Stanford CS 329Z on building, testing, and debugging agents.
-site_url: https://yennanliu.github.io/cs329z-learning-notes/
+site_url: https://yennj12.js.org/cs329z-learning-notes/
 repo_url: https://github.com/yennanliu/cs329z-learning-notes
 repo_name: yennanliu/cs329z-learning-notes
 edit_uri: edit/main/
@@ -121,7 +121,12 @@ markdown_extensions:
         kwds:
           case: lower
   - pymdownx.details
-  - pymdownx.superfences
+  # Mermaid code blocks are drawn as diagrams, as GitHub draws them.
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.highlight
   - pymdownx.arithmatex:
       generic: true

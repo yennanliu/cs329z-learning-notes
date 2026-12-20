@@ -414,3 +414,23 @@
   background-color: color-mix(in srgb, var(--md-primary-fg-color) 8%, transparent);
   color: var(--md-primary-fg-color);
 }
+
+/* "Page not found" (site/overrides/404.html). */
+.not-found {
+  text-align: center;
+  padding: 2rem 0 3rem;
+}
+.not-found__code {
+  margin: 0;
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.md-typeset .not-found h2 {
+  border-bottom: 0;
+  margin-top: 1.5em;
+}
