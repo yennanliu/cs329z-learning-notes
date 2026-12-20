@@ -237,4 +237,4 @@ Real-world examples and implementation studies. These are distinct from lecture 
 
 ## Contributing
 
-The folder guides explain what belongs in [lecture notes](lectures/README.md), [concepts](concepts/README.md), and [field notes](field-notes/README.md). Link each new Markdown page from this index.
+The folder guides explain what belongs in [lecture notes](lectures/README.md), [concepts](concepts/README.md), and [field notes](field-notes/README.md). Link each new Markdown page from this index. For work that would help, see the [roadmap](ROADMAP.md) of things to fix, improve, and add.

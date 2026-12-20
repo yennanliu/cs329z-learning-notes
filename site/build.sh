@@ -44,7 +44,7 @@ top() { [ -f "$docs/$1" ] && echo "      - $1"; return 0; }
   echo "nav:"
   echo "  - Home: README.md"
   echo "  - Start here:"
-  for f in STUDY_GUIDE.md INDEX.md LEARN_WITH_AGENT.md GLOSSARY.md CONTRIBUTING.md; do top "$f"; done
+  for f in STUDY_GUIDE.md INDEX.md LEARN_WITH_AGENT.md GLOSSARY.md CONTRIBUTING.md ROADMAP.md; do top "$f"; done
   section Lectures lectures
   section Concepts concepts
   section "Field notes" field-notes
