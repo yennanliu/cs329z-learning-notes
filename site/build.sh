@@ -20,11 +20,13 @@ for f in *.md; do
 done
 cp LICENSE LICENSE-CODE "$docs/" 2>/dev/null || true
 cp -R lectures concepts field-notes examples resources "$docs/"
-cp site/mathjax.js "$docs/javascripts/"
+cp site/mathjax.js site/reader.js "$docs/javascripts/"
 mkdir -p "$docs/assets" "$docs/stylesheets"
 cp site/assets/* "$docs/assets/"
 cp site/stylesheets/* "$docs/stylesheets/"
 find "$docs" -name '__pycache__' -prune -exec rm -rf {} +
+# The "What's new" page, from git history (site/whats_new.py).
+"${PYTHON:-python3}" site/whats_new.py "$docs"
 
 # Navigation lists the English pages; the i18n plugin swaps in each page's
 # .zh-TW.md translation for the Chinese site.
@@ -44,7 +46,7 @@ top() { [ -f "$docs/$1" ] && echo "      - $1"; return 0; }
   echo "nav:"
   echo "  - Home: README.md"
   echo "  - Start here:"
-  for f in STUDY_GUIDE.md INDEX.md LEARN_WITH_AGENT.md GLOSSARY.md CONTRIBUTING.md ROADMAP.md; do top "$f"; done
+  for f in STUDY_GUIDE.md INDEX.md WHATS_NEW.md LEARN_WITH_AGENT.md GLOSSARY.md CONTRIBUTING.md ROADMAP.md; do top "$f"; done
   section Lectures lectures
   section Concepts concepts
   section "Field notes" field-notes

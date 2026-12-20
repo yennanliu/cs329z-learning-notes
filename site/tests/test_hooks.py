@@ -151,6 +151,53 @@ class PageDetails(unittest.TestCase):
         self.assertIn("[繁體中文](https://x.org/w/zh-TW/)", out)
 
 
+class RelatedFieldNotes(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.root = Path(tempfile.mkdtemp())
+        (self.root / "field-notes").mkdir()
+        notes = {
+            "a.md": "# Note A\n\n**Course connections:** [Lecture 4](../lectures/04.md#part-1); "
+                    "[Memory](../concepts/memory.md) and [again](../concepts/memory.md#x)\n\n"
+                    "What happened when an agent called the same tool twice in one run of a pipeline.\n",
+            "a.zh-TW.md": "<!-- translated-from: field-notes/a.md @ unknown -->\n# 筆記 A\n\n"
+                          "**課程連結：** [第 4 講](../lectures/04.md#part-1)\n\n"
+                          "一個代理人在管線的一次執行中，對同一個工具呼叫了兩次，結果發生了什麼事情，以及後來如何修正。\n",
+            "b.md": "# Note B\n\n**Course connections:** [Lecture 4](../lectures/04.md)\n",
+            "README.md": "# Field notes\n\n**Course connections:** [Lecture 4](../lectures/04.md)\n",
+        }
+        for name, text in notes.items():
+            (self.root / "field-notes" / name).write_text(text, encoding="utf-8")
+        hooks._RELATED.clear()
+        hooks._RELATED.update(hooks.related_field_notes(self.root))
+
+    def tearDown(self):
+        hooks._RELATED.clear()
+
+    def test_maps_each_page_to_the_notes_that_connect_to_it(self):
+        self.assertEqual(hooks.related_field_notes(self.root), {
+            "lectures/04.md": ["field-notes/a.md", "field-notes/b.md"],
+            "concepts/memory.md": ["field-notes/a.md"],
+        })
+
+    def test_section_links_each_note_with_its_title_and_summary(self):
+        md = hooks.related_section("lectures/04.md", "# Lecture 4\n", self.root)
+        self.assertIn("## Related field notes {#related-field-notes}", md)
+        self.assertIn("-   [Note A](../field-notes/a.md)\n\n    What happened when an agent", md)
+        self.assertIn("[Note B](../field-notes/b.md)", md)
+
+    def test_chinese_pages_use_the_translated_titles(self):
+        md = hooks.related_section("lectures/04.zh-TW.md", "# 第 4 講\n", self.root)
+        self.assertIn("## 相關實務筆記 {#related-field-notes}", md)
+        self.assertIn("[筆記 A](../field-notes/a.md)", md)
+        self.assertIn("[Note B](../field-notes/b.md)", md)  # no translation: English
+
+    def test_leaves_out_notes_the_page_already_links_to(self):
+        md = hooks.related_section("lectures/04.md", "See [A](../field-notes/a.md).", self.root)
+        self.assertNotIn("Note A", md)
+        self.assertEqual(hooks.related_section("lectures/05.md", "", self.root), "")
+
+
 class Counts(unittest.TestCase):
     def count(self, uris):
         files = SimpleNamespace(documentation_pages=lambda: [SimpleNamespace(src_uri=u) for u in uris])

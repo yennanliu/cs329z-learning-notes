@@ -1,4 +1,4 @@
-<!-- translated-from: ROADMAP.md @ 15dbc901823258a10aeeda5886eab4121a941f31 -->
+<!-- translated-from: ROADMAP.md @ c55527e76dc55a4815d01610c01ef367f5fd4219 -->
 <a id="roadmap-what-to-fix-improve-and-add"></a>
 
 # 路線圖：待修正、待改善與待新增
@@ -32,7 +32,3 @@
 | 項目 | 證據 | 規模 | 建議做法 |
 | --- | --- | --- | --- |
 | **尚未處理的提案** | 上游有尚未處理的提案：[課程影片的 zh-TW 字幕（#260）](https://github.com/bohr109/cs329z-learning-notes/issues/260)、[依經驗程度排列的學習階梯（#148）](https://github.com/bohr109/cs329z-learning-notes/issues/148)、[關於 token 用量的論文（#149）](https://github.com/bohr109/cs329z-learning-notes/issues/149)與[把概念視覺化（#27）](https://github.com/bohr109/cs329z-learning-notes/issues/27)。 | M–L | 開始前先在上游的 issue 協調，避免重複工作。 |
-| **閱讀進度** | 讀者無法在 180 個頁面中標記自己讀過哪些。 | M | 在瀏覽器裡（local storage）為每頁保存「已讀」標記，並顯示在側邊欄。不需要帳號。 |
-| **相關頁面** | 實務筆記在一行中繼資料裡列出課程連結，但網站沒有顯示反向的關係：哪些實務筆記連到某一講或某個概念。 | M | 依實務筆記的**課程連結**行，為課堂導讀與概念頁產生「相關實務筆記」卡片。 |
-| **列印與 PDF** | 很長的課堂導讀難以離線閱讀。 | M | 一份列印用樣式表，或為每份課堂導讀產生 PDF。 |
-| **最近更新** | 回訪的讀者看不出哪些頁面有改動。 | S–M | 一個由 git 歷史產生的頁面，列出最近新增與更新的頁面。 |

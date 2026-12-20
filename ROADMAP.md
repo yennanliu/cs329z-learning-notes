@@ -21,7 +21,3 @@ A working list for maintainers and contributors. It was put together on 2026-12-
 | Item | Evidence | Size | Suggested approach |
 | --- | --- | --- | --- |
 | **Open proposals** | Upstream has open proposals: [zh-TW subtitles for the lectures (#260)](https://github.com/bohr109/cs329z-learning-notes/issues/260), [a learning ladder by experience level (#148)](https://github.com/bohr109/cs329z-learning-notes/issues/148), [papers on token use (#149)](https://github.com/bohr109/cs329z-learning-notes/issues/149) and [visualizing the concepts (#27)](https://github.com/bohr109/cs329z-learning-notes/issues/27). | M–L | Coordinate with the upstream issue before starting, so work is not duplicated. |
-| **Reading progress** | Readers cannot mark what they have read across 180 pages. | M | Keep a "read" mark per page in the browser (local storage), shown in the sidebar. No account needed. |
-| **Related pages** | Field notes list their course connections in a metadata line, but the site does not show the reverse: which field notes connect to a lecture or concept. | M | Build "Related field notes" cards for lectures and concepts from the field notes' **Course connections** lines. |
-| **Print and PDF** | Long lecture guides are hard to read offline. | M | A print stylesheet, or a PDF build of each lecture guide. |
-| **What's new** | Returning readers cannot see which pages changed. | S–M | A generated page listing recently added and updated pages from git history. |

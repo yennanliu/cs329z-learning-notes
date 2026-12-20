@@ -224,9 +224,74 @@ def page_description(markdown: str, limit: int = 160) -> str | None:
     return None
 
 
+# ---------- Related field notes ----------
+#
+# Each field note names the lectures and concepts it connects to in its
+# "Course connections" line. The site shows the reverse at the end of those
+# lectures and concepts: the field notes that connect to them.
+
+CONNECTIONS = re.compile(r"^\*\*(?:Course connections|課程連結)\s*[:：]\s*\*\*(.*)$", re.M)
+LINK_PATH = re.compile(r"\]\(\s*<?([^)\s>#]+\.md)(?:#[^)\s>]*)?>?\s*\)")
+RELATED_HEADING = {False: "Related field notes", True: "相關實務筆記"}
+RELATED_INTRO = {
+    False: "Field notes whose course connections include this page. They are contributors' "
+           "experience and implementation studies, not course material.",
+    True: "課程連結包含本頁的實務筆記。這些是貢獻者的經驗與實作研究，不是課程內容。",
+}
+
+_RELATED: dict[str, list[str]] = {}
+
+
+def related_field_notes(root: Path = ROOT) -> dict[str, list[str]]:
+    """{lecture or concept page: [field notes whose Course connections link to it]}."""
+    related: dict[str, list[str]] = {}
+    for path in sorted((root / "field-notes").glob("*.md")):
+        if path.name == "README.md" or path.name.endswith(SUFFIX):
+            continue
+        m = CONNECTIONS.search(path.read_text(encoding="utf-8"))
+        if not m:
+            continue
+        note = f"field-notes/{path.name}"
+        for target in LINK_PATH.findall(m.group(1)):
+            page = posixpath.normpath(posixpath.join("field-notes", target))
+            if page.startswith(("lectures/", "concepts/")) and not page.endswith("README.md"):
+                notes = related.setdefault(page, [])
+                if note not in notes:
+                    notes.append(note)
+    return related
+
+
+def related_section(src_uri: str, markdown: str, root: Path = ROOT) -> str:
+    """Markdown for the related field notes of a page, or "" if it has none.
+
+    Field notes the page already links to are left out.
+    """
+    zh = src_uri.endswith(SUFFIX)
+    english = src_uri[: -len(SUFFIX)] + ".md" if zh else src_uri
+    notes = [n for n in _RELATED.get(english, []) if posixpath.basename(n) not in markdown]
+    if not notes:
+        return ""
+    cards = []
+    for note in notes:
+        path = root / note
+        translated = root / (note[: -len(".md")] + SUFFIX)
+        text = (translated if zh and translated.exists() else path).read_text(encoding="utf-8")
+        title = page_title(text) or note
+        link = posixpath.relpath(note, posixpath.dirname(english))
+        card = f"-   [{title}]({link})"
+        description = page_description(text, limit=80 if zh else 150)
+        if description:
+            card += f"\n\n    {description}"
+        cards.append(card)
+    return (f"\n\n## {RELATED_HEADING[zh]} {{#related-field-notes}}\n\n{RELATED_INTRO[zh]}\n\n"
+            '<div class="grid cards related-notes" markdown>\n\n' + "\n\n".join(cards) + "\n\n</div>\n")
+
+
 def on_config(config, **kwargs):
     _LAST_CHANGED.clear()
     _LAST_CHANGED.update(last_changed_dates())
+    _RELATED.clear()
+    _RELATED.update(related_field_notes())
     return config
 
 
@@ -252,6 +317,8 @@ def on_page_markdown(markdown: str, page, config=None, files=None, **kwargs) -> 
         if site_url and src_uri in ("README.md", "README.zh-TW.md"):
             # The README's link to the website leads back to this page on the site.
             markdown = re.sub(r" · \[[^\]]+\]\(" + re.escape(site_url) + r"\)", "", markdown, count=1)
+    if src_uri.startswith(("lectures/", "concepts/")):
+        markdown = markdown.rstrip("\n") + related_section(src_uri, markdown)
     if page.file.src_uri in ("README.md", "README.zh-TW.md"):
         page.meta["template"] = "home.html"
         return markdown  # the home page's title is the site name
