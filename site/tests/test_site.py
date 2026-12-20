@@ -149,6 +149,18 @@ class BuiltSite(unittest.TestCase):
         self.assertNotIn("Read on the website", page("."))
         self.assertNotIn("網站版", page("zh-TW"))
 
+    def test_section_pages_open_with_their_catalog(self):
+        html = page("zh-TW/lectures")
+        self.assertIn('id="all-pages"', html)
+        self.assertIn("section-catalog", html)
+        self.assertIn('href="04-tool-use/"', html)
+        self.assertIn('id="all-pages"', page("concepts"))
+        self.assertIn('id="all-pages"', page("field-notes"))
+
+    def test_page_details_are_grouped(self):
+        self.assertIn('<div class="page-meta">', page("lectures/04-tool-use"))
+        self.assertIn('<div class="page-meta">', page("zh-TW/field-notes/agent-built-code-cost-case-study"))
+
     def test_whats_new_in_both_languages(self):
         self.assertIn("New pages", page("WHATS_NEW"))
         self.assertIn("新頁面", page("zh-TW/WHATS_NEW"))

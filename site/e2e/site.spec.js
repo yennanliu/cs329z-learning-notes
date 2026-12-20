@@ -20,6 +20,8 @@ const PAGES = [
   'INDEX/',
   'STUDY_GUIDE/',
   'WHATS_NEW/',
+  'zh-TW/lectures/',
+  'field-notes/',
   'zh-TW/concepts/context-engineering/',
   'no-such-page/',
 ];

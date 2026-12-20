@@ -22,6 +22,12 @@
   --header-bg: rgba(251, 251, 254, 0.78);
   --header-fg: #1d1b2f;
   --muted: #5d5a74;
+  /* Code tokens Material draws in light gray: dark enough to read (WCAG AA). */
+  --md-code-hl-comment-color: #5f6170;
+  --md-code-hl-generic-color: #5f6170;
+  --md-code-hl-operator-color: #5f6170;
+  --md-code-hl-punctuation-color: #5f6170;
+  --md-code-hl-variable-color: #5f6170;
 }
 
 [data-md-color-scheme="slate"] {
@@ -81,25 +87,118 @@
 }
 
 /* ---------- Reading surface ---------- */
-.md-typeset {
-  font-size: 0.8rem;
-  line-height: 1.75;
+/* A wider page, so the text column keeps a comfortable line length at the
+   larger type size. */
+.md-grid {
+  max-width: 68rem;
 }
+.md-typeset {
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+/* Chinese reads better a little larger and looser. Latin letters keep Inter;
+   Chinese characters come from the system's Traditional Chinese font. */
+[lang="zh-TW"] body {
+  --md-text-font-family: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC",
+    -apple-system, BlinkMacSystemFont, sans-serif;
+}
+[lang="zh-TW"] .md-typeset {
+  font-size: 0.9rem;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+}
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol {
+  margin-block: 0 1.1em;
+}
+.md-typeset li {
+  margin-bottom: 0.45em;
+}
+.md-typeset li > p {
+  margin-bottom: 0.5em;
+}
+
+/* Headings: each part of a page (h2) opens with a rule and a short accent
+   bar; subsections (h3) carry a side bar, so the structure shows at a glance. */
 .md-typeset h1 {
+  font-size: 2.1em;
   font-weight: 800;
+  line-height: 1.25;
   letter-spacing: -0.025em;
   color: var(--md-default-fg-color);
+  margin-bottom: 0.8em;
 }
 .md-typeset h2 {
-  font-weight: 700;
+  position: relative;
+  font-size: 1.45em;
+  font-weight: 750;
+  line-height: 1.35;
   letter-spacing: -0.015em;
-  margin-top: 2.2em;
-  padding-bottom: 0.3em;
-  border-bottom: 1px solid var(--surface-border);
+  margin: 2.6em 0 0.9em;
+  padding-top: 1.1em;
+  border-top: 1px solid var(--surface-border);
+}
+.md-typeset h2::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 3rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--brand-gradient);
 }
 .md-typeset h3 {
-  font-weight: 650;
+  font-size: 1.17em;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 2.1em 0 0.7em;
+  padding-left: 0.65em;
+  border-left: 3px solid color-mix(in srgb, var(--md-primary-fg-color) 55%, transparent);
 }
+.md-typeset h4 {
+  font-size: 1em;
+  font-weight: 700;
+  margin: 1.8em 0 0.6em;
+}
+/* No rule between a title and a part that follows it directly. */
+.md-typeset h1 + h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.md-typeset h1 + h2::before {
+  display: none;
+}
+.md-typeset h2 + h3 {
+  margin-top: 1.2em;
+}
+.md-typeset hr {
+  margin: 2.5em 0;
+  border-bottom-color: var(--surface-border);
+}
+
+/* The page's details under the title (course material, reading time,
+   contributor...), grouped by site/hooks.py. */
+.md-typeset .page-meta {
+  margin: 0 0 2em;
+  padding: 0.85em 1.2em;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+  font-size: 0.9em;
+  line-height: 1.7;
+}
+.md-typeset .page-meta p {
+  margin: 0.3em 0;
+}
+.md-typeset .page-meta strong {
+  font-weight: 650;
+  color: var(--muted);
+}
+
 .md-typeset a {
   text-underline-offset: 0.2em;
 }
@@ -132,8 +231,12 @@
   border: 1px solid var(--surface-border);
   border-radius: var(--card-radius);
   box-shadow: var(--surface-shadow);
-  font-size: 0.72rem;
+  font-size: 0.9em;
+  line-height: 1.65;
   overflow: hidden;
+}
+.md-typeset table:not([class]) :is(th, td) {
+  padding: 0.75em 1em;
 }
 .md-typeset table:not([class]) th {
   background: var(--md-default-fg-color--lightest);
@@ -189,9 +292,19 @@
   box-shadow: 0 10px 28px rgba(124, 92, 255, 0.45);
 }
 
-/* Sidebars. */
+/* Sidebars: slightly larger, with room between entries. */
+.md-nav {
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+.md-nav__link {
+  margin-top: 0.55em;
+}
 .md-nav__link--active {
   font-weight: 600;
+}
+.md-sidebar--secondary .md-nav__link--active {
+  color: var(--md-primary-fg-color);
 }
 .md-nav__title {
   font-weight: 700;
@@ -502,6 +615,7 @@
   .md-top,
   .md-content__button,
   .read-footer,
+  .reading-progress,
   .headerlink,
   .md-source-file {
     display: none !important;
@@ -541,5 +655,81 @@
     font-size: 0.8em;
     word-break: break-all;
     color: #555;
+  }
+}
+
+
+/* ---------- Section catalogs (site/hooks.py) ---------- */
+.md-typeset .section-catalog.grid.cards > ul > li {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.15rem;
+}
+.md-typeset .section-catalog.grid.cards > ul > li > p {
+  margin: 0 0 0.5em;
+}
+.md-typeset .section-catalog.grid.cards > ul > li > p:first-child a {
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.45;
+}
+.md-typeset .section-catalog.grid.cards > ul > li > p:first-child a:hover {
+  text-decoration: underline;
+}
+.md-typeset .section-catalog .card-meta {
+  display: inline-block;
+  padding: 0.05em 0.6em;
+  border-radius: 999px;
+  font-size: 0.8em;
+  color: var(--muted);
+  background: var(--md-default-fg-color--lightest);
+}
+.md-typeset .section-catalog.grid.cards > ul > li > p:not(:first-child) {
+  font-size: 0.92em;
+  color: var(--muted);
+}
+.md-typeset .section-catalog.grid.cards > ul > li > p:last-child:has(.card-companions) {
+  margin-top: auto;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--surface-border);
+  font-size: 0.82em;
+  line-height: 1.7;
+}
+.md-typeset .section-catalog .card-companions {
+  font-weight: 650;
+}
+.md-typeset .section-catalog .card-companions ~ a {
+  text-decoration: none;
+}
+.md-typeset .section-catalog .card-companions ~ a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Reading progress bar (site/reader.js) ---------- */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  height: 3px;
+  background: var(--brand-gradient);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* ---------- Phones ---------- */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset h1 {
+    font-size: 1.75em;
+  }
+  .md-typeset h2 {
+    font-size: 1.3em;
+  }
+  /* Narrow columns would wrap Chinese one or two characters a line; let
+     wide tables scroll sideways instead. */
+  .md-typeset table:not([class]) :is(th, td) {
+    min-width: 10em;
   }
 }
