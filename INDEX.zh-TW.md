@@ -1,4 +1,4 @@
-<!-- translated-from: INDEX.md @ c574a76ff2cc20558b8b599c5117c61eb79063b2 -->
+<!-- translated-from: INDEX.md @ f84730b541bf0f7b0398513a438bcefbbd16c911 -->
 <a id="notes-index"></a>
 
 # 筆記索引
@@ -268,4 +268,4 @@
 
 ## 貢獻
 
-各資料夾的指南說明了什麼內容屬於[課堂筆記](lectures/README.md)、[概念](concepts/README.md)與[實務筆記](field-notes/README.md)。請把每個新的 Markdown 頁面連結到這份索引。
+各資料夾的指南說明了什麼內容屬於[課堂筆記](lectures/README.md)、[概念](concepts/README.md)與[實務筆記](field-notes/README.md)。請把每個新的 Markdown 頁面連結到這份索引。想找可以幫忙的地方，請見列出待修正、待改善與待新增項目的[路線圖](ROADMAP.md)。
