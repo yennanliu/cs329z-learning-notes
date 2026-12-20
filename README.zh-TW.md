@@ -1,6 +1,6 @@
 # CS 329Z 學習 Wiki
 
-[English](README.md) · **繁體中文**
+[English](README.md) · **繁體中文** · [網站版](https://yennanliu.github.io/cs329z-learning-notes/)
 
 [![內容授權：CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![程式碼授權：MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
 
