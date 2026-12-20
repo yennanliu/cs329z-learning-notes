@@ -1,4 +1,4 @@
-<!-- translated-from: ROADMAP.md @ 073bfd5b6131fa767dfcc2128d6dd1c1f2bef1dd -->
+<!-- translated-from: ROADMAP.md @ 489dee031e56053c5fac845d26bbbd225753844d -->
 <a id="roadmap-what-to-fix-improve-and-add"></a>
 
 # 路線圖：待修正、待改善與待新增
@@ -11,11 +11,7 @@
 
 | 項目 | 證據 | 規模 | 建議做法 |
 | --- | --- | --- | --- |
-| **網站網址已過時** | 網站實際位於 `https://yennj12.js.org/cs329z-learning-notes/`；`yennanliu.github.io/cs329z-learning-notes/` 會轉址過去。`mkdocs.yml` 的 `site_url` 和兩份 README 裡的網站連結仍用舊網址，所以標準網址（canonical）、網站地圖（sitemap）與語言對應連結都指向一個轉址。 | S | 把 `site_url` 改成實際網址，並更新 README 的連結。 |
-| **Mermaid 圖在網站上顯示成程式碼** | 12 個英文頁面（以及它們的翻譯）含有 `mermaid` 程式碼區塊，GitHub 會把它畫成圖。網站卻顯示原始碼，因為 `pymdownx.superfences` 沒有設定 Mermaid 區塊。 | S | 依 Material for MkDocs 的文件，在 `mkdocs.yml` 加上 `mermaid` 自訂區塊。 |
-| **有些連結在 GitHub 上正常，在網站上卻失效** | 建置時會回報指向網站沒有發布之頁面的連結：`README.md` 與 `CONTRIBUTING.md` 連到 `README.zh-TW.md`（在網站上，中文首頁是 `/zh-TW/`）；`INDEX.md` 與 `STUDY_GUIDE.md` 連到網站排除的 `AGENTS.md`；`README.md` 連到 `examples` 與 `scripts` 資料夾。 | S–M | 在 `site/hooks.py` 裡，把只存在於 repo 的檔案與資料夾連結改指向它們的 GitHub 頁面，並把 README 的語言連結指向中文網站。再加一個網站測試：只要有站內連結指向不存在的頁面就失敗。 |
-| **沒有中文的「找不到頁面」頁** | 建置結果只有英文的 `404.html`。 | S | 透過主題的語言設定或覆寫 `404.html` 翻譯 404 文字。 |
-| **網站主題即將停止維護** | 每次建置都會警告 Material for MkDocs 將在 2027 年 5 月 5 日停止維護，後繼者是 Zensical。 | M | 在那之前試著用 Zensical 建置，並檢查自訂首頁、語言切換、i18n 外掛與測試。 |
+| **網站主題即將停止維護** | 每次建置都會警告 Material for MkDocs 將在 2027 年 5 月 5 日停止維護，後繼者是 Zensical。用 Zensical 0.1.7 試著建置（2026 年 12 月）的結果還不能用：它忽略 i18n 外掛，所以每個 `.zh-TW.md` 頁面都被建成一個獨立的英文路徑頁面，沒有 `/zh-TW/` 網站；它也忽略 `site/hooks.py` 與範本覆寫，所以首頁與語言切換都不見了。 | M | 在 2027 年 5 月之前，每出一個 Zensical 新版就再試一次，檢查 zh-TW 網站、語言切換、首頁與測試。在它支援這些功能之前，繼續使用 Material 9.x。 |
 
 <a id="improve-works-could-be-better"></a>
 
@@ -60,7 +56,6 @@
 
 | 項目 | 證據 | 規模 | 建議做法 |
 | --- | --- | --- | --- |
-| **第 14 講與第 16 講** | wiki 有第 1–13、15 與 17–19 講的導讀。 | M–L | 查看[課程時間表](https://cs329z.stanford.edu/)上這兩講的資料。有材料就加上導讀；沒有的話，在 `lectures/README.md` 說明原因。 |
 | **尚未處理的提案** | 上游有尚未處理的提案：[課程影片的 zh-TW 字幕（#260）](https://github.com/bohr109/cs329z-learning-notes/issues/260)、[依經驗程度排列的學習階梯（#148）](https://github.com/bohr109/cs329z-learning-notes/issues/148)、[關於 token 用量的論文（#149）](https://github.com/bohr109/cs329z-learning-notes/issues/149)與[把概念視覺化（#27）](https://github.com/bohr109/cs329z-learning-notes/issues/27)。 | M–L | 開始前先在上游的 issue 協調，避免重複工作。 |
 | **閱讀進度** | 讀者無法在 180 個頁面中標記自己讀過哪些。 | M | 在瀏覽器裡（local storage）為每頁保存「已讀」標記，並顯示在側邊欄。不需要帳號。 |
 | **相關頁面** | 實務筆記在一行中繼資料裡列出課程連結，但網站沒有顯示反向的關係：哪些實務筆記連到某一講或某個概念。 | M | 依實務筆記的**課程連結**行，為課堂導讀與概念頁產生「相關實務筆記」卡片。 |

@@ -1,0 +1,14 @@
+{#-
+  GitHub Pages serves this one page for every missing address, in either
+  language, so it speaks both.
+-#}
+{% extends "main.html" %}
+{% block content %}
+  <div class="not-found">
+    <p class="not-found__code" aria-hidden="true">404</p>
+    <h1>Page not found</h1>
+    <p lang="en">This page does not exist, or it has moved. Try the search, or start from the <a href="{{ config.site_url }}">home page</a>.</p>
+    <h2 lang="zh-TW">找不到頁面</h2>
+    <p lang="zh-TW">這個頁面不存在，或已經搬移。試試搜尋，或從<a href="{{ config.site_url }}zh-TW/">首頁</a>開始。</p>
+  </div>
+{% endblock %}

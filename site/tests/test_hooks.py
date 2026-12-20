@@ -62,6 +62,48 @@ class Titles(unittest.TestCase):
         self.assertEqual(page.meta["title"], "Given")
 
 
+class Links(unittest.TestCase):
+    SITE = "https://example.org/wiki/"
+    PUBLISHED = {"README.md", "INDEX.md", "lectures/04-tool-use.md", "examples/first-agent/README.md",
+                 "LICENSE"}
+
+    def target(self, link, src="INDEX.md", published=None):
+        return hooks.link_target(link, src, published or self.PUBLISHED, self.SITE)
+
+    def test_leaves_published_pages_and_external_links(self):
+        for link in ["lectures/04-tool-use.md#tools", "LICENSE", "https://x.org/a.md",
+                     "#section", "examples/first-agent/", "mailto:a@b.c"]:
+            self.assertIsNone(self.target(link), link)
+
+    def test_sends_unpublished_repository_files_to_github(self):
+        self.assertEqual(self.target("AGENTS.md"),
+                         "https://github.com/yennanliu/cs329z-learning-notes/blob/main/AGENTS.md")
+        self.assertEqual(self.target("scripts"),
+                         "https://github.com/yennanliu/cs329z-learning-notes/tree/main/scripts")
+        self.assertEqual(self.target("../AGENTS.md#rules", src="lectures/04-tool-use.md"),
+                         "https://github.com/yennanliu/cs329z-learning-notes/blob/main/AGENTS.md#rules")
+
+    def test_language_links_go_to_the_page_in_the_other_language(self):
+        self.assertEqual(self.target("README.zh-TW.md", src="README.md"), self.SITE + "zh-TW/")
+        self.assertEqual(self.target("README.md", src="README.zh-TW.md"), self.SITE)
+        self.assertEqual(self.target("04-tool-use.zh-TW.md", src="lectures/04-tool-use.md"),
+                         self.SITE + "zh-TW/lectures/04-tool-use/")
+
+    def test_a_translation_keeps_links_to_other_english_pages(self):
+        # The i18n plugin points them at the translated pages itself.
+        published = {"INDEX.zh-TW.md", "lectures/04-tool-use.zh-TW.md"}
+        self.assertIsNone(self.target("lectures/04-tool-use.md", src="INDEX.zh-TW.md", published=published))
+
+    def test_leaves_links_in_code(self):
+        page = SimpleNamespace(file=SimpleNamespace(src_uri="INDEX.md"), meta={})
+        md = "See `[a](AGENTS.md)`.\n```\n[b](AGENTS.md)\n```\n[c](AGENTS.md)"
+        files = [SimpleNamespace(src_uri=u) for u in self.PUBLISHED]
+        out = hooks.on_page_markdown(md, page=page, config={"site_url": self.SITE}, files=files)
+        self.assertIn("`[a](AGENTS.md)`", out)
+        self.assertIn("\n[b](AGENTS.md)\n", out)
+        self.assertIn("[c](https://github.com/yennanliu/cs329z-learning-notes/blob/main/AGENTS.md)", out)
+
+
 class Counts(unittest.TestCase):
     def count(self, uris):
         files = SimpleNamespace(documentation_pages=lambda: [SimpleNamespace(src_uri=u) for u in uris])

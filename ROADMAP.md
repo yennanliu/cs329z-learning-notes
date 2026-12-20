@@ -6,11 +6,7 @@ A working list for maintainers and contributors. It was put together on 2026-12-
 
 | Item | Evidence | Size | Suggested approach |
 | --- | --- | --- | --- |
-| **The website's address is out of date** | The site is served at `https://yennj12.js.org/cs329z-learning-notes/`; `yennanliu.github.io/cs329z-learning-notes/` answers with a redirect there. `site_url` in `mkdocs.yml` and the website links in both READMEs still use the old address, so the canonical links, sitemap and language alternates point to a redirect. | S | Set `site_url` to the served address and update the README links. |
-| **Mermaid diagrams show as code on the website** | 12 English pages (and their translations) contain `mermaid` code blocks, which GitHub draws as diagrams. The site shows the diagram source as plain code, because `pymdownx.superfences` has no Mermaid fence configured. | S | Add the `mermaid` custom fence to `mkdocs.yml`, as Material for MkDocs documents. |
-| **Some links work on GitHub but not on the website** | The build reports links to pages the site does not publish: `README.md` and `CONTRIBUTING.md` link to `README.zh-TW.md` (on the site, the Chinese home is `/zh-TW/`); `INDEX.md` and `STUDY_GUIDE.md` link to `AGENTS.md`, which is left out of the site; `README.md` links to the `examples` and `scripts` folders. | S–M | In `site/hooks.py`, point links to repository-only files and folders at their GitHub pages, and the README language link at the Chinese site. Add a site test that fails on an internal link that leads nowhere. |
-| **No Chinese "page not found" page** | The build has `404.html` only in English. | S | Translate the 404 text through the theme's language settings or a `404.html` override. |
-| **The site theme reaches end of life** | Every build warns that Material for MkDocs reaches end of life on May 5, 2027, with Zensical as its successor. | M | Try a build with Zensical before then. Check the custom home page, the language toggle, the i18n plugin and the tests. |
+| **The site theme reaches end of life** | Every build warns that Material for MkDocs reaches end of life on May 5, 2027, with Zensical as its successor. A trial build with Zensical 0.1.7 (December 2026) is not usable yet: it ignores the i18n plugin, so each `.zh-TW.md` page is built as a separate English-path page and there is no `/zh-TW/` site, and it ignores `site/hooks.py` and the template overrides, so the home page and the language toggle are missing. | M | Try again with each Zensical release before May 2027, checking the zh-TW site, the language toggle, the home page and the tests. Until it supports them, stay on Material 9.x. |
 
 ## Improve: works, could be better
 
@@ -45,7 +41,6 @@ A working list for maintainers and contributors. It was put together on 2026-12-
 
 | Item | Evidence | Size | Suggested approach |
 | --- | --- | --- | --- |
-| **Lectures 14 and 16** | The wiki has guides for lectures 1–13, 15 and 17–19. | M–L | Check the [course schedule](https://cs329z.stanford.edu/) for these lectures. Add guides if there is material; otherwise say why in `lectures/README.md`. |
 | **Open proposals** | Upstream has open proposals: [zh-TW subtitles for the lectures (#260)](https://github.com/bohr109/cs329z-learning-notes/issues/260), [a learning ladder by experience level (#148)](https://github.com/bohr109/cs329z-learning-notes/issues/148), [papers on token use (#149)](https://github.com/bohr109/cs329z-learning-notes/issues/149) and [visualizing the concepts (#27)](https://github.com/bohr109/cs329z-learning-notes/issues/27). | M–L | Coordinate with the upstream issue before starting, so work is not duplicated. |
 | **Reading progress** | Readers cannot mark what they have read across 180 pages. | M | Keep a "read" mark per page in the browser (local storage), shown in the sidebar. No account needed. |
 | **Related pages** | Field notes list their course connections in a metadata line, but the site does not show the reverse: which field notes connect to a lecture or concept. | M | Build "Related field notes" cards for lectures and concepts from the field notes' **Course connections** lines. |

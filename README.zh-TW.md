@@ -1,9 +1,9 @@
-<!-- translated-from: README.md @ 8d2f268f9c97e665f14d54f1c0b58f1c2b5c59f7 -->
+<!-- translated-from: README.md @ 0ee8304937679735fab231dfbf8f2eaa60791b23 -->
 <a id="cs-329z-learning-wiki"></a>
 
 # CS 329Z 學習 Wiki
 
-[English](README.md) · **繁體中文** · [網站版](https://yennanliu.github.io/cs329z-learning-notes/)
+[English](README.md) · **繁體中文** · [網站版](https://yennj12.js.org/cs329z-learning-notes/)
 
 [![內容授權：CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![程式碼授權：MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE-CODE)
 

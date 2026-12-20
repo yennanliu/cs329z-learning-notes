@@ -9,6 +9,8 @@ Use this folder for notes that follow a CS 329Z lecture. Summarize the course ma
 
 See [Lecture 3](03-rag-and-agents.md) for an example of a lecture note with practical extensions.
 
+The wiki has no guides for lectures 14 and 16. In the course's slide numbering, these are the two sessions without slides on the [course site](https://cs329z.stanford.edu/): lecture 14 (November 9) was a fireside chat with Andrew Ng, and lecture 16 (November 16) was a guest lecture on SWE-bench by Carlos Jimenez and Alexander Wettig. Only their recordings are posted: [lecture 14](https://youtu.be/aDHf1r6ZZRA) and [lecture 16](https://youtu.be/heiGKFgvJvk). A guide written from a recording is welcome; cite timestamps, as the [Lecture 17](17-safety-and-risks.md) guide does.
+
 ## Practice connections
 
 Close a main lecture note with two or three curated field-note connections. For each, name the course idea, explain what the case helps examine, and ask a transfer question. Label the section as a practical extension and keep observed results distinct from proposals or source-code studies. Link an appropriate [question path](../STUDY_GUIDE.md#answer-a-specific-question) for cross-lecture comparison; use [INDEX.md](../INDEX.md#field-notes) for the complete catalog rather than expanding the lecture's list indefinitely. Companion pages do not need their own section.
