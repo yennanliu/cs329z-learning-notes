@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const base = process.argv[2];
 if (!/^[0-9a-f]{40}$/.test(base ?? '')) {
@@ -13,6 +13,11 @@ const exemptFiles = new Set([
   'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SECURITY.md',
 ]);
 const isReadmeTranslation = (path) => /^README\.[A-Za-z-]+\.md$/.test(path);
+// A translation (page.zh-TW.md) is reached through its English page's index
+// entry, via the site's language switch. A translation with no English page
+// still needs its own entry.
+const isTranslation = (path) => /\.zh-TW\.md$/.test(path)
+  && existsSync(path.replace(/\.zh-TW\.md$/, '.md'));
 const exemptDirs = ['.github/', '.obsidian/', 'scripts/'];
 const added = execFileSync('git', [
   'diff', '--name-only', '--diff-filter=A', '-z', base, 'HEAD', '--',
@@ -21,6 +26,7 @@ const added = execFileSync('git', [
   .filter((path) => path.endsWith('.md')
     && !exemptFiles.has(path)
     && !isReadmeTranslation(path)
+    && !isTranslation(path)
     && !exemptDirs.some((dir) => path.startsWith(dir)));
 
 const index = readFileSync('INDEX.md', 'utf8');

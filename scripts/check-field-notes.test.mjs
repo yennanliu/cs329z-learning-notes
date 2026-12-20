@@ -84,3 +84,12 @@ test('examples, comments, and body fields cannot stand in for the metadata heade
     assert(result.stderr.includes(`${name}.md: missing **Contributor:**`));
   }
 });
+
+test('skips translations, whose metadata labels are translated', (t) => {
+  const f = fixture(t);
+  f.write('field-notes/one.md', note());
+  f.write('field-notes/one.zh-TW.md', '# 一個案例\n\n**貢獻者：** [@example](https://github.com/example)\n\n## 標題\n');
+  const result = f.check();
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /All 1 field note/);
+});

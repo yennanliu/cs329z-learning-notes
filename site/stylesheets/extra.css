@@ -382,3 +382,35 @@
     background-color: var(--md-default-fg-color--lightest);
   }
 }
+
+/* Language toggle (site/overrides/partials/alternate.html). */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  margin: 0 0.4rem;
+}
+.lang-toggle__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  color: var(--header-fg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.lang-toggle__link svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentcolor;
+}
+.lang-toggle__link:hover,
+.lang-toggle__link:focus-visible {
+  border-color: color-mix(in srgb, var(--md-primary-fg-color) 50%, transparent);
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 8%, transparent);
+  color: var(--md-primary-fg-color);
+}

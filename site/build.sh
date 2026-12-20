@@ -26,13 +26,15 @@ cp site/assets/* "$docs/assets/"
 cp site/stylesheets/* "$docs/stylesheets/"
 find "$docs" -name '__pycache__' -prune -exec rm -rf {} +
 
+# Navigation lists the English pages; the i18n plugin swaps in each page's
+# .zh-TW.md translation for the Chinese site.
 # A section: the folder's README first, then its pages in file-name order
 # (lectures sort by their number prefix).
 section() {
   local title=$1 dir=$2
   echo "  - $title:"
   [ -f "$docs/$dir/README.md" ] && echo "      - $dir/README.md"
-  find "$docs/$dir" -maxdepth 1 -name '*.md' ! -name README.md | sed "s|^$docs/||" | LC_ALL=C sort | sed 's/^/      - /'
+  find "$docs/$dir" -maxdepth 1 -name '*.md' ! -name 'README*.md' ! -name '*.zh-TW.md' | sed "s|^$docs/||" | LC_ALL=C sort | sed 's/^/      - /'
 }
 
 top() { [ -f "$docs/$1" ] && echo "      - $1"; return 0; }
@@ -42,7 +44,7 @@ top() { [ -f "$docs/$1" ] && echo "      - $1"; return 0; }
   echo "nav:"
   echo "  - Home: README.md"
   echo "  - Start here:"
-  for f in STUDY_GUIDE.md INDEX.md LEARN_WITH_AGENT.md GLOSSARY.md CONTRIBUTING.md README.zh-TW.md; do top "$f"; done
+  for f in STUDY_GUIDE.md INDEX.md LEARN_WITH_AGENT.md GLOSSARY.md CONTRIBUTING.md; do top "$f"; done
   section Lectures lectures
   section Concepts concepts
   section "Field notes" field-notes

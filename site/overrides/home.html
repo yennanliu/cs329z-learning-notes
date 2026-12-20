@@ -1,53 +1,96 @@
 {#- Landing page for README.md (set by site/hooks.py): a hero above the README. -#}
 {% extends "main.html" %}
 
+{#- Text in each language; i18n_page_locale comes from the i18n plugin. -#}
+{% set strings = {
+  "en": {
+    "eyebrow": "Unofficial community notes · Stanford CS 329Z",
+    "title": 'Learn to build, test, and debug <span class="hero__gradient">AI agents</span>',
+    "lead": "Lecture guides, reusable concepts, and field notes from people building, testing, and debugging agents. Start with one agent loop, then follow the questions you care about.",
+    "start": "Start the first lesson",
+    "browse": "Browse all notes",
+    "lectures": "lecture guides",
+    "concepts": "concepts",
+    "field_notes": "field notes",
+    "paths": "Ways into the wiki",
+    "lectures_title": "Lectures",
+    "lectures_text": "Follow the course in order, with links to each original slide.",
+    "lectures_more": "Read the guides →",
+    "concepts_title": "Concepts",
+    "concepts_text": "Reusable ideas such as context engineering, retries, and judging.",
+    "concepts_more": "Explore concepts →",
+    "field_title": "Field notes",
+    "field_text": "What happened when people built real systems, including what failed.",
+    "field_more": "Learn from cases →",
+  },
+  "zh-TW": {
+    "eyebrow": "非官方社群筆記 · 史丹佛 CS 329Z",
+    "title": '學習建構、測試與除錯 <span class="hero__gradient">AI 代理人</span>',
+    "lead": "課堂導讀、可重複運用的概念，以及實際建構、測試和除錯代理人的人寫下的實務筆記。從一個代理人迴圈開始，再跟著你關心的問題讀下去。",
+    "start": "開始第一課",
+    "browse": "瀏覽所有筆記",
+    "lectures": "份課堂導讀",
+    "concepts": "個概念",
+    "field_notes": "篇實務筆記",
+    "paths": "進入 wiki 的方式",
+    "lectures_title": "課堂導讀",
+    "lectures_text": "依課程順序閱讀，每一處都連到原始投影片。",
+    "lectures_more": "閱讀導讀 →",
+    "concepts_title": "概念",
+    "concepts_text": "可重複運用的觀念，例如上下文工程、重試與評判。",
+    "concepts_more": "探索概念 →",
+    "field_title": "實務筆記",
+    "field_text": "大家建構真實系統時發生了什麼，包括失敗的部分。",
+    "field_more": "從案例學習 →",
+  },
+} %}
+{% set t = strings.get(i18n_page_locale, strings["en"]) %}
+
 {% block tabs %}
   {{ super() }}
   {% set counts = config.extra.counts %}
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="md-grid md-typeset hero__inner">
-      <p class="hero__eyebrow">Unofficial community notes · Stanford CS 329Z</p>
+      <p class="hero__eyebrow">{{ t.eyebrow }}</p>
       <h1 id="hero-title" class="hero__title">
-        Learn to build, test, and debug <span class="hero__gradient">AI agents</span>
+        {{ t.title }}
       </h1>
       <p class="hero__lead">
-        Lecture guides, reusable concepts, and field notes from people building,
-        testing, and debugging agents. Start with one agent loop, then follow the
-        questions you care about.
+        {{ t.lead }}
       </p>
       <div class="hero__actions">
         <a class="md-button md-button--primary" href="{{ 'lectures/01-introduction-to-agentic-systems/' | url }}#the-agent-loop-and-its-components">
-          Start the first lesson
+          {{ t.start }}
         </a>
-        <a class="md-button" href="{{ 'INDEX/' | url }}">Browse all notes</a>
+        <a class="md-button" href="{{ 'INDEX/' | url }}">{{ t.browse }}</a>
       </div>
       <div class="hero__stats">
-        <div><strong>{{ counts.lectures }}</strong><span>lecture guides</span></div>
-        <div><strong>{{ counts.concepts }}</strong><span>concepts</span></div>
-        <div><strong>{{ counts.field_notes }}</strong><span>field notes</span></div>
+        <div><strong>{{ counts.lectures }}</strong><span>{{ t.lectures }}</span></div>
+        <div><strong>{{ counts.concepts }}</strong><span>{{ t.concepts }}</span></div>
+        <div><strong>{{ counts.field_notes }}</strong><span>{{ t.field_notes }}</span></div>
       </div>
     </div>
   </section>
 
-  <section class="md-grid paths" aria-label="Ways into the wiki">
+  <section class="md-grid paths" aria-label="{{ t.paths }}">
     <a class="path-card" href="{{ 'lectures/' | url }}">
       <span class="path-card__icon" aria-hidden="true">📚</span>
-      <h2>Lectures</h2>
-      <p>Follow the course in order, with links to each original slide.</p>
-      <span class="path-card__more">Read the guides →</span>
+      <h2>{{ t.lectures_title }}</h2>
+      <p>{{ t.lectures_text }}</p>
+      <span class="path-card__more">{{ t.lectures_more }}</span>
     </a>
     <a class="path-card" href="{{ 'concepts/' | url }}">
       <span class="path-card__icon" aria-hidden="true">🧩</span>
-      <h2>Concepts</h2>
-      <p>Reusable ideas such as context engineering, retries, and judging.</p>
-      <span class="path-card__more">Explore concepts →</span>
+      <h2>{{ t.concepts_title }}</h2>
+      <p>{{ t.concepts_text }}</p>
+      <span class="path-card__more">{{ t.concepts_more }}</span>
     </a>
     <a class="path-card" href="{{ 'field-notes/' | url }}">
       <span class="path-card__icon" aria-hidden="true">🛠️</span>
-      <h2>Field notes</h2>
-      <p>What happened when people built real systems, including what failed.</p>
-      <span class="path-card__more">Learn from cases →</span>
+      <h2>{{ t.field_title }}</h2>
+      <p>{{ t.field_text }}</p>
+      <span class="path-card__more">{{ t.field_more }}</span>
     </a>
   </section>
 {% endblock %}
