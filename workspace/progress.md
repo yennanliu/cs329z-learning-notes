@@ -11,3 +11,7 @@
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/03-rag-and-agents/
 
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/04-tool-use/
+
+## 20261221
+
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/04-tool-use/
