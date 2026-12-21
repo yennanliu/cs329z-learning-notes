@@ -222,6 +222,7 @@ Real-world examples and implementation studies. These are distinct from lecture 
 
 - [Working with an Agent: Define Principles Before Design and Verification](field-notes/principle-driven-change.md) - a decision-module case: approve written principles before design, derive verification targets from them, and record the process in a skill.
 - [Tuning chatbot retrieval against logged visitor turns](field-notes/retrieval-changes-measured-on-logged-turns.md) - how a cost-driven cut to top-K left pages found only by vector search one slot under RRF when the ranked lists did not overlap, which changes a log-derived proxy metric supported, which common ideas it rejected, and a gain that shrank after code review.
+- [After compaction, don't assume the rules survived](field-notes/verify-rule-delivery-after-compaction.md) - how can a harness know that rules which must apply on every turn are still in the model's input after compaction? A fail-closed check on each model request, denial messages that carry the fix, and a compaction summary that broke the harness's own turn checks.
 
 ## Study and reference
 
