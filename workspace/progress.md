@@ -19,4 +19,7 @@
 ## 20261222
 
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/04-tool-use/
+
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/05-frameworks-and-orchestration/
+
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/06-agent-design-patterns-and-scaffolds/
