@@ -36,6 +36,13 @@
 
 
 
+## 20261224
+
+
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/07-agent-memory-architectures/#%E7%8B%80%E6%85%8B%E5%BB%B6%E7%BA%8C%E7%B9%BC%E7%BA%8C%E6%9C%AA%E5%AE%8C%E6%88%90%E7%9A%84%E5%B7%A5%E4%BD%9C
+
+
+
 
 
 
