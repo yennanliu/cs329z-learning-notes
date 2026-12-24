@@ -42,7 +42,7 @@
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/07-agent-memory-architectures/#%E7%8B%80%E6%85%8B%E5%BB%B6%E7%BA%8C%E7%B9%BC%E7%BA%8C%E6%9C%AA%E5%AE%8C%E6%88%90%E7%9A%84%E5%B7%A5%E4%BD%9C
 
 
-
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/08-multi-agent-systems/#%E4%BB%80%E9%BA%BC%E6%99%82%E5%80%99%E8%A9%B2%E7%94%A8%E4%B8%80%E5%80%8B%E4%BB%A3%E7%90%86%E4%BA%BA%E4%BB%80%E9%BA%BC%E6%99%82%E5%80%99%E8%A9%B2%E7%94%A8%E5%A4%9A%E5%80%8B
 
 
 
