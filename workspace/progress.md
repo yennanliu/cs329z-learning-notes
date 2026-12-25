@@ -47,3 +47,11 @@
 
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/09-optimization/
 
+
+## 20261225
+
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/09-optimization/
+
+
+
+
