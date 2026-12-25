@@ -51,7 +51,7 @@
 ## 20261225
 
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/09-optimization/
-
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/10-evaluating-agents-terminal-bench-and-harbor/
 
 
 
