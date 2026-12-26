@@ -58,6 +58,6 @@
 
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/10-evaluating-agents-terminal-bench-and-harbor/
 
-
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/11-what-data-do-agents-need/
 
 
