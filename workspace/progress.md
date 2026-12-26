@@ -61,3 +61,10 @@
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/11-what-data-do-agents-need/
 
 
+## 20261227
+
+
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/11-what-data-do-agents-need/
+
+
+
