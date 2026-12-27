@@ -66,5 +66,5 @@
 
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/11-what-data-do-agents-need/
 
-
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/12-data-selection-and-quality/
 
