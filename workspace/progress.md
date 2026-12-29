@@ -77,4 +77,12 @@
 
 
 
+## 20261230
+
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/13-evaluation-fundamentals-and-benchmark-design/
+
+
+
+
+
 
