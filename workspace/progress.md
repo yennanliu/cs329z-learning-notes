@@ -68,3 +68,11 @@
 
 - https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/12-data-selection-and-quality/
 
+
+## 20261228
+
+- https://yennj12.js.org/cs329z-learning-notes/zh-TW/lectures/12-data-selection-and-quality/
+
+
+
+
